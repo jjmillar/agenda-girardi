@@ -1,0 +1,94 @@
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
+import { addDays, todayISO } from '../../lib/dates'
+
+vi.mock('../../lib/supabase', () => ({ supabase: supabaseMock }))
+vi.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ role: 'nicole', can: () => true }) }))
+
+const { Agenda } = await import('./Agenda')
+const { CitaDialog } = await import('./CitaDialog')
+const { citaError } = await import('./citaError')
+
+const at = (h: number, m = 0) => { const d = new Date(); d.setHours(h, m, 0, 0); return d.toISOString() }
+const SEDE = { id: 's1', name: 'Santiago', active: true }
+const FIX = {
+  sedes: [SEDE],
+  services: [{ id: 'sv1', name: 'Limpieza facial', duration_min: 60, price: 30000, active: true }],
+  professionals: [{ id: 'p1', full_name: 'Dra. QA', active: true, professional_sedes: [{ sede_id: 's1' }] }],
+  clients: [{ id: 'c1', first_names: 'Ana', last_name_p: 'QA', last_name_m: null, phone: '+56900000000', rut: null }],
+}
+
+beforeEach(() => resetMock({ ...FIX, appointments: [] }))
+
+const renderAgenda = () => render(<MemoryRouter><Agenda /></MemoryRouter>)
+
+describe('T10 agenda en lista (S1)', () => {
+  it('abre en hoy con la fecha completa y estado vacío', async () => {
+    renderAgenda()
+    expect(screen.getByRole('heading', { level: 1, name: 'Hoy' })).toBeInTheDocument()
+    const long = new Intl.DateTimeFormat('es-CL', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
+    expect(screen.getByText(new RegExp(long, 'i'))).toBeInTheDocument()
+    expect(await screen.findByText('Sin citas para este día')).toBeInTheDocument()
+  })
+
+  it('cambiar de día se guarda en la sesión (una app recién abierta vuelve a hoy)', async () => {
+    renderAgenda()
+    fireEvent.click(screen.getByRole('button', { name: 'Día siguiente' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Mañana' })).toBeInTheDocument()
+    expect(JSON.parse(sessionStorage.getItem('ag.agenda.date')!)).toBe(addDays(todayISO(), 1))
+    fireEvent.click(screen.getByRole('button', { name: 'Ir a hoy' }))
+    expect(screen.getByRole('heading', { level: 1, name: 'Hoy' })).toBeInTheDocument()
+  })
+
+  it('lista las citas por hora con cliente, servicio, profesional y estado', async () => {
+    mock.tables.appointments = [{
+      id: 'a1', starts_at: at(10), ends_at: at(11), status: 'confirmada', price: 30000, notes: null,
+      client: { id: 'c1', first_names: 'Ana', last_name_p: 'QA' },
+      service: { id: 'sv1', name: 'Limpieza facial', color: null },
+      professional: { id: 'p1', full_name: 'Dra. QA' },
+      sede: SEDE,
+    }]
+    renderAgenda()
+    const row = await screen.findByRole('button', { name: /Ana QA/ })
+    expect(within(row).getByText('10:00')).toBeInTheDocument()
+    expect(within(row).getByText('Limpieza facial')).toBeInTheDocument()
+    expect(within(row).getByText('Dra. QA · Santiago')).toBeInTheDocument()
+    expect(within(row).getByText('Confirmada')).toBeInTheDocument()
+  })
+
+  it('el filtro de sede queda guardado', async () => {
+    renderAgenda()
+    const select = await screen.findByRole('combobox', { name: 'Sede' })
+    await waitFor(() => expect(within(select).getByRole('option', { name: 'Santiago' })).toBeInTheDocument())
+    fireEvent.change(select, { target: { value: 's1' } })
+    expect(JSON.parse(localStorage.getItem('ag.agenda.sede')!)).toBe('s1')
+  })
+})
+
+describe('T10 pop-up de cita', () => {
+  it('traduce los errores de la base a mensajes claros', () => {
+    expect(citaError({ code: '23P01', message: 'conflicting key value violates exclusion constraint' }))
+      .toBe('Ese profesional ya tiene una cita en ese horario')
+    expect(citaError({ code: '23514', message: 'El profesional no atiende en esa sede' }))
+      .toBe('El profesional no atiende en esa sede')
+  })
+
+  it('al chocar el horario muestra el mensaje y no se cierra', async () => {
+    mock.errors.appointments = { code: '23P01', message: 'conflicting key value violates exclusion constraint' }
+    const onClose = vi.fn()
+    render(<CitaDialog open onClose={onClose} />)
+    fireEvent.change(screen.getByLabelText('Cliente'), { target: { value: 'Ana' } })
+    fireEvent.click(await screen.findByRole('option', { name: /Ana QA/ }))
+    fireEvent.change(await screen.findByLabelText('Servicio'), { target: { value: 'sv1' } })
+    fireEvent.change(screen.getByLabelText('Sede'), { target: { value: 's1' } })
+    fireEvent.change(await screen.findByLabelText('Profesional'), { target: { value: 'p1' } })
+    fireEvent.change(screen.getByLabelText('Hora'), { target: { value: '10:00' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Agendar' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Ese profesional ya tiene una cita en ese horario')
+    expect(onClose).not.toHaveBeenCalled()
+    const w = mock.writes.find((x) => x.table === 'appointments')
+    expect(w?.values).toMatchObject({ client_id: 'c1', service_id: 'sv1', professional_id: 'p1', sede_id: 's1' })
+  })
+})

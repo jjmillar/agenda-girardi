@@ -73,7 +73,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Risk: none
   - UI: impeccable craft
   - Detalle: motion.css con los tokens únicos (fade + 8 px de subida, `--ease`); Modal sobre `<dialog>`, contenido montado antes de abrir y cierre con `closeDialog()`; Toggle con role switch; FloatingMenu según S2; el círculo "+" aparece sobre el menú abierto y abre "Crear" filtrado por `can()`. Hay tema claro y oscuro con tokens. El test cubre: el botón abre el menú y muestra "+", "+" lista Cita primero, nicole no ve Servicio/Producto/Usuario y el CEO ve Usuario.
-- [ ] T10 [S1, S11] Agenda en lista y pop-up de cita
+- [x] T10 [S1, S11] Agenda en lista y pop-up de cita
   - Files: src/modules/agenda/**, src/modules/agenda/Agenda.test.tsx
   - Test: src/modules/agenda/Agenda.test.tsx
   - Run: npx vitest run src/modules/agenda/Agenda.test.tsx
@@ -139,3 +139,4 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L14 T8 RED: permissions no existe + 6/6 de acceso fallan. GREEN: 10/10 (test del QR ajustado a findByRole: el QR es asíncrono). Setup: cleanup de RTL y hookTimeout 30 s (PGlite en beforeAll). Revisión UI impeccable (capturas 390/1440): eyebrow "Agenda Girardi" quitado, clave TOTP en bloque propio, QR recodificado (el data URL de supabase-js no codifica "#"). npm test 69/69, build ok, lint ok. T8 completed.
 - 2026-12-03 L15 Usuario: "si dale merge" / CEO "asi mismo. Usa bien el tema de los tildes para el html." → main = 53f9681 desplegado; CEO invitado (staff "Julián Millar", UTF-8 verificado: 14 bytes).
 - 2026-12-03 L16 T9 RED: Modal/Toggle/FloatingMenu no existen. GREEN: 6/6; npm test 75/75, build ok (aviso de chunk: supabase-js, 144 KB gzip; se dividirá por sección con lazy), lint ok. Revisión impeccable: capturas 390 claro/oscuro y 1440; "+" con anillo cuando está activo. T9 completed.
+- 2026-12-03 L17 T10 RED: lib/dates, Agenda y CitaDialog no existen. GREEN: 6/6 (hoy por defecto, fecha en sessionStorage, sede en localStorage, fila con hora/cliente/servicio/profesional/estado, choque 23P01 → "Ese profesional ya tiene una cita en ese horario" sin cerrar el pop-up). npm test 81/81, tsc ok, lint 0, build ok. Revisión impeccable (390 claro/oscuro, 1440, vacío, detalle, nueva cita): fila rehecha para que el chip no corte servicio/profesional. Detalle de cita en pop-up en el lugar con cambio de estado y enlace "Para más información… →" a la ficha. T10 completed.

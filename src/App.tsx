@@ -3,6 +3,11 @@ import { AuthProvider, useAuth } from './auth/AuthProvider'
 import { Loading, Login, MfaEnroll, MfaVerify, NoAccess, Welcome } from './auth/AuthScreens'
 import { Page } from './shell/Page'
 import { Shell } from './shell/Shell'
+import { CREATE_DIALOGS } from './shell/createRegistry'
+import { Agenda } from './modules/agenda/Agenda'
+import { CitaDialog } from './modules/agenda/CitaDialog'
+
+CREATE_DIALOGS.cita = CitaDialog
 
 function Gate() {
   const { status } = useAuth()
@@ -18,7 +23,7 @@ function Gate() {
         <BrowserRouter>
           <Shell>
             <Routes>
-              <Route path="/" element={<Page title="Hoy" />} />
+              <Route path="/" element={<Agenda />} />
               <Route path="/clientes" element={<Page title="Clientes" />} />
               <Route path="/servicios" element={<Page title="Servicios" />} />
               <Route path="/inventario" element={<Page title="Inventario" />} />
