@@ -59,7 +59,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Run: npx vitest run supabase/tests/usuarios.test.ts
   - Risk: item 2 (escalada de privilegios)
   - Detalle: las RPC `set_staff_role` y `set_staff_active` son solo para el CEO, con audit_log; nunca dejan cero CEO activos y nadie se cambia su propio rol. invite-staff exige CEO aal2, invita por email con service role y crea staff con rol admin o nicole. bootstrap-ceo.mjs lee CEO_EMAIL y SUPABASE_DB_PASSWORD de ~/.secrets/agenda-girardi.env y asigna ceo; nunca imprime el correo. El test cubre que admin y nicole no cambien roles, que no se pueda quitar el último CEO y el audit.
-- [ ] T8 [S6, S8] App: router, login, MFA obligatorio y contexto de rol
+- [x] T8 [S6, S8] App: router, login, MFA obligatorio y contexto de rol
   - Files: src/main.tsx, src/App.tsx, src/App.test.tsx, src/auth/**, src/lib/supabase.ts, src/lib/persist.ts
   - Test: src/App.test.tsx
   - Run: npx vitest run src/App.test.tsx
@@ -135,3 +135,5 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L10 T5 RED: 7/7 fallan (conversations/inbox_ingest no existen). GREEN: 7/7; npm test 43/43, build ok. Arnés: publicación supabase_realtime (existe en Supabase). T5 completed.
 - 2026-12-03 L11 T6 RED: Cannot find module './meta'. GREEN: 10/10 (firma HMAC en tiempo constante, normalización WA/Messenger/IG ignorando status/echo/propios, buildSend con límites por canal). npm test 53/53, build ok, lint ok. Edge Functions meta-webhook (--no-verify-jwt, firma obligatoria) y meta-send (is_staff con el JWT del usuario) sin typecheck Deno local (no hay deno): se verifican al deployar. T6 completed.
 - 2026-12-03 L12 T7 RED: 7/7 fallan (set_staff_role no existe). GREEN: 7/7; npm test 60/60, build ok, lint ok. invite-staff (is_ceo con JWT del usuario, solo admin/nicole, rollback si falla el registro) y scripts/bootstrap-ceo.mjs (lee ~/.secrets, no imprime el correo). T7 completed.
+- 2026-12-03 L13 Usuario (impeccable): "Heredar la landing", "Celular, en la clínica", "Subir migraciones y crear CEO". Hecho: db push (6 migraciones), advisors sin errores (solo WARN de RPC autenticadas intencionales), auth sin signups + contraseñas 10+ (config push solo de esos campos), 3 Edge Functions desplegadas y probadas (403/401), dominio agenda.esteticagirardi.com en Netlify DNS. Invitación del CEO pendiente de /bienvenida en producción.
+- 2026-12-03 L14 T8 RED: permissions no existe + 6/6 de acceso fallan. GREEN: 10/10 (test del QR ajustado a findByRole: el QR es asíncrono). Setup: cleanup de RTL y hookTimeout 30 s (PGlite en beforeAll). Revisión UI impeccable (capturas 390/1440): eyebrow "Agenda Girardi" quitado, clave TOTP en bloque propio, QR recodificado (el data URL de supabase-js no codifica "#"). npm test 69/69, build ok, lint ok. T8 completed.

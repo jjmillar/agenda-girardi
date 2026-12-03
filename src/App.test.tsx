@@ -1,10 +1,106 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
-import App from './App'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-describe('App', () => {
-  it('muestra el nombre de la app', () => {
+type Fake = {
+  session: { user: { id: string } } | null
+  aal: { currentLevel: 'aal1' | 'aal2'; nextLevel: 'aal1' | 'aal2' }
+  factors: { id: string; status: 'verified' | 'unverified' }[]
+  staff: { role: string; full_name: string; active: boolean } | null
+}
+const fake: Fake = { session: null, aal: { currentLevel: 'aal1', nextLevel: 'aal1' }, factors: [], staff: null }
+
+vi.mock('./lib/supabase', () => {
+  const chain = () => {
+    const q = {
+      select: () => q,
+      eq: () => q,
+      order: () => q,
+      gte: () => q,
+      lt: () => q,
+      maybeSingle: async () => ({ data: fake.staff, error: null }),
+      then: (ok: (v: unknown) => void) => ok({ data: [], error: null }),
+    }
+    return q
+  }
+  return {
+    supabase: {
+      auth: {
+        getSession: async () => ({ data: { session: fake.session } }),
+        onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+        signInWithPassword: vi.fn(),
+        signOut: vi.fn(),
+        mfa: {
+          getAuthenticatorAssuranceLevel: async () => ({ data: fake.aal, error: null }),
+          listFactors: async () => ({ data: { totp: fake.factors, all: fake.factors }, error: null }),
+          enroll: async () => ({ data: { id: 'f1', totp: { qr_code: 'data:image/svg+xml;utf8,<svg/>', secret: 'ABCDEF' } }, error: null }),
+          challengeAndVerify: vi.fn(),
+        },
+      },
+      from: () => chain(),
+      rpc: async () => ({ data: null, error: null }),
+      channel: () => ({ on() { return this }, subscribe() { return this } }),
+      removeChannel: () => {},
+    },
+  }
+})
+
+const { default: App } = await import('./App')
+
+beforeEach(() => {
+  fake.session = null
+  fake.aal = { currentLevel: 'aal1', nextLevel: 'aal1' }
+  fake.factors = []
+  fake.staff = null
+  window.history.pushState({}, '', '/')
+})
+
+describe('T8 acceso: login, MFA obligatorio y rol', () => {
+  it('sin sesión muestra el login y no ofrece registrarse', async () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: 'Agenda Girardi' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Agenda Girardi' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Correo')).toBeInTheDocument()
+    expect(screen.getByLabelText('Contraseña')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Entrar' })).toBeInTheDocument()
+    expect(screen.queryByText(/regist/i)).not.toBeInTheDocument()
+  })
+
+  it('con sesión aal1 y sin factor exige activar el código de 2 pasos', async () => {
+    fake.session = { user: { id: 'u1' } }
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Activa la verificación en 2 pasos' })).toBeInTheDocument()
+    expect(await screen.findByRole('img', { name: /código QR/i })).toBeInTheDocument()
+  })
+
+  it('con sesión aal1 y factor verificado pide el código', async () => {
+    fake.session = { user: { id: 'u1' } }
+    fake.aal = { currentLevel: 'aal1', nextLevel: 'aal2' }
+    fake.factors = [{ id: 'f1', status: 'verified' }]
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Código de verificación' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Código de 6 dígitos')).toHaveAttribute('inputmode', 'numeric')
+  })
+
+  it('con aal2 pero sin staff activo muestra sin acceso', async () => {
+    fake.session = { user: { id: 'u1' } }
+    fake.aal = { currentLevel: 'aal2', nextLevel: 'aal2' }
+    fake.factors = [{ id: 'f1', status: 'verified' }]
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Sin acceso' })).toBeInTheDocument()
+  })
+
+  it('con aal2 y staff activo abre la agenda de hoy', async () => {
+    fake.session = { user: { id: 'u1' } }
+    fake.aal = { currentLevel: 'aal2', nextLevel: 'aal2' }
+    fake.factors = [{ id: 'f1', status: 'verified' }]
+    fake.staff = { role: 'nicole', full_name: 'Nicole QA', active: true }
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Hoy' })).toBeInTheDocument()
+  })
+
+  it('el enlace de invitación lleva a crear contraseña', async () => {
+    fake.session = { user: { id: 'u1' } }
+    window.history.pushState({}, '', '/bienvenida')
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Crea tu contraseña' })).toBeInTheDocument()
   })
 })
