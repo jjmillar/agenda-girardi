@@ -1,0 +1,31 @@
+.accs { display: grid; gap: 10px; }
+.acc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: clip; }
+.acc__sum {
+  display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px; cursor: pointer; list-style: none;
+  transition: background var(--dur) var(--ease);
+}
+.acc__sum::-webkit-details-marker { display: none; }
+.acc__sum:hover { background: var(--surface-alt); }
+.acc__sum:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.acc__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-alt); color: var(--primary); }
+.acc__titles { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.acc__title { font-size: 1.0625rem; font-weight: 600; }
+.acc__sub { font-size: 0.9375rem; color: var(--muted); }
+.acc__chev { color: var(--muted); transition: rotate var(--dur) var(--ease); }
+.acc[open] .acc__chev { rotate: 180deg; }
+.acc__body { display: grid; gap: 14px; padding: 4px 16px 18px; }
+.acc[open] .acc__body { animation: rise var(--dur) var(--ease) both; }
+
+.steps { display: grid; gap: 10px; margin: 0; padding-left: 1.4rem; line-height: 1.5; }
+.kbd { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--border); font-weight: 600; font-size: 0.9375rem; white-space: nowrap; vertical-align: baseline; }
+.install-ok, .ok-text { display: inline-flex; align-items: center; gap: 8px; color: var(--success); font-weight: 550; }
+.copy-row { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+.copy-row code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 0.875rem; padding: 8px 10px; border-radius: 8px; background: var(--surface-alt); }
+
+.users > li { gap: 8px; }
+.users__name { display: inline-flex; align-items: center; gap: 8px; font-weight: 550; min-width: 0; }
+.users__ctl { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.input--sm { min-height: 40px; padding-top: 0; padding-bottom: 0; width: 7.25rem; }
+.mini-list > li[data-inactive] { opacity: 0.6; }
+.row-link { padding: 0; min-height: var(--tap); color: var(--text); font-weight: 550; }
+.row-link svg { color: var(--muted); }

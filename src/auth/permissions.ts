@@ -40,3 +40,5 @@ const CREATE: { key: CreateKey; label: string; action: Action }[] = [
 ]
 
 export const createOptions = (role: Role | null | undefined) => CREATE.filter((o) => can(role, o.action))
+
+export const ROLE_LABEL: Record<Role, string> = { ceo: 'CEO', admin: 'Admin', nicole: 'Nicole' }
