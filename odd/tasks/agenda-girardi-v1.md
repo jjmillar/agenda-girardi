@@ -29,7 +29,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Run: npx vitest run supabase/tests/catalogo.test.ts
   - Risk: item 2 (permisos de escritura por rol)
   - Detalle: tablas sedes (con las 6 precargadas), professionals, professional_sedes, services, inventory_items, service_items (insumo y cantidad), inventory_movements (item, sede, delta, motivo compra/ajuste/consumo/traspaso, appointment_id, by, at) y la vista `inventory_stock` (stock por item y sede, con flag bajo mínimo). Todo el staff lee; solo ceo/admin escribe; nadie edita ni borra movimientos. El test cubre la lectura de nicole, que la escritura de nicole se rechace, la escritura de admin y el cálculo de stock con el flag de stock bajo.
-- [ ] T3 [S4, S6, S8] Clientes, ficha clínica, evoluciones append-only, archivos y log de acceso
+- [x] T3 [S4, S6, S8] Clientes, ficha clínica, evoluciones append-only, archivos y log de acceso
   - Files: supabase/migrations/20261203000003_clientes.sql, supabase/tests/clientes.test.ts
   - Test: supabase/tests/clientes.test.ts
   - Run: npx vitest run supabase/tests/clientes.test.ts
@@ -130,3 +130,4 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L5 T1 RED: `npx vitest run supabase/tests/base.test.ts` falló (relation "public.staff" does not exist). GREEN: 9/9 tras agregar el revoke global de execute (el per-schema no quita PUBLIC). npm test 10/10, build ok, lint ok. T1 completed.
 - 2026-12-03 L6 T2 Gentle Shell: partial otra vez (sin GREEN, tocó odd/, anon con grants por defecto, stock sin productos sin movimientos). Descartado. Desde aquí implementa Claude (0/2 del worker en el free tier).
 - 2026-12-03 L7 T2 RED: relation "public.sedes" does not exist. GREEN: 8/8 (aserciones de stock comparan Number(): numeric(12,2) llega como '20.00'). npm test 18/18, build ok, lint ok. T2 completed.
+- 2026-12-03 L8 T3 RED: 10/10 fallan (rut_valido y clients no existen). GREEN: 10/10 al primer intento; npm test 28/28, build ok, lint ok. Arnés: storage.buckets con file_size_limit/allowed_mime_types (columnas reales de Supabase). Ficha y evoluciones solo por RPC (open/save/add_clinical_note) con registro; clinical_access_log solo CEO. T3 completed.
