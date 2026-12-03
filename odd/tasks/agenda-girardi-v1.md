@@ -1,0 +1,128 @@
+# Agenda Girardi v1: agenda, clientes con ficha clínica, servicios e inventario, inbox Meta
+
+## Objective
+App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la agenda del día en lista; un botón flotante abre el menú y un "+" crea cosas según el permiso. Los clientes tienen ficha clínica completa (datos de salud sensibles: Ley 20.584 y Ley 21.719), así que la seguridad va primero: sin registro público, MFA obligatorio, RLS en todo, ficha append-only y auditoría de accesos. Los servicios consumen inventario por sede. El inbox junta WhatsApp, Instagram y Facebook vía Meta. Se instala como app (PWA) y vive en el dominio de la clínica.
+
+## Specs
+- **S1 Agenda al abrir.** "Abro la app y llego al calendario, que se muestra en formato lista, y hoy, por defecto cuando se abre por primera vez." Ruta `/` = agenda del día en lista ordenada por hora, con día anterior/siguiente, selector de fecha, botón "Hoy" y filtro de sede. La fecha elegida se guarda en sessionStorage (una app recién abierta parte en hoy); el filtro de sede en localStorage. Cada cita muestra hora, cliente, servicio, profesional y estado; tocarla abre su pop-up en el lugar. Estado vacío: "Sin citas para este día".
+- **S2 Menú flotante.** "Un menu flotante que abra el resto del menu." Círculo flotante abajo a la derecha (respeta safe-area). Al tocarlo se abre el menú: Agenda, Clientes, Servicios, Inventario, Inbox, Ajustes. Se cierra con el mismo botón, Escape o tocando fuera. Accesible: aria-expanded, foco atrapado, objetivos táctiles de 48 px o más.
+- **S3 Botón crear.** "Cuando quiera agendar que esté apreto el menu y arriba del menu va a aparecer otro circulo igual, pero que sea un "+", y al apretarlo se abre opciones de crear algo, lo que sea, principalmente crear una Cita, tambien crear un cliente, crear un servicio, etc... Según el nivel de admin que tenga." Con el menú abierto aparece sobre él un círculo igual con "+". Abre "Crear" con: Cita (primera y destacada), Cliente, Servicio, Producto de inventario, Profesional, Sede, Usuario. Cada opción se muestra solo si el rol puede crearla (S6) y abre el pop-up de creación en el lugar.
+- **S4 Clientes con ficha clínica.** "Los contactos van a tener toda la info completisima de el cliente, será una ficha clinica al mismo tiempo." Cliente: nombres, apellido paterno, apellido materno, RUT (validado con dígito verificador, único), fecha de nacimiento (edad calculada), sexo, teléfono, WhatsApp, email, dirección, comuna, ciudad, ocupación, previsión, contacto de emergencia (nombre y teléfono), cómo nos conoció, Instagram, notas, consentimientos (toggles). Ficha clínica: antecedentes mórbidos, alergias, medicamentos, cirugías, hábitos (tabaco, alcohol), embarazo/lactancia, fototipo Fitzpatrick, tipo de piel, contraindicaciones y tratamientos estéticos previos. Evoluciones: fecha, autor, cita, texto, producto y lote usado; nunca se editan ni se borran (una corrección es una evolución nueva que referencia la anterior). Archivos (fotos antes/después, consentimientos firmados) en un bucket privado con URLs firmadas. Abrir la ficha queda registrado (quién y cuándo). Una sola página sin pestañas: datos, ficha, evoluciones (las 3 últimas, después "Mostrar más" +10), archivos y citas.
+- **S5 Servicios e inventario.** "Crea todo el sistema de servicios e inventarios asociados al servicio." Servicio: nombre, categoría, duración en minutos, precio CLP, descripción, color, activo, e insumos asociados (producto + cantidad por sesión). Producto: nombre, SKU, unidad, costo, stock mínimo, activo. El stock es por sede y nace de movimientos (compra, ajuste, consumo, traspaso). Al marcar una cita como completada se descuentan sus insumos en la sede de la cita, una sola vez; si se revierte el estado, se devuelve. Un producto bajo el mínimo se marca "Stock bajo".
+- **S6 Permisos.** "los permisos seran CEO(yo, con mi correo), admin, y uno especial para mi madre que se llamara nicole ese permiso". Roles `ceo`, `admin`, `nicole`. CEO: todo, más usuarios/permisos y la conexión con Meta; su correo nunca se guarda en el repo (se asigna con un script que lo lee de `~/.secrets`). Admin: todo menos usuarios/permisos y la conexión con Meta. Nicole (decisión del usuario: "Como admin, sin config"): agenda, clientes con ficha clínica completa e inbox; ve servicios e inventario pero no edita servicios, precios, inventario, usuarios ni ajustes. No puede quedar el sistema sin un CEO activo.
+- **S7 Inbox Meta.** "Tambien quiero un menu de "inbox" y quiero crear conexion con meta para recibir los mensajes de facebook, instagram y watsap, todo junto." Un solo inbox con conversaciones de WhatsApp, Instagram y Messenger, cada una con el ícono de su canal, ordenadas por último mensaje, con no leídos, en tiempo real. Se responde desde el hilo. Una conversación se puede vincular a un cliente. Webhook de Meta: verificación GET con verify token, firma `X-Hub-Signature-256` validada con el app secret y mensajes idempotentes por id externo. Los tokens de Meta viven solo en secretos de Edge Functions, nunca en tablas ni en el frontend. Ajustes → "Conexión con Meta" (solo CEO) muestra el estado y los pasos.
+- **S8 Seguridad y uso personal.** "Tambien recuerda los permisos de seguridad." "Recuerda que este crm es para uso particular y no para vender. Es un software personal." Sin registro público: solo entran usuarios invitados por el CEO. Login con email y contraseña más TOTP obligatorio (aal2 exigido en RLS mediante `mfa_ok()`). RLS en todas las tablas; las funciones nuevas sin execute para PUBLIC/anon y con grant explícito. Auditoría de cambios de roles, accesos a ficha y movimientos de stock. Validación con largos máximos. Cabeceras: CSP, HSTS, nosniff, frame DENY. El service worker no cachea datos (solo el shell de la app). Repo público: nunca datos reales ni secretos.
+- **S9 Instalar la app.** "Quiero que en el menu ajustes. tenga la posibilidad de "instalar la app" en el celular android e ios." PWA con manifest (nombre "Agenda Girardi", íconos 192/512 y maskable, display standalone) y service worker. Ajustes → "Instalar la app": en Android/Chrome, un botón que usa `beforeinstallprompt`; en iOS, instrucciones "Compartir → Agregar a inicio"; si ya está instalada, "La app ya está instalada".
+- **S10 Dominio de la clínica.** "En netlify tengo creada una landingpage de clinica girardi. Podriamos fusionar para compartir el dominio de la pagina tambien y que se acceda a traves de ahi." La app vive en `agenda.esteticagirardi.com` (subdominio del dominio de la landing, DNS de Netlify, HTTPS). Se agrega en la landing un acceso discreto "Acceso equipo" (repo aparte, tarea fuera de este documento).
+- **S11 Agregados necesarios.** Sedes (se precargan las 6: Antofagasta, Calama, Arica, Iquique, La Serena, Santiago) y profesionales por sede. Estados de cita: agendada, confirmada, completada, no asistió, anulada. Un profesional no puede tener dos citas que se crucen (lo impide la base de datos). Estándares de UI: un único motion para todo, toggles en vez de checkboxes, pop-ups en el lugar, una página sin pestañas, estado de UI persistido, modo claro y oscuro.
+
+## Tasks
+- [ ] T1 [S6, S8] Base de datos: arnés de tests PGlite y migración base de seguridad
+  - Files: supabase/migrations/20261203000001_base.sql, supabase/tests/db.ts, supabase/tests/base.test.ts, docs/security.md
+  - Test: supabase/tests/base.test.ts
+  - Run: npx vitest run supabase/tests/base.test.ts
+  - Risk: item 2 (roles, RLS y MFA son la base de toda la seguridad)
+  - Detalle: db.ts crea PGlite con btree_gist y pgcrypto, simula el esquema auth (`auth.users`, `auth.uid()`, `auth.jwt()` leyendo `request.jwt.claims`), los roles anon/authenticated/service_role y un esquema storage mínimo; aplica supabase/migrations en orden y expone `as(userId, aal)` y `anon()`. Los archivos de test usan `// @vitest-environment node`. La migración crea el enum `app_role`, la tabla `staff` (user_id, full_name, role, active), `mfa_ok()`, `my_role()`, `is_staff()`, `can_manage()` (ceo/admin), `is_ceo()`, revoca execute de PUBLIC por defecto y define RLS en staff (staff lee staff; nadie escribe directo). El test prueba que anon, un usuario sin staff, un staff con aal1 y un staff inactivo quedan denegados, y que un staff con aal2 se lee.
+- [ ] T2 [S5, S6, S11] Sedes, profesionales, servicios e inventario (esquema y RLS)
+  - Files: supabase/migrations/20261203000002_catalogo.sql, supabase/tests/catalogo.test.ts
+  - Test: supabase/tests/catalogo.test.ts
+  - Run: npx vitest run supabase/tests/catalogo.test.ts
+  - Risk: item 2 (permisos de escritura por rol)
+  - Detalle: tablas sedes (con las 6 precargadas), professionals, professional_sedes, services, inventory_items, service_items (insumo y cantidad), inventory_movements (item, sede, delta, motivo compra/ajuste/consumo/traspaso, appointment_id, by, at) y la vista `inventory_stock` (stock por item y sede, con flag bajo mínimo). Todo el staff lee; solo ceo/admin escribe; nadie edita ni borra movimientos. El test cubre la lectura de nicole, que la escritura de nicole se rechace, la escritura de admin y el cálculo de stock con el flag de stock bajo.
+- [ ] T3 [S4, S6, S8] Clientes, ficha clínica, evoluciones append-only, archivos y log de acceso
+  - Files: supabase/migrations/20261203000003_clientes.sql, supabase/tests/clientes.test.ts
+  - Test: supabase/tests/clientes.test.ts
+  - Run: npx vitest run supabase/tests/clientes.test.ts
+  - Risk: item 2 (datos de salud sensibles), item 1 (la ficha no se puede perder ni reescribir)
+  - Detalle: clients (todos los campos de S4 con checks de largo, `rut_valido()` y RUT único normalizado), clinical_records (1:1), clinical_notes (insert y select solamente, con `corrects_note_id`), client_files (metadata con path en el bucket privado `fichas` y políticas de storage solo para staff), clinical_access_log y la RPC `open_clinical_record(client_id)`, que registra el acceso y devuelve la ficha (grant a authenticated). Pueden ceo, admin y nicole; anon y aal1 no. El test cubre el RUT inválido, el RUT duplicado, que update/delete de una evolución fallen, que abrir la ficha deje log y que anon quede denegado.
+- [ ] T4 [S1, S5, S11] Citas: estados, anti-choque y consumo de inventario
+  - Files: supabase/migrations/20261203000004_citas.sql, supabase/tests/citas.test.ts
+  - Test: supabase/tests/citas.test.ts
+  - Run: npx vitest run supabase/tests/citas.test.ts
+  - Risk: item 4 (dos citas simultáneas al mismo profesional), item 1 (el stock no se descuenta dos veces)
+  - Detalle: la tabla appointments (client, service, professional, sede, starts_at, ends_at calculado con la duración, status, price, notes, created_by) lleva una exclusion constraint gist sobre professional_id + tstzrange cuando el estado no es anulada ni no asistió. Un trigger al pasar a completada inserta movimientos de consumo (uno por insumo); al salir de completada inserta la reversa; es idempotente. Pueden crear y editar ceo, admin y nicole. El test cubre el choque rechazado, que una cita anulada no choque, el consumo descontado una sola vez y la reversa.
+- [ ] T5 [S7, S8] Inbox: esquema y tiempo real
+  - Files: supabase/migrations/20261203000005_inbox.sql, supabase/tests/inbox.test.ts
+  - Test: supabase/tests/inbox.test.ts
+  - Run: npx vitest run supabase/tests/inbox.test.ts
+  - Risk: item 2 (mensajes de clientes)
+  - Detalle: conversations (channel whatsapp/instagram/messenger, external_id único por canal, contact_name, client_id nullable, last_message_at, unread_count) y messages (direction in/out, body con límite, external_id único, status, sent_at). Un trigger actualiza last_message_at y unread. La RPC `mark_conversation_read` y la tabla `meta_connection` (solo estado y fecha, sin tokens; lee y escribe solo el CEO). Ambas tablas van en la publicación supabase_realtime. El test cubre el insert idempotente, el contador de no leídos, que meta_connection quede denegada para admin y nicole y que anon quede denegado.
+- [ ] T6 [S7, S8] Edge Functions de Meta: webhook y envío
+  - Files: supabase/functions/_shared/meta.ts, supabase/functions/_shared/meta.test.ts, supabase/functions/meta-webhook/index.ts, supabase/functions/meta-send/index.ts
+  - Test: supabase/functions/_shared/meta.test.ts
+  - Run: npx vitest run supabase/functions/_shared/meta.test.ts
+  - Risk: item 2 (firma y secretos), item 3 (contrato con la API de Meta)
+  - Detalle: meta.ts (TS puro con WebCrypto, testeable en node) implementa `verifySignature(rawBody, header, appSecret)` en tiempo constante, `normalize(payload)` para WhatsApp Cloud, Instagram y Messenger (mensaje → {channel, external_id, from, name, body, sent_at}), que ignora los status/echo, y `buildSend(channel, to, text)`. meta-webhook responde el challenge GET si el verify token coincide, rechaza 401 sin firma válida e inserta con service role de forma idempotente. meta-send exige un staff con aal2, envía por Graph API y guarda el mensaje out. Los secretos vienen solo de Deno.env.
+- [ ] T7 [S6, S8] Gestión de usuarios: invitación y roles (solo CEO)
+  - Files: supabase/migrations/20261203000006_usuarios.sql, supabase/tests/usuarios.test.ts, supabase/functions/invite-staff/index.ts, scripts/bootstrap-ceo.mjs
+  - Test: supabase/tests/usuarios.test.ts
+  - Run: npx vitest run supabase/tests/usuarios.test.ts
+  - Risk: item 2 (escalada de privilegios)
+  - Detalle: las RPC `set_staff_role` y `set_staff_active` son solo para el CEO, con audit_log; nunca dejan cero CEO activos y nadie se cambia su propio rol. invite-staff exige CEO aal2, invita por email con service role y crea staff con rol admin o nicole. bootstrap-ceo.mjs lee CEO_EMAIL y SUPABASE_DB_PASSWORD de ~/.secrets/agenda-girardi.env y asigna ceo; nunca imprime el correo. El test cubre que admin y nicole no cambien roles, que no se pueda quitar el último CEO y el audit.
+- [ ] T8 [S6, S8] App: router, login, MFA obligatorio y contexto de rol
+  - Files: src/main.tsx, src/App.tsx, src/App.test.tsx, src/auth/**, src/lib/supabase.ts, src/lib/persist.ts
+  - Test: src/App.test.tsx
+  - Run: npx vitest run src/App.test.tsx
+  - Risk: item 2 (control de acceso en la app)
+  - UI: impeccable craft
+  - Detalle: react-router con rutas /, /clientes, /servicios, /inventario, /inbox, /ajustes. Sin sesión → login (email + contraseña, sin "registrarse"); con aal1 → inscribir TOTP con QR o pedir el código; con aal2 → la app. `useRole()` expone el rol y los permisos `can(acción)`, que usan S6 y S3; un staff inactivo o sin staff ve "Sin acceso". persist.ts tiene `usePersisted(key, initial, 'local'|'session')`. El test (Supabase mockeado) cubre: sin sesión muestra login, aal1 muestra MFA y aal2 muestra la agenda.
+- [ ] T9 [S2, S3, S11] UI base: motion, Modal, Toggle, menú flotante y botón "+"
+  - Files: src/ui/**, src/shell/**, src/shell/FloatingMenu.test.tsx, src/index.css, docs/ui-standards.md
+  - Test: src/shell/FloatingMenu.test.tsx
+  - Run: npx vitest run src/shell/FloatingMenu.test.tsx
+  - Risk: none
+  - UI: impeccable craft
+  - Detalle: motion.css con los tokens únicos (fade + 8 px de subida, `--ease`); Modal sobre `<dialog>`, contenido montado antes de abrir y cierre con `closeDialog()`; Toggle con role switch; FloatingMenu según S2; el círculo "+" aparece sobre el menú abierto y abre "Crear" filtrado por `can()`. Hay tema claro y oscuro con tokens. El test cubre: el botón abre el menú y muestra "+", "+" lista Cita primero, nicole no ve Servicio/Producto/Usuario y el CEO ve Usuario.
+- [ ] T10 [S1, S11] Agenda en lista y pop-up de cita
+  - Files: src/modules/agenda/**, src/modules/agenda/Agenda.test.tsx
+  - Test: src/modules/agenda/Agenda.test.tsx
+  - Run: npx vitest run src/modules/agenda/Agenda.test.tsx
+  - Risk: none
+  - UI: impeccable craft
+  - Detalle: lista del día según S1 y CitaDialog (crear/editar: cliente con búsqueda o creación rápida, servicio, profesional filtrado por sede, sede, fecha, hora y estado). El error de choque se muestra como "Ese profesional ya tiene una cita en ese horario". El test cubre que abra en hoy, que la fecha persista en session, el estado vacío y el mensaje de choque.
+- [ ] T11 [S4] Clientes y ficha clínica
+  - Files: src/modules/clientes/**, src/modules/clientes/Clientes.test.tsx
+  - Test: src/modules/clientes/Clientes.test.tsx
+  - Run: npx vitest run src/modules/clientes/Clientes.test.tsx
+  - Risk: item 2 (muestra datos de salud)
+  - UI: impeccable craft
+  - Detalle: lista con búsqueda (nombre, RUT, teléfono) y ClienteDialog en una sola página según S4. La ficha se abre con `open_clinical_record`. Para una corrección se agrega una evolución nueva (sin editar). Los archivos se suben al bucket `fichas` y se ven con URL firmada de 60 s. El test cubre el RUT inválido rechazado en el formulario, que se muestren 3 evoluciones con "Mostrar más" y que no exista un botón de editar evolución.
+- [ ] T12 [S5] Servicios e inventario (pantallas)
+  - Files: src/modules/servicios/**, src/modules/inventario/**, src/modules/inventario/Inventario.test.tsx
+  - Test: src/modules/inventario/Inventario.test.tsx
+  - Run: npx vitest run src/modules/inventario/Inventario.test.tsx
+  - Risk: none
+  - UI: impeccable craft
+  - Detalle: Servicios: lista y ServicioDialog con los insumos asociados (producto y cantidad). Inventario: stock por sede (filtro persistido), "Stock bajo" destacado y MovimientoDialog (compra/ajuste/traspaso); el historial muestra los 3 últimos más "Mostrar más". Para nicole todo es de solo lectura. El test cubre el badge de stock bajo y que nicole no vea los botones de editar.
+- [ ] T13 [S7] Inbox (pantalla)
+  - Files: src/modules/inbox/**, src/modules/inbox/Inbox.test.tsx
+  - Test: src/modules/inbox/Inbox.test.tsx
+  - Run: npx vitest run src/modules/inbox/Inbox.test.tsx
+  - Risk: none
+  - UI: impeccable craft
+  - Detalle: conversaciones unificadas con el ícono del canal, filtro por canal (segmented), no leídos y tiempo real. El hilo abre en un pop-up con respuesta vía meta-send y "Vincular a cliente". Sin conexión con Meta, el estado vacío dice "Conecta Meta en Ajustes para recibir mensajes". El test cubre el orden por último mensaje, el ícono por canal y el envío llamando a meta-send.
+- [ ] T14 [S6, S7, S9, S11] Ajustes: instalar app (PWA), usuarios, Meta, sedes/profesionales, mi cuenta
+  - Files: src/modules/ajustes/**, src/modules/ajustes/Ajustes.test.tsx, public/manifest.webmanifest, public/sw.js, public/icons/**, index.html
+  - Test: src/modules/ajustes/Ajustes.test.tsx
+  - Run: npx vitest run src/modules/ajustes/Ajustes.test.tsx
+  - Risk: item 2 (el SW no debe cachear datos)
+  - UI: impeccable craft
+  - Detalle: secciones en acordeón en una sola página. "Instalar la app" según S9. Usuarios (CEO): invitar (invite-staff), cambiar rol y desactivar. "Conexión con Meta" (CEO): estado y pasos. Sedes y profesionales (ceo/admin). Mi cuenta (MFA y cerrar sesión) y Tema. Nicole solo ve Instalar, Mi cuenta y Tema. sw.js cachea solo el shell estático y nunca las respuestas de supabase.co. El test cubre: Android usa beforeinstallprompt, iOS muestra las instrucciones, nicole no ve Usuarios y admin no ve Meta.
+- [ ] T15 [S8, S10] Producción: CSP, dominio y bootstrap
+  - Files: netlify.toml, README.md
+  - No TDD: configuración de despliegue; se verifica con curl a las cabeceras y el dominio en vivo
+  - Risk: item 5 (deploy y dominio)
+  - Detalle: CSP (default-src 'self'; connect-src a supabase.co y wss; img-src a self, data: y blob: más storage de supabase; frame-ancestors 'none'), dominio `agenda.esteticagirardi.com` en el sitio Netlify, Auth de Supabase con signups deshabilitados y site_url/redirects del dominio. El README documenta el bootstrap del CEO y los secretos de Meta.
+
+## Verification
+- npm test
+- npm run build
+- npm run lint
+- npx supabase db advisors --linked --type security (después de db push)
+- Capturas a 390 px y 1440 px, claro y oscuro, estados vacíos (impeccable)
+- curl -sI https://agenda.esteticagirardi.com (CSP, HSTS)
+
+## Log
+- 2026-12-03 L1 Usuario: "la idea es una app pensada para agendar. Abro la app y llego al calendario, que se muestra en formato lista, y hoy, por defecto cuando se abre por primera vez. Un menu flotante que abra el resto del menu. Los contactos van a tener toda la info completisima de el cliente, será una ficha clinica al mismo tiempo (Agenda Girardi es una app para Girardi clinica, de mi crm). Crea todo el sistema de servicios e inventarios asociados al servicio. Cuando quiera agendar que esté apreto el menu y arriba del menu va a aparecer otro circulo igual, pero que sea un "+", y al apretarlo se abre opciones de crear algo, lo que sea, principalmente crear una Cita, tambien crear un cliente, crear un servicio, etc... Según el nivel de admin que tenga. Yo seré el admin/CEO de la agenda y tendré la posibilidad de agregar a otros usuarios con otros permisos, los permisos seran CEO(yo, con mi correo), admin, y uno especial para mi madre que se llamara nicole ese permiso. Tambien quiero un menu de "inbox" y quiero crear conexion con meta para recibir los mensajes de facebook, instagram y watsap, todo junto. Vamos por esto primero que hay arto y despues ajustamos. Si quieres agregar mas cosas necesarias, adelante. Recuerda que este crm es para uso particular y no para vender. Es un software personal. Tambien recuerda los permisos de seguridad. En netlify tengo creada una landingpage de clinica girardi. Podriamos fusionar para compartir el dominio de la pagina tambien y que se acceda a traves de ahi. Quiero que en el menu ajustes. tenga la posibilidad de "instalar la app" en el celular android e ios."
+- 2026-12-03 L2 Usuario (permiso Nicole): "Como admin, sin config"
+- 2026-12-03 L3 Claude: dominio = subdominio agenda.esteticagirardi.com (DNS de la landing ya está en Netlify), PWA aislada y sin mezclar cookies con la landing. Ficha clínica = datos sensibles → MFA obligatorio y evoluciones append-only.
