@@ -8,9 +8,15 @@ import { Agenda } from './modules/agenda/Agenda'
 import { CitaDialog } from './modules/agenda/CitaDialog'
 import { Clientes } from './modules/clientes/Clientes'
 import { ClienteDialog } from './modules/clientes/ClienteDialog'
+import { Inventario } from './modules/inventario/Inventario'
+import { ProductoDialog } from './modules/inventario/ProductoDialog'
+import { Servicios } from './modules/servicios/Servicios'
+import { ServicioDialog } from './modules/servicios/ServicioDialog'
 
 CREATE_DIALOGS.cita = CitaDialog
 CREATE_DIALOGS.cliente = ClienteDialog
+CREATE_DIALOGS.servicio = ServicioDialog
+CREATE_DIALOGS.producto = ProductoDialog
 
 function Gate() {
   const { status } = useAuth()
@@ -28,8 +34,8 @@ function Gate() {
             <Routes>
               <Route path="/" element={<Agenda />} />
               <Route path="/clientes" element={<Clientes />} />
-              <Route path="/servicios" element={<Page title="Servicios" />} />
-              <Route path="/inventario" element={<Page title="Inventario" />} />
+              <Route path="/servicios" element={<Servicios />} />
+              <Route path="/inventario" element={<Inventario />} />
               <Route path="/inbox" element={<Page title="Inbox" />} />
               <Route path="/ajustes" element={<Page title="Ajustes" />} />
               <Route path="*" element={<Navigate to="/" replace />} />
