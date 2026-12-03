@@ -35,7 +35,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Run: npx vitest run supabase/tests/clientes.test.ts
   - Risk: item 2 (datos de salud sensibles), item 1 (la ficha no se puede perder ni reescribir)
   - Detalle: clients (todos los campos de S4 con checks de largo, `rut_valido()` y RUT único normalizado), clinical_records (1:1), clinical_notes (insert y select solamente, con `corrects_note_id`), client_files (metadata con path en el bucket privado `fichas` y políticas de storage solo para staff), clinical_access_log y la RPC `open_clinical_record(client_id)`, que registra el acceso y devuelve la ficha (grant a authenticated). Pueden ceo, admin y nicole; anon y aal1 no. El test cubre el RUT inválido, el RUT duplicado, que update/delete de una evolución fallen, que abrir la ficha deje log y que anon quede denegado.
-- [ ] T4 [S1, S5, S11] Citas: estados, anti-choque y consumo de inventario
+- [x] T4 [S1, S5, S11] Citas: estados, anti-choque y consumo de inventario
   - Files: supabase/migrations/20261203000004_citas.sql, supabase/tests/citas.test.ts
   - Test: supabase/tests/citas.test.ts
   - Run: npx vitest run supabase/tests/citas.test.ts
@@ -131,3 +131,4 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L6 T2 Gentle Shell: partial otra vez (sin GREEN, tocó odd/, anon con grants por defecto, stock sin productos sin movimientos). Descartado. Desde aquí implementa Claude (0/2 del worker en el free tier).
 - 2026-12-03 L7 T2 RED: relation "public.sedes" does not exist. GREEN: 8/8 (aserciones de stock comparan Number(): numeric(12,2) llega como '20.00'). npm test 18/18, build ok, lint ok. T2 completed.
 - 2026-12-03 L8 T3 RED: 10/10 fallan (rut_valido y clients no existen). GREEN: 10/10 al primer intento; npm test 28/28, build ok, lint ok. Arnés: storage.buckets con file_size_limit/allowed_mime_types (columnas reales de Supabase). Ficha y evoluciones solo por RPC (open/save/add_clinical_note) con registro; clinical_access_log solo CEO. T3 completed.
+- 2026-12-03 L9 T4 RED: 8/8 fallan (appointments no existe). GREEN: 8/8 al primer intento; npm test 36/36, build ok. Anti-choque = exclusion constraint gist; consumo idempotente por consumo neto de la cita. T4 completed.
