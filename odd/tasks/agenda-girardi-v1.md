@@ -41,7 +41,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Run: npx vitest run supabase/tests/citas.test.ts
   - Risk: item 4 (dos citas simultáneas al mismo profesional), item 1 (el stock no se descuenta dos veces)
   - Detalle: la tabla appointments (client, service, professional, sede, starts_at, ends_at calculado con la duración, status, price, notes, created_by) lleva una exclusion constraint gist sobre professional_id + tstzrange cuando el estado no es anulada ni no asistió. Un trigger al pasar a completada inserta movimientos de consumo (uno por insumo); al salir de completada inserta la reversa; es idempotente. Pueden crear y editar ceo, admin y nicole. El test cubre el choque rechazado, que una cita anulada no choque, el consumo descontado una sola vez y la reversa.
-- [ ] T5 [S7, S8] Inbox: esquema y tiempo real
+- [x] T5 [S7, S8] Inbox: esquema y tiempo real
   - Files: supabase/migrations/20261203000005_inbox.sql, supabase/tests/inbox.test.ts
   - Test: supabase/tests/inbox.test.ts
   - Run: npx vitest run supabase/tests/inbox.test.ts
@@ -132,3 +132,4 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L7 T2 RED: relation "public.sedes" does not exist. GREEN: 8/8 (aserciones de stock comparan Number(): numeric(12,2) llega como '20.00'). npm test 18/18, build ok, lint ok. T2 completed.
 - 2026-12-03 L8 T3 RED: 10/10 fallan (rut_valido y clients no existen). GREEN: 10/10 al primer intento; npm test 28/28, build ok, lint ok. Arnés: storage.buckets con file_size_limit/allowed_mime_types (columnas reales de Supabase). Ficha y evoluciones solo por RPC (open/save/add_clinical_note) con registro; clinical_access_log solo CEO. T3 completed.
 - 2026-12-03 L9 T4 RED: 8/8 fallan (appointments no existe). GREEN: 8/8 al primer intento; npm test 36/36, build ok. Anti-choque = exclusion constraint gist; consumo idempotente por consumo neto de la cita. T4 completed.
+- 2026-12-03 L10 T5 RED: 7/7 fallan (conversations/inbox_ingest no existen). GREEN: 7/7; npm test 43/43, build ok. Arnés: publicación supabase_realtime (existe en Supabase). T5 completed.
