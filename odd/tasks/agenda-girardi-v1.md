@@ -53,7 +53,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Run: npx vitest run supabase/functions/_shared/meta.test.ts
   - Risk: item 2 (firma y secretos), item 3 (contrato con la API de Meta)
   - Detalle: meta.ts (TS puro con WebCrypto, testeable en node) implementa `verifySignature(rawBody, header, appSecret)` en tiempo constante, `normalize(payload)` para WhatsApp Cloud, Instagram y Messenger (mensaje → {channel, external_id, from, name, body, sent_at}), que ignora los status/echo, y `buildSend(channel, to, text)`. meta-webhook responde el challenge GET si el verify token coincide, rechaza 401 sin firma válida e inserta con service role de forma idempotente. meta-send exige un staff con aal2, envía por Graph API y guarda el mensaje out. Los secretos vienen solo de Deno.env.
-- [ ] T7 [S6, S8] Gestión de usuarios: invitación y roles (solo CEO)
+- [x] T7 [S6, S8] Gestión de usuarios: invitación y roles (solo CEO)
   - Files: supabase/migrations/20261203000006_usuarios.sql, supabase/tests/usuarios.test.ts, supabase/functions/invite-staff/index.ts, scripts/bootstrap-ceo.mjs
   - Test: supabase/tests/usuarios.test.ts
   - Run: npx vitest run supabase/tests/usuarios.test.ts
@@ -134,3 +134,4 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L9 T4 RED: 8/8 fallan (appointments no existe). GREEN: 8/8 al primer intento; npm test 36/36, build ok. Anti-choque = exclusion constraint gist; consumo idempotente por consumo neto de la cita. T4 completed.
 - 2026-12-03 L10 T5 RED: 7/7 fallan (conversations/inbox_ingest no existen). GREEN: 7/7; npm test 43/43, build ok. Arnés: publicación supabase_realtime (existe en Supabase). T5 completed.
 - 2026-12-03 L11 T6 RED: Cannot find module './meta'. GREEN: 10/10 (firma HMAC en tiempo constante, normalización WA/Messenger/IG ignorando status/echo/propios, buildSend con límites por canal). npm test 53/53, build ok, lint ok. Edge Functions meta-webhook (--no-verify-jwt, firma obligatoria) y meta-send (is_staff con el JWT del usuario) sin typecheck Deno local (no hay deno): se verifican al deployar. T6 completed.
+- 2026-12-03 L12 T7 RED: 7/7 fallan (set_staff_role no existe). GREEN: 7/7; npm test 60/60, build ok, lint ok. invite-staff (is_ceo con JWT del usuario, solo admin/nicole, rollback si falla el registro) y scripts/bootstrap-ceo.mjs (lee ~/.secrets, no imprime el correo). T7 completed.
