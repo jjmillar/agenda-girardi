@@ -1,0 +1,12 @@
+.page {
+  width: 100%; max-width: 46rem; margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom));
+  display: grid; gap: 20px; align-content: start;
+}
+.page__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.page__titles { display: grid; gap: 2px; }
+.page__title { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+.page__sub { font-size: 1rem; }
+.page__actions { display: flex; gap: 8px; align-items: center; }
+.empty { padding: 32px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+@media (min-width: 720px) { .page { padding-left: 24px; padding-right: 24px; } }

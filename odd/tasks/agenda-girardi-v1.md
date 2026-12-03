@@ -66,7 +66,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Risk: item 2 (control de acceso en la app)
   - UI: impeccable craft
   - Detalle: react-router con rutas /, /clientes, /servicios, /inventario, /inbox, /ajustes. Sin sesión → login (email + contraseña, sin "registrarse"); con aal1 → inscribir TOTP con QR o pedir el código; con aal2 → la app. `useRole()` expone el rol y los permisos `can(acción)`, que usan S6 y S3; un staff inactivo o sin staff ve "Sin acceso". persist.ts tiene `usePersisted(key, initial, 'local'|'session')`. El test (Supabase mockeado) cubre: sin sesión muestra login, aal1 muestra MFA y aal2 muestra la agenda.
-- [ ] T9 [S2, S3, S11] UI base: motion, Modal, Toggle, menú flotante y botón "+"
+- [x] T9 [S2, S3, S11] UI base: motion, Modal, Toggle, menú flotante y botón "+"
   - Files: src/ui/**, src/shell/**, src/shell/FloatingMenu.test.tsx, src/index.css, docs/ui-standards.md
   - Test: src/shell/FloatingMenu.test.tsx
   - Run: npx vitest run src/shell/FloatingMenu.test.tsx
@@ -137,3 +137,5 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L12 T7 RED: 7/7 fallan (set_staff_role no existe). GREEN: 7/7; npm test 60/60, build ok, lint ok. invite-staff (is_ceo con JWT del usuario, solo admin/nicole, rollback si falla el registro) y scripts/bootstrap-ceo.mjs (lee ~/.secrets, no imprime el correo). T7 completed.
 - 2026-12-03 L13 Usuario (impeccable): "Heredar la landing", "Celular, en la clínica", "Subir migraciones y crear CEO". Hecho: db push (6 migraciones), advisors sin errores (solo WARN de RPC autenticadas intencionales), auth sin signups + contraseñas 10+ (config push solo de esos campos), 3 Edge Functions desplegadas y probadas (403/401), dominio agenda.esteticagirardi.com en Netlify DNS. Invitación del CEO pendiente de /bienvenida en producción.
 - 2026-12-03 L14 T8 RED: permissions no existe + 6/6 de acceso fallan. GREEN: 10/10 (test del QR ajustado a findByRole: el QR es asíncrono). Setup: cleanup de RTL y hookTimeout 30 s (PGlite en beforeAll). Revisión UI impeccable (capturas 390/1440): eyebrow "Agenda Girardi" quitado, clave TOTP en bloque propio, QR recodificado (el data URL de supabase-js no codifica "#"). npm test 69/69, build ok, lint ok. T8 completed.
+- 2026-12-03 L15 Usuario: "si dale merge" / CEO "asi mismo. Usa bien el tema de los tildes para el html." → main = 53f9681 desplegado; CEO invitado (staff "Julián Millar", UTF-8 verificado: 14 bytes).
+- 2026-12-03 L16 T9 RED: Modal/Toggle/FloatingMenu no existen. GREEN: 6/6; npm test 75/75, build ok (aviso de chunk: supabase-js, 144 KB gzip; se dividirá por sección con lazy), lint ok. Revisión impeccable: capturas 390 claro/oscuro y 1440; "+" con anillo cuando está activo. T9 completed.

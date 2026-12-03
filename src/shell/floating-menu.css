@@ -1,0 +1,60 @@
+.fab-scrim {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgb(13 21 36 / 0.28);
+  animation: fade var(--dur) var(--ease) both;
+}
+.fab {
+  position: fixed; z-index: 41;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex; align-items: flex-end; gap: 12px;
+}
+.fab__stack { display: grid; gap: 12px; justify-items: center; }
+.fab__btn {
+  position: relative;
+  display: grid; place-items: center;
+  width: 56px; height: 56px; padding: 0;
+  border: none; border-radius: 50%;
+  background: var(--primary); color: var(--on-primary);
+  box-shadow: var(--shadow-fab);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), scale var(--dur) var(--ease);
+}
+.fab__btn:hover { background: var(--primary-hover); }
+.fab__btn:active { scale: 0.96; }
+.fab__btn--plus { animation: rise var(--dur) var(--ease) both; }
+.fab__dot {
+  position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 2px var(--primary);
+}
+
+.fab__panel {
+  display: grid; gap: 2px;
+  min-width: 220px; padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: rise var(--dur) var(--ease) both;
+}
+.fab__item {
+  display: flex; align-items: center; gap: 14px;
+  min-height: var(--tap); padding: 0 14px;
+  border: none; border-radius: 12px; background: none;
+  color: var(--text); font: inherit; font-size: 1.0625rem; font-weight: 550; text-decoration: none; text-align: left;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.fab__item svg { color: var(--muted); flex: none; }
+.fab__item:hover { background: var(--surface-alt); }
+.fab__item[aria-current='page'] { background: var(--surface-alt); color: var(--primary); }
+.fab__item[aria-current='page'] svg { color: var(--primary); }
+.fab__item--lead { background: var(--primary); color: var(--on-primary); }
+.fab__item--lead svg { color: var(--on-primary); }
+.fab__item--lead:hover { background: var(--primary-hover); }
+.fab__badge {
+  margin-left: auto; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
+  display: grid; place-items: center; font-size: 0.8125rem; font-weight: 650;
+  background: var(--accent); color: #0d1524;
+}
+.fab__btn--plus[aria-expanded='true'] { box-shadow: var(--shadow-fab), 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
