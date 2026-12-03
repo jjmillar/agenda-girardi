@@ -47,7 +47,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Run: npx vitest run supabase/tests/inbox.test.ts
   - Risk: item 2 (mensajes de clientes)
   - Detalle: conversations (channel whatsapp/instagram/messenger, external_id único por canal, contact_name, client_id nullable, last_message_at, unread_count) y messages (direction in/out, body con límite, external_id único, status, sent_at). Un trigger actualiza last_message_at y unread. La RPC `mark_conversation_read` y la tabla `meta_connection` (solo estado y fecha, sin tokens; lee y escribe solo el CEO). Ambas tablas van en la publicación supabase_realtime. El test cubre el insert idempotente, el contador de no leídos, que meta_connection quede denegada para admin y nicole y que anon quede denegado.
-- [ ] T6 [S7, S8] Edge Functions de Meta: webhook y envío
+- [x] T6 [S7, S8] Edge Functions de Meta: webhook y envío
   - Files: supabase/functions/_shared/meta.ts, supabase/functions/_shared/meta.test.ts, supabase/functions/meta-webhook/index.ts, supabase/functions/meta-send/index.ts
   - Test: supabase/functions/_shared/meta.test.ts
   - Run: npx vitest run supabase/functions/_shared/meta.test.ts
@@ -133,3 +133,4 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L8 T3 RED: 10/10 fallan (rut_valido y clients no existen). GREEN: 10/10 al primer intento; npm test 28/28, build ok, lint ok. Arnés: storage.buckets con file_size_limit/allowed_mime_types (columnas reales de Supabase). Ficha y evoluciones solo por RPC (open/save/add_clinical_note) con registro; clinical_access_log solo CEO. T3 completed.
 - 2026-12-03 L9 T4 RED: 8/8 fallan (appointments no existe). GREEN: 8/8 al primer intento; npm test 36/36, build ok. Anti-choque = exclusion constraint gist; consumo idempotente por consumo neto de la cita. T4 completed.
 - 2026-12-03 L10 T5 RED: 7/7 fallan (conversations/inbox_ingest no existen). GREEN: 7/7; npm test 43/43, build ok. Arnés: publicación supabase_realtime (existe en Supabase). T5 completed.
+- 2026-12-03 L11 T6 RED: Cannot find module './meta'. GREEN: 10/10 (firma HMAC en tiempo constante, normalización WA/Messenger/IG ignorando status/echo/propios, buildSend con límites por canal). npm test 53/53, build ok, lint ok. Edge Functions meta-webhook (--no-verify-jwt, firma obligatoria) y meta-send (is_staff con el JWT del usuario) sin typecheck Deno local (no hay deno): se verifican al deployar. T6 completed.
