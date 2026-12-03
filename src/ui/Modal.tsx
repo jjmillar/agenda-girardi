@@ -10,10 +10,12 @@ interface Props {
   footer?: ReactNode
   /** Enlace secundario al final ("Para más información, ver … →"). */
   more?: ReactNode
+  /** Más ancho en escritorio (fichas). */
+  wide?: boolean
 }
 
 /** Pop-up estándar: hoja inferior en el celular, centrado en escritorio. Entra con el motion único y sale con fade. */
-export function Modal({ open, title, onClose, children, footer, more }: Props) {
+export function Modal({ open, title, onClose, children, footer, more, wide }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
   const [closing, setClosing] = useState(false)
@@ -45,14 +47,14 @@ export function Modal({ open, title, onClose, children, footer, more }: Props) {
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={wide ? 'modal modal--wide' : 'modal'}
       data-closing={closing || undefined}
       aria-labelledby={id}
       onCancel={(e) => { e.preventDefault(); setClosing(true) }}
       onClick={(e) => { if (e.target === e.currentTarget) setClosing(true) }}
       onTransitionEnd={(e) => { if (e.target === e.currentTarget) finish() }}
     >
-      <div className="modal__sheet">
+      <div className="modal__sheet" tabIndex={-1} autoFocus>
         <header className="modal__head">
           <h2 id={id} className="modal__title">{title}</h2>
           <button type="button" className="icon-btn" aria-label="Cerrar" onClick={() => setClosing(true)}>

@@ -80,7 +80,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Risk: none
   - UI: impeccable craft
   - Detalle: lista del día según S1 y CitaDialog (crear/editar: cliente con búsqueda o creación rápida, servicio, profesional filtrado por sede, sede, fecha, hora y estado). El error de choque se muestra como "Ese profesional ya tiene una cita en ese horario". El test cubre que abra en hoy, que la fecha persista en session, el estado vacío y el mensaje de choque.
-- [ ] T11 [S4] Clientes y ficha clínica
+- [x] T11 [S4] Clientes y ficha clínica
   - Files: src/modules/clientes/**, src/modules/clientes/Clientes.test.tsx
   - Test: src/modules/clientes/Clientes.test.tsx
   - Run: npx vitest run src/modules/clientes/Clientes.test.tsx
@@ -140,3 +140,5 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L15 Usuario: "si dale merge" / CEO "asi mismo. Usa bien el tema de los tildes para el html." → main = 53f9681 desplegado; CEO invitado (staff "Julián Millar", UTF-8 verificado: 14 bytes).
 - 2026-12-03 L16 T9 RED: Modal/Toggle/FloatingMenu no existen. GREEN: 6/6; npm test 75/75, build ok (aviso de chunk: supabase-js, 144 KB gzip; se dividirá por sección con lazy), lint ok. Revisión impeccable: capturas 390 claro/oscuro y 1440; "+" con anillo cuando está activo. T9 completed.
 - 2026-12-03 L17 T10 RED: lib/dates, Agenda y CitaDialog no existen. GREEN: 6/6 (hoy por defecto, fecha en sessionStorage, sede en localStorage, fila con hora/cliente/servicio/profesional/estado, choque 23P01 → "Ese profesional ya tiene una cita en ese horario" sin cerrar el pop-up). npm test 81/81, tsc ok, lint 0, build ok. Revisión impeccable (390 claro/oscuro, 1440, vacío, detalle, nueva cita): fila rehecha para que el chip no corte servicio/profesional. Detalle de cita en pop-up en el lugar con cambio de estado y enlace "Para más información… →" a la ficha. T10 completed.
+- 2026-12-03 L18 Usuario: "hace merge y sigue t11 y demas" → main = 2ee86c5.
+- 2026-12-03 L19 T11 RED: Clientes/ClienteDialog/FichaSheet/rut no existen. GREEN: 6/6 (RUT dígito verificador; RUT inválido no escribe y marca aria-invalid; consentimientos como switch, sin checkboxes; ficha vía open_clinical_record con limit 3/offset 0; 3 evoluciones + "Mostrar más (n)" pide 10 con offset; sin botón de editar evolución, "Corregir" crea una nueva con p_corrects). npm test 87/87, tsc ok, lint 0, build ok. Revisión impeccable (390 claro/oscuro, 1440 oscuro): foco inicial en la hoja y no en cerrar, botones-enlace sin subrayado, datos apilados en celular, foco al primer error, chip de corrección visible. Archivos: bucket fichas, validación de tamaño/tipo, URL firmada de 60 s. T11 completed.

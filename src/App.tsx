@@ -6,8 +6,11 @@ import { Shell } from './shell/Shell'
 import { CREATE_DIALOGS } from './shell/createRegistry'
 import { Agenda } from './modules/agenda/Agenda'
 import { CitaDialog } from './modules/agenda/CitaDialog'
+import { Clientes } from './modules/clientes/Clientes'
+import { ClienteDialog } from './modules/clientes/ClienteDialog'
 
 CREATE_DIALOGS.cita = CitaDialog
+CREATE_DIALOGS.cliente = ClienteDialog
 
 function Gate() {
   const { status } = useAuth()
@@ -24,7 +27,7 @@ function Gate() {
           <Shell>
             <Routes>
               <Route path="/" element={<Agenda />} />
-              <Route path="/clientes" element={<Page title="Clientes" />} />
+              <Route path="/clientes" element={<Clientes />} />
               <Route path="/servicios" element={<Page title="Servicios" />} />
               <Route path="/inventario" element={<Page title="Inventario" />} />
               <Route path="/inbox" element={<Page title="Inbox" />} />

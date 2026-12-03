@@ -27,5 +27,4 @@
 .appt[data-status='anulada'], .appt[data-status='no_asistio'] { border-left-color: var(--border-strong); }
 .appt[data-status='anulada'] .appt__client { text-decoration: line-through; color: var(--muted); }
 .appt--ghost { height: 72px; border-radius: 14px; background: var(--surface-alt); animation: pulse 1.2s var(--ease) infinite alternate; }
-@keyframes pulse { to { opacity: 0.55; } }
 .empty { display: grid; gap: 16px; justify-items: center; }

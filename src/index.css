@@ -150,7 +150,7 @@ select.input { appearance: none; padding-right: 40px; background-image: url("dat
 .combo__opt:hover { background: var(--surface-alt); }
 
 .facts { display: grid; gap: 12px; margin: 0; }
-.facts > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; align-items: baseline; }
+.facts > div { display: grid; grid-template-columns: 10.5rem 1fr; gap: 12px; align-items: baseline; }
 .facts dt { color: var(--muted); font-size: 0.9375rem; }
 .facts dd { margin: 0; }
 
@@ -162,3 +162,12 @@ select.input { appearance: none; padding-right: 40px; background-image: url("dat
 .chip[data-status='completada'] { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
 .chip[data-status='no_asistio'] { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); }
 .chip[data-status='anulada'] { background: var(--danger-bg); color: var(--danger); }
+@keyframes pulse { to { opacity: 0.55; } }
+
+a.btn, .btn { text-decoration: none; }
+.btn-text { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; font-weight: 600; }
+.form-row { align-items: start; }
+@media (max-width: 479px) {
+  .facts > div { grid-template-columns: 1fr; gap: 2px; }
+  .facts dt { font-size: 0.875rem; }
+}
