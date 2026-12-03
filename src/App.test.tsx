@@ -17,6 +17,8 @@ vi.mock('./lib/supabase', () => {
       order: () => q,
       gte: () => q,
       lt: () => q,
+      gt: () => q,
+      limit: () => q,
       maybeSingle: async () => ({ data: fake.staff, error: null }),
       then: (ok: (v: unknown) => void) => ok({ data: [], error: null }),
     }

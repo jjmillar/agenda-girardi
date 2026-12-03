@@ -8,6 +8,7 @@ import { Agenda } from './modules/agenda/Agenda'
 import { CitaDialog } from './modules/agenda/CitaDialog'
 import { Clientes } from './modules/clientes/Clientes'
 import { ClienteDialog } from './modules/clientes/ClienteDialog'
+import { Inbox } from './modules/inbox/Inbox'
 import { Inventario } from './modules/inventario/Inventario'
 import { ProductoDialog } from './modules/inventario/ProductoDialog'
 import { Servicios } from './modules/servicios/Servicios'
@@ -36,7 +37,7 @@ function Gate() {
               <Route path="/clientes" element={<Clientes />} />
               <Route path="/servicios" element={<Servicios />} />
               <Route path="/inventario" element={<Inventario />} />
-              <Route path="/inbox" element={<Page title="Inbox" />} />
+              <Route path="/inbox" element={<Inbox />} />
               <Route path="/ajustes" element={<Page title="Ajustes" />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
