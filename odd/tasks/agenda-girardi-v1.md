@@ -23,7 +23,7 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Run: npx vitest run supabase/tests/base.test.ts
   - Risk: item 2 (roles, RLS y MFA son la base de toda la seguridad)
   - Detalle: db.ts crea PGlite con btree_gist y pgcrypto, simula el esquema auth (`auth.users`, `auth.uid()`, `auth.jwt()` leyendo `request.jwt.claims`), los roles anon/authenticated/service_role y un esquema storage mínimo; aplica supabase/migrations en orden y expone `as(userId, aal)` y `anon()`. Los archivos de test usan `// @vitest-environment node`. La migración crea el enum `app_role`, la tabla `staff` (user_id, full_name, role, active), `mfa_ok()`, `my_role()`, `is_staff()`, `can_manage()` (ceo/admin), `is_ceo()`, revoca execute de PUBLIC por defecto y define RLS en staff (staff lee staff; nadie escribe directo). El test prueba que anon, un usuario sin staff, un staff con aal1 y un staff inactivo quedan denegados, y que un staff con aal2 se lee.
-- [ ] T2 [S5, S6, S11] Sedes, profesionales, servicios e inventario (esquema y RLS)
+- [x] T2 [S5, S6, S11] Sedes, profesionales, servicios e inventario (esquema y RLS)
   - Files: supabase/migrations/20261203000002_catalogo.sql, supabase/tests/catalogo.test.ts
   - Test: supabase/tests/catalogo.test.ts
   - Run: npx vitest run supabase/tests/catalogo.test.ts
@@ -128,3 +128,5 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-03 L3 Claude: dominio = subdominio agenda.esteticagirardi.com (DNS de la landing ya está en Netlify), PWA aislada y sin mezclar cookies con la landing. Ficha clínica = datos sensibles → MFA obligatorio y evoluciones append-only.
 - 2026-12-03 L4 T1 Gentle Shell: GREEN no logrado y diff rechazado (stubs de auth y usuarios de prueba dentro de la migración real, ids no-uuid, security definer sin search_path). Copia descartada; Claude implementa.
 - 2026-12-03 L5 T1 RED: `npx vitest run supabase/tests/base.test.ts` falló (relation "public.staff" does not exist). GREEN: 9/9 tras agregar el revoke global de execute (el per-schema no quita PUBLIC). npm test 10/10, build ok, lint ok. T1 completed.
+- 2026-12-03 L6 T2 Gentle Shell: partial otra vez (sin GREEN, tocó odd/, anon con grants por defecto, stock sin productos sin movimientos). Descartado. Desde aquí implementa Claude (0/2 del worker en el free tier).
+- 2026-12-03 L7 T2 RED: relation "public.sedes" does not exist. GREEN: 8/8 (aserciones de stock comparan Number(): numeric(12,2) llega como '20.00'). npm test 18/18, build ok, lint ok. T2 completed.
