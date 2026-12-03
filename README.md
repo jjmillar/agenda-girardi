@@ -15,3 +15,8 @@ Vite + React + TypeScript. Tests con Vitest + Testing Library.
 ODD: cada funcionalidad se documenta en `odd/tasks/<feature>.md` y se implementa una tarea por commit, con el test escrito primero.
 
 > Repo público: nunca subir datos reales de clientes ni secretos.
+
+## Supabase y Netlify
+- Supabase: proyecto `sfjrukybjpzzocyalgeg` (sa-east-1). Migraciones en `supabase/migrations`, con RLS en toda tabla.
+- Variables: copiar `.env.example` a `.env.local`. En Netlify ya están cargadas.
+- Deploy: cada push a `main` publica en https://agenda-girardi.netlify.app.
