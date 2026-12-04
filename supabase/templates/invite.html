@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Te invitaron a Agenda Girardi</title>
+</head>
+<body style="margin:0;padding:0;background:#f4f7fc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#15233f">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7fc">
+    <tr><td align="center" style="padding:32px 16px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border:1px solid #d3e0f2;border-radius:20px">
+        <tr><td style="padding:32px 32px 8px">
+          <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+            <td><img src="https://agenda.esteticagirardi.com/icons/icon-192.png" width="40" height="40" alt="" style="display:block;border-radius:10px"></td>
+            <td style="padding-left:12px;font-size:17px;font-weight:700;color:#2c56a3">Agenda Girardi</td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="padding:16px 32px 24px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          <tr><td style="font-size:24px;line-height:30px;font-weight:700;padding-bottom:12px">Te invitaron a Agenda Girardi</td></tr>
+          <tr><td style="font-size:16px;line-height:24px;color:#15233f;padding-bottom:16px">Girardi Clínica te dio acceso a su agenda. Crea tu contraseña y activa la verificación en 2 pasos para entrar. El enlace sirve una sola vez y vence en 1 hora; si vence, pídele al CEO que te invite de nuevo.</td></tr>
+          <tr><td style="padding:8px 0 24px">
+            <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#2c56a3;color:#ffffff;text-decoration:none;font-weight:600;font-size:16px;line-height:20px;padding:14px 28px;border-radius:999px">Crear mi contraseña</a>
+          </td></tr>
+          <tr><td style="font-size:13px;line-height:20px;color:#526182;padding-bottom:8px">Si el botón no funciona, copia este enlace en el navegador:<br><a href="{{ .ConfirmationURL }}" style="color:#2c56a3;word-break:break-all">{{ .ConfirmationURL }}</a></td></tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:16px 32px 28px;border-top:1px solid #d3e0f2;font-size:13px;line-height:20px;color:#526182">Si no esperabas esta invitación, ignora este correo: sin crear contraseña no se activa ninguna cuenta.</td></tr>
+      </table>
+      <p style="font-size:12px;color:#526182;margin:16px 0 0">Agenda Girardi · Girardi Clínica</p>
+    </td></tr>
+  </table>
+</body>
+</html>

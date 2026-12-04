@@ -282,22 +282,19 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // Correos en español con la marca (supabase/templates).
+      "template": {
+        "invite": { "subject": "Te invitaron a Agenda Girardi", "content_path": "./supabase/templates/invite.html" },
+        "recovery": { "subject": "Cambia tu contraseña de Agenda Girardi", "content_path": "./supabase/templates/recovery.html" },
+        "email_change": { "subject": "Confirma tu nuevo correo en Agenda Girardi", "content_path": "./supabase/templates/email_change.html" },
+        "reauthentication": { "subject": "Tu código de confirmación de Agenda Girardi", "content_path": "./supabase/templates/reauthentication.html" }
+      },
 
-      // Uncomment to customize notification email template
-      // "notification": {
-      //   "password_changed": {
-      //     "enabled": true,
-      //     "subject": "Your password has been changed",
-      //     "content_path": "./supabase/templates/password_changed_notification.html"
-      //   }
-      // },
+      // Avisos de seguridad: cambio de contraseña y activación de la verificación en 2 pasos.
+      "notification": {
+        "password_changed": { "enabled": true, "subject": "Tu contraseña de Agenda Girardi cambió", "content_path": "./supabase/templates/password_changed.html" },
+        "mfa_factor_enrolled": { "enabled": true, "subject": "Activaste la verificación en 2 pasos", "content_path": "./supabase/templates/mfa_factor_enrolled.html" }
+      },
     },
 
     "sms": {
