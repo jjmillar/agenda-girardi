@@ -59,8 +59,9 @@ describe('T4 citas', () => {
     expect(a.status).toBe('agendada')
   })
 
-  it('un profesional no puede tener dos citas que se crucen', async () => {
-    await expect(book(admin, pro1, '2026-12-10T10:30:00-03:00')).rejects.toThrow(/exclusion|conflicting/)
+  it('I3: un profesional puede tener citas que se cruzan (la agenda avisa, no bloquea)', async () => {
+    const cruce = await book(admin, pro1, '2026-12-10T10:30:00-03:00')
+    await db.as(admin).query(`update public.appointments set status = 'anulada' where id = $1`, [cruce.id])
     // otro profesional a la misma hora sí, y la misma profesional justo al terminar también
     await book(admin, pro2, '2026-12-10T10:30:00-03:00')
     await book(admin, pro1, '2026-12-10T11:00:00-03:00')
