@@ -12,7 +12,7 @@ Traer a Agenda Girardi todos los contactos de Agendapia, fusionando duplicados, 
 ## Tasks
 - [x] I-T1 [I3, I4] Base: quitar el anti-choque, tabla privada import_links
   - Files: supabase/migrations/20261204000014_importacion.sql, supabase/tests/citas.test.ts, supabase/tests/importacion.test.ts
-- [ ] I-T2 [I3] Aviso de cruce en Nueva cita ("Agendar igual")
+- [x] I-T2 [I3] Aviso de cruce en Nueva cita ("Agendar igual")
   - Files: src/modules/agenda/CitaDialog.tsx, src/modules/agenda/Agenda.test.tsx
   - UI: impeccable (Operate). Capturas 390/1440, claro/oscuro.
 - [ ] I-T3 [I1, I2] Exportación, fusión e importación (script privado fuera del repo, con OK del usuario)
@@ -23,3 +23,4 @@ Traer a Agenda Girardi todos los contactos de Agendapia, fusionando duplicados, 
 
 ## Log
 - 2026-12-04 L1 I-T1 RED: 3 (cruce rechazado por appointments_no_overlap; import_links inexistente). GREEN: se quita el anti-choque (índice por profesional y hora para el aviso), import_links (source/entity/external_id → local_id) con RLS y privilegios solo para service_role. BD 71/71.
+- 2026-12-04 L2 I-T2 RED: 2 (sin aviso de cruce). GREEN: "Nueva cita" consulta las citas vigentes del profesional que se cruzan con el horario; si hay, muestra el aviso (hora y cliente) y el botón pasa a "Agendar igual"; cambiar profesional, día, hora o servicio vuelve a revisar. QA 390/1440 claro/oscuro: corregido el pop-up que en pantallas bajas dejaba el botón fuera (max-height con % sin alto definido; ahora 92dvh y cuerpo con min-height 0). npm test 155/155.

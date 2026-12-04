@@ -75,10 +75,12 @@ describe('T10 pop-up de cita', () => {
       .toBe('El profesional no atiende en esa sede')
   })
 
-  it('al chocar el horario muestra el mensaje y no se cierra', async () => {
-    mock.errors.appointments = { code: '23P01', message: 'conflicting key value violates exclusion constraint' }
+  it('I3: si el horario se cruza con otra cita avisa y pide confirmar; luego agenda igual', async () => {
+    const day = todayISO()
+    mock.tables.appointments = [{ id: 'a9', starts_at: new Date(`${day}T10:30`).toISOString(), ends_at: new Date(`${day}T11:30`).toISOString(),
+      status: 'confirmada', client: { first_names: 'Bea', last_name_p: 'QA' } }]
     const onClose = vi.fn()
-    render(<CitaDialog open onClose={onClose} />)
+    render(<CitaDialog open onClose={onClose} date={day} />)
     fireEvent.change(screen.getByLabelText('Cliente'), { target: { value: 'Ana' } })
     fireEvent.click(await screen.findByRole('option', { name: /Ana QA/ }))
     fireEvent.change(await screen.findByLabelText('Servicio'), { target: { value: 'sv1' } })
@@ -86,10 +88,32 @@ describe('T10 pop-up de cita', () => {
     fireEvent.change(await screen.findByLabelText('Profesional'), { target: { value: 'p1' } })
     fireEvent.change(screen.getByLabelText('Hora'), { target: { value: '10:00' } })
     fireEvent.click(screen.getByRole('button', { name: 'Agendar' }))
-    expect(await screen.findByRole('alert')).toHaveTextContent('Ese profesional ya tiene una cita en ese horario')
-    expect(onClose).not.toHaveBeenCalled()
-    const w = mock.writes.find((x) => x.table === 'appointments')
-    expect(w?.values).toMatchObject({ client_id: 'c1', service_id: 'sv1', professional_id: 'p1', sede_id: 's1' })
+    const warn = await screen.findByRole('alert')
+    expect(warn).toHaveTextContent('Dra. QA ya tiene una cita que se cruza')
+    expect(warn).toHaveTextContent('10:30–11:30 · Bea QA')
+    expect(mock.writes.find((x) => x.table === 'appointments')).toBeUndefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Agendar igual' }))
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(mock.writes.find((x) => x.table === 'appointments')?.values)
+      .toMatchObject({ client_id: 'c1', service_id: 'sv1', professional_id: 'p1', sede_id: 's1' })
+  })
+
+  it('cambiar el horario después del aviso vuelve a revisar el cruce', async () => {
+    const day = todayISO()
+    mock.tables.appointments = [{ id: 'a9', starts_at: new Date(`${day}T10:30`).toISOString(), ends_at: new Date(`${day}T11:30`).toISOString(),
+      status: 'confirmada', client: { first_names: 'Bea', last_name_p: 'QA' } }]
+    render(<CitaDialog open onClose={vi.fn()} date={day} />)
+    fireEvent.change(screen.getByLabelText('Cliente'), { target: { value: 'Ana' } })
+    fireEvent.click(await screen.findByRole('option', { name: /Ana QA/ }))
+    fireEvent.change(await screen.findByLabelText('Servicio'), { target: { value: 'sv1' } })
+    fireEvent.change(screen.getByLabelText('Sede'), { target: { value: 's1' } })
+    fireEvent.change(await screen.findByLabelText('Profesional'), { target: { value: 'p1' } })
+    fireEvent.change(screen.getByLabelText('Hora'), { target: { value: '10:00' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Agendar' }))
+    await screen.findByRole('alert')
+    fireEvent.change(screen.getByLabelText('Hora'), { target: { value: '10:15' } })
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Agendar' })).toBeInTheDocument()
   })
 })
 

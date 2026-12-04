@@ -1,8 +1,8 @@
-import { CalendarPlus } from 'lucide-react'
+import { CalendarPlus, TriangleAlert } from 'lucide-react'
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react'
 import { supabase } from '../../lib/supabase'
 import { readPersisted } from '../../lib/persist'
-import { clp, todayISO } from '../../lib/dates'
+import { clp, timeHM, todayISO } from '../../lib/dates'
 import { notifyChanged } from '../../lib/events'
 import { Modal } from '../../ui/Modal'
 import { Toggle } from '../../ui/Toggle'
@@ -11,6 +11,7 @@ import { citaError } from './citaError'
 interface Service { id: string; name: string; duration_min: number; price: number }
 interface Sede { id: string; name: string }
 interface Pro { id: string; full_name: string; professional_sedes: { sede_id: string }[] }
+interface Overlap { id: string; starts_at: string; ends_at: string; client: { first_names: string; last_name_p: string | null } | null }
 interface ClientHit { id: string; first_names: string; last_name_p: string | null; last_name_m: string | null; phone: string | null; rut: string | null; email?: string | null }
 
 const fullName = (c: ClientHit) => [c.first_names, c.last_name_p, c.last_name_m].filter(Boolean).join(' ')
@@ -31,6 +32,11 @@ export function CitaDialog({ open, onClose, date }: { open: boolean; onClose: ()
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [sendMail, setSendMail] = useState(true)
+  // I3: la base permite cruces; si los hay, se avisa y el segundo clic agenda igual.
+  const [overlaps, setOverlaps] = useState<Overlap[] | null>(null)
+  const slotKey = `${proId}|${day}|${time}|${serviceId}`
+  const [warnedKey, setWarnedKey] = useState('')
+  const warned = overlaps !== null && overlaps.length > 0 && warnedKey === slotKey
 
   useEffect(() => {
     let alive = true
@@ -69,9 +75,19 @@ export function CitaDialog({ open, onClose, date }: { open: boolean; onClose: ()
     if (!ready || saving) return
     setSaving(true)
     setError('')
+    const startsAt = new Date(`${day}T${time}`)
+    if (!warned) {
+      const endsAt = new Date(startsAt.getTime() + (service?.duration_min ?? 0) * 60000)
+      const { data: hits } = await supabase.from('appointments')
+        .select('id, starts_at, ends_at, client:clients(first_names, last_name_p)')
+        .eq('professional_id', proId).lt('starts_at', endsAt.toISOString()).gt('ends_at', startsAt.toISOString())
+        .not('status', 'in', '(anulada,no_asistio)').order('starts_at')
+      const found = (hits ?? []) as unknown as Overlap[]
+      if (found.length > 0) { setOverlaps(found); setWarnedKey(slotKey); setSaving(false); return }
+    }
     const { data: created, error: err } = await supabase.from('appointments').insert({
       client_id: client!.id, service_id: serviceId, professional_id: proId, sede_id: sedeId,
-      starts_at: new Date(`${day}T${time}`).toISOString(), notes: notes.trim() || null,
+      starts_at: startsAt.toISOString(), notes: notes.trim() || null,
     }).select('id').single()
     setSaving(false)
     if (err) { setError(citaError(err)); return }
@@ -85,9 +101,25 @@ export function CitaDialog({ open, onClose, date }: { open: boolean; onClose: ()
   return (
     <Modal open={open} title="Nueva cita" onClose={onClose}
       footer={<button type="submit" form="cita-form" className="btn btn-primary btn-block" disabled={!ready || saving}>
-        <CalendarPlus size={20} strokeWidth={1.75} aria-hidden />{saving ? 'Agendando…' : 'Agendar'}</button>}>
+        <CalendarPlus size={20} strokeWidth={1.75} aria-hidden />{saving ? 'Agendando…' : warned ? 'Agendar igual' : 'Agendar'}</button>}>
       <form id="cita-form" className="form-grid" onSubmit={submit} noValidate>
         {error && <p className="alert" role="alert">{error}</p>}
+        {warned && (
+          <div className="alert alert--warn" role="alert">
+            <TriangleAlert size={20} strokeWidth={1.75} aria-hidden />
+            <div>
+              <p className="strong">{pros.find((p) => p.id === proId)?.full_name ?? 'El profesional'} ya tiene una cita que se cruza</p>
+              <ul className="alert__list">
+                {overlaps!.map((o) => (
+                  <li key={o.id} className="num">
+                    {timeHM(o.starts_at)}–{timeHM(o.ends_at)}{o.client ? ` · ${[o.client.first_names, o.client.last_name_p].filter(Boolean).join(' ')}` : ''}
+                  </li>
+                ))}
+              </ul>
+              <p>Si igual la atiende, toca «Agendar igual».</p>
+            </div>
+          </div>
+        )}
 
         <div className="field combo">
           <label htmlFor="cita-cliente">Cliente</label>

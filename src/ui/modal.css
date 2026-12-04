@@ -22,7 +22,7 @@
 .modal__sheet {
   display: flex;
   flex-direction: column;
-  max-height: min(92dvh, 100%);
+  max-height: 92dvh;
   background: var(--surface);
   border: 1px solid var(--border);
   border-bottom: none;
@@ -35,7 +35,7 @@
   padding: 16px 12px 8px 20px;
 }
 .modal__title { font-size: 1.25rem; font-weight: 650; }
-.modal__body { padding: 8px 20px 20px; overflow: auto; overscroll-behavior: contain; display: grid; gap: 16px; }
+.modal__body { padding: 8px 20px 20px; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; gap: 16px; }
 .modal__foot {
   display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap;
   padding: 12px 20px 16px; border-top: 1px solid var(--border);
