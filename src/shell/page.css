@@ -1,17 +1,23 @@
 .page {
+  --page-top: max(20px, env(safe-area-inset-top)); --page-x: 16px;
+  position: relative;
   width: 100%; max-width: 46rem; margin: 0 auto;
-  padding: max(20px, env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom));
+  padding: var(--page-top) var(--page-x) calc(112px + env(safe-area-inset-bottom));
   display: grid; gap: 20px; align-content: start;
 }
+/* Marca en la línea del título, a la derecha, fuera del flujo: no empuja nada hacia abajo. */
 .page__brand {
-  display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: -8px;
+  position: absolute; top: var(--page-top); right: var(--page-x); height: 2.4rem; /* = alto de línea del título */
+  display: flex; align-items: center; gap: 8px;
   font-size: .95rem; font-weight: 650; letter-spacing: -0.01em; color: var(--primary);
 }
 .page__brand img { display: block; flex: none; }
 .page__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .page__titles { display: grid; gap: 2px; }
-.page__title { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+/* La marca ocupa la derecha de la línea del título: las acciones van siempre bajo los títulos. */
+.page__head:has(.page__actions) .page__titles { flex: 1 1 100%; }
+.page__title { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; padding-inline-end: 10.5rem; }
 .page__sub { font-size: 1rem; }
 .page__actions { display: flex; gap: 8px; align-items: center; }
 .empty { padding: 32px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
-@media (min-width: 720px) { .page { padding-left: 24px; padding-right: 24px; } }
+@media (min-width: 720px) { .page { --page-x: 24px; } }
