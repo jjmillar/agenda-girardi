@@ -1,12 +1,12 @@
 // Permisos por rol (S6). Espejo de la base: la seguridad real la imponen RLS y las RPC; esto solo decide qué mostrar.
-export type Role = 'ceo' | 'admin' | 'nicole'
+export type Role = 'ceo' | 'admin' | 'owner'
 
 export type Action =
   | 'create.cita' | 'create.cliente' | 'create.servicio' | 'create.producto'
   | 'create.profesional' | 'create.sede' | 'create.usuario'
   | 'clinical.read' | 'inbox' | 'manage.catalog' | 'manage.users' | 'manage.meta'
 
-const ALL: Role[] = ['ceo', 'admin', 'nicole']
+const ALL: Role[] = ['ceo', 'admin', 'owner']
 const MANAGERS: Role[] = ['ceo', 'admin']
 const CEO: Role[] = ['ceo']
 
@@ -41,4 +41,4 @@ const CREATE: { key: CreateKey; label: string; action: Action }[] = [
 
 export const createOptions = (role: Role | null | undefined) => CREATE.filter((o) => can(role, o.action))
 
-export const ROLE_LABEL: Record<Role, string> = { ceo: 'CEO', admin: 'Admin', nicole: 'Nicole' }
+export const ROLE_LABEL: Record<Role, string> = { ceo: 'CEO', admin: 'Admin', owner: 'Owner' }

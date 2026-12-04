@@ -9,7 +9,7 @@ beforeAll(async () => {
   db = await createTestDb()
   ceo = await db.addStaff('ceo')
   admin = await db.addStaff('admin')
-  nicole = await db.addStaff('nicole')
+  nicole = await db.addStaff('owner')
 })
 afterAll(() => db.close())
 
@@ -28,11 +28,11 @@ describe('T7 usuarios y permisos (solo CEO)', () => {
   it('el CEO cambia roles y queda auditado', async () => {
     await db.as(ceo).query(`select public.set_staff_role($1, 'admin')`, [nicole])
     expect((await role(nicole)).role).toBe('admin')
-    await db.as(ceo).query(`select public.set_staff_role($1, 'nicole')`, [nicole])
+    await db.as(ceo).query(`select public.set_staff_role($1, 'owner')`, [nicole])
     const audit = await db.as(ceo).query<{ action: string; actor: string; target: string; detail: { from: string; to: string } }>(
       `select action, actor, target, detail from public.audit_log where action = 'staff.role' order by at`)
     expect(audit).toHaveLength(2)
-    expect(audit[0]).toMatchObject({ actor: ceo, target: nicole, detail: { from: 'nicole', to: 'admin' } })
+    expect(audit[0]).toMatchObject({ actor: ceo, target: nicole, detail: { from: 'owner', to: 'admin' } })
   })
 
   it('nadie se cambia su propio rol ni se desactiva a sí mismo', async () => {
@@ -66,13 +66,13 @@ describe('T7 usuarios y permisos (solo CEO)', () => {
   it('registrar un invitado es solo para service role y nunca como CEO', async () => {
     const invited = await db.createUser()
     await expect(
-      db.as(ceo).query(`select public.register_invited_staff($1, $2, 'QA Invitada', 'nicole')`, [ceo, invited]),
+      db.as(ceo).query(`select public.register_invited_staff($1, $2, 'QA Invitada', 'owner')`, [ceo, invited]),
     ).rejects.toThrow(/permission denied/)
     await expect(
       db.service().query(`select public.register_invited_staff($1, $2, 'QA', 'ceo')`, [ceo, invited]),
     ).rejects.toThrow(/admin o nicole/)
-    await db.service().query(`select public.register_invited_staff($1, $2, 'QA Invitada', 'nicole')`, [ceo, invited])
-    expect(await role(invited)).toEqual({ role: 'nicole', active: true })
+    await db.service().query(`select public.register_invited_staff($1, $2, 'QA Invitada', 'owner')`, [ceo, invited])
+    expect(await role(invited)).toEqual({ role: 'owner', active: true })
     const [a] = await db.as(ceo).query<{ actor: string }>(`select actor from public.audit_log where action = 'staff.invite'`)
     expect(a.actor).toBe(ceo)
   })

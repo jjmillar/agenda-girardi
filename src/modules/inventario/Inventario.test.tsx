@@ -54,7 +54,7 @@ describe('T12 inventario (S5)', () => {
   })
 
   it('nicole ve el inventario pero no puede editar ni registrar movimientos', async () => {
-    auth.role = 'nicole'
+    auth.role = 'owner'
     renderInv()
     fireEvent.click(await screen.findByRole('button', { name: /Ácido hialurónico 1 ml/ }))
     expect(await screen.findByRole('heading', { name: 'Ácido hialurónico 1 ml' })).toBeInTheDocument()
@@ -90,7 +90,7 @@ describe('T12 inventario (S5)', () => {
 
 describe('T12 servicios', () => {
   it('nicole ve los servicios con sus insumos, sin botones de editar', async () => {
-    auth.role = 'nicole'
+    auth.role = 'owner'
     render(<MemoryRouter><Servicios /></MemoryRouter>)
     fireEvent.click(await screen.findByRole('button', { name: /Relleno de labios/ }))
     expect(await screen.findByText('Ácido hialurónico 1 ml')).toBeInTheDocument()

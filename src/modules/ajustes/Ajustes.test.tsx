@@ -27,7 +27,7 @@ beforeEach(() => {
   auth.role = 'ceo'
   resetInstallState()
   resetMock({
-    staff: [{ user_id: 'me', full_name: 'QA', role: 'ceo', active: true }, { user_id: 'u2', full_name: 'Nicole', role: 'nicole', active: true }],
+    staff: [{ user_id: 'me', full_name: 'QA', role: 'ceo', active: true }, { user_id: 'u2', full_name: 'Nicole', role: 'owner', active: true }],
     meta_connection: [{ whatsapp_connected: false, instagram_connected: false, messenger_connected: false, page_name: null, whatsapp_number: null }],
     sedes: [{ id: 's1', name: 'Santiago', address: null, phone: null, active: true }],
     professionals: [],
@@ -57,7 +57,7 @@ describe('T14 instalar la app (S9)', () => {
 
 describe('T14 secciones por rol', () => {
   it('nicole solo ve Instalar, Mi cuenta y Tema', () => {
-    auth.role = 'nicole'
+    auth.role = 'owner'
     renderAjustes()
     for (const s of ['Instalar la app', 'Mi cuenta', 'Tema']) expect(section(s)).toBeInTheDocument()
     for (const s of ['Usuarios', 'Conexión con Meta', 'Sedes y profesionales']) expect(section(s)).not.toBeInTheDocument()

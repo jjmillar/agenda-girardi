@@ -4,11 +4,11 @@ Software personal de Girardi Clínica. Maneja fichas clínicas (datos de salud s
 
 ## Reglas
 1. **Sin registro público.** Solo entran usuarios que el CEO invita (Edge Function `invite-staff`). Signups deshabilitados en Supabase Auth.
-2. **MFA solo para el CEO (decisión del usuario, 2026-12-04).** Toda política RLS pasa por `is_staff()`, `can_manage()` o `is_ceo()`, que llaman a `mfa_ok()`: admin y nicole pasan con contraseña (aal1); el CEO necesita `aal2`, y sin él no tiene ningún permiso. Un helper nuevo debe seguir pasando por `mfa_ok()`.
+2. **MFA solo para el CEO (decisión del usuario, 2026-12-04).** Toda política RLS pasa por `is_staff()`, `can_manage()` o `is_ceo()`, que llaman a `mfa_ok()`: admin y owner pasan con contraseña (aal1); el CEO necesita `aal2`, y sin él no tiene ningún permiso. Un helper nuevo debe seguir pasando por `mfa_ok()`.
 3. **Roles** (`app_role`):
    - `ceo`: todo, más usuarios/permisos y la conexión con Meta (`is_ceo()`).
    - `admin`: todo menos usuarios/permisos y Meta (`can_manage()`).
-   - `nicole`: agenda, clientes con ficha clínica e inbox; lee servicios e inventario sin editarlos (`is_staff()`).
+   - `owner` (antes `nicole`; es Nicole Vollaire): agenda, clientes con ficha clínica, inbox y contabilidad; lee servicios e inventario sin editarlos (`is_staff()`).
 4. **RLS en todas las tablas.** Sin política de escritura = no se escribe. `staff` solo cambia por RPC del CEO o service role.
 5. **Funciones:** nacen sin `execute` para PUBLIC/anon/authenticated (default privileges en la migración base). Cada RPC lleva `grant execute … to authenticated` explícito. Las `security definer` llevan `set search_path = ''` y nombres calificados.
 6. **Ficha clínica:** las evoluciones son append-only (no se editan ni se borran) y cada apertura queda en `clinical_access_log`. Los archivos van en un bucket privado con URLs firmadas de vida corta.

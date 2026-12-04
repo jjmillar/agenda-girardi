@@ -5,7 +5,7 @@ import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
 import { addDays, todayISO } from '../../lib/dates'
 
 vi.mock('../../lib/supabase', () => ({ supabase: supabaseMock }))
-vi.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ role: 'nicole', can: () => true }) }))
+vi.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ role: 'owner', can: () => true }) }))
 
 const { Agenda } = await import('./Agenda')
 const { CitaDialog } = await import('./CitaDialog')

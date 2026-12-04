@@ -47,7 +47,7 @@ alter default privileges in schema public grant all on sequences to anon, authen
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 `
 
-export type Role = 'ceo' | 'admin' | 'nicole'
+export type Role = 'ceo' | 'admin' | 'owner'
 export type Aal = 'aal1' | 'aal2'
 
 export interface Session {

@@ -45,7 +45,7 @@ export function UsuariosSection() {
                 <span className="users__ctl">
                   <select className="input input--sm" aria-label={`Rol de ${u.full_name}`} value={u.role} disabled={self}
                     onChange={(e) => void call('set_staff_role', { p_user: u.user_id, p_role: e.target.value })}>
-                    {(['ceo', 'admin', 'nicole'] as Role[]).map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
+                    {(['ceo', 'admin', 'owner'] as Role[]).map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
                   </select>
                   <button type="button" role="switch" aria-checked={u.active} aria-label={`Acceso de ${u.full_name}`} disabled={self}
                     className="toggle__switch" onClick={() => void call('set_staff_active', { p_user: u.user_id, p_active: !u.active })}>
@@ -57,7 +57,7 @@ export function UsuariosSection() {
           })}
         </ul>
       )}
-      <p className="small muted">Admin: todo menos usuarios y Meta. Nicole: agenda, clientes con ficha e inbox; ve servicios e inventario sin editarlos.</p>
+      <p className="small muted">Admin: todo menos usuarios, Meta y contabilidad. Owner: agenda, clientes con ficha, inbox y contabilidad; ve servicios e inventario sin editarlos.</p>
       <button type="button" className="btn btn-primary" onClick={() => setInviting(true)}><UserPlus size={20} strokeWidth={1.75} aria-hidden />Invitar usuario</button>
       {inviting && <InviteDialog open onClose={() => setInviting(false)} />}
     </>
@@ -73,7 +73,7 @@ async function fnError(err: unknown) {
 export function InviteDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
-  const [role, setRole] = useState<'admin' | 'nicole'>('admin')
+  const [role, setRole] = useState<'admin' | 'owner'>('admin')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   async function submit(e: FormEvent) {
@@ -97,7 +97,7 @@ export function InviteDialog({ open, onClose }: { open: boolean; onClose: () => 
         <div className="field"><label htmlFor="inv-name">Nombre</label><input id="inv-name" className="input" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} /></div>
         <fieldset className="segmented">
           <legend className="visually-hidden">Permiso</legend>
-          {(['admin', 'nicole'] as const).map((r) => (
+          {(['admin', 'owner'] as const).map((r) => (
             <label key={r} className="segmented__opt"><input type="radio" name="inv-role" checked={role === r} onChange={() => setRole(r)} /><span>{ROLE_LABEL[r]}</span></label>
           ))}
         </fieldset>

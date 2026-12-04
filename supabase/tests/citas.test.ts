@@ -11,7 +11,7 @@ const one = async <T>(p: Promise<T[]>) => (await p)[0]
 beforeAll(async () => {
   db = await createTestDb()
   admin = await db.addStaff('admin')
-  nicole = await db.addStaff('nicole')
+  nicole = await db.addStaff('owner')
   const sede = (n: string) => one(db.admin.query<{ id: string }>('select id from public.sedes where name = $1', [n]))
   santiago = (await sede('Santiago')).id
   calama = (await sede('Calama')).id

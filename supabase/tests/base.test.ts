@@ -9,7 +9,7 @@ beforeAll(async () => {
   db = await createTestDb()
   ceo = await db.addStaff('ceo')
   admin = await db.addStaff('admin')
-  nicole = await db.addStaff('nicole')
+  nicole = await db.addStaff('owner')
   inactive = await db.addStaff('admin', { active: false })
   outsider = await db.createUser()
 })
@@ -42,7 +42,7 @@ describe('T1 base: roles, MFA y RLS en staff', () => {
   it('un staff activo con aal2 lee staff y conoce su rol', async () => {
     expect(await db.as(nicole).query('select * from public.staff')).toHaveLength(4)
     const [r] = await db.as(nicole).query('select public.my_role() as role, public.can_manage() as m, public.is_ceo() as c')
-    expect(r).toEqual({ role: 'nicole', m: false, c: false })
+    expect(r).toEqual({ role: 'owner', m: false, c: false })
     const [a] = await db.as(admin).query('select public.can_manage() as m, public.is_ceo() as c')
     expect(a).toEqual({ m: true, c: false })
     const [c] = await db.as(ceo).query('select public.can_manage() as m, public.is_ceo() as c')

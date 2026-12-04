@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
 
 vi.mock('../../lib/supabase', () => ({ supabase: supabaseMock }))
-vi.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ role: 'nicole', can: () => true }) }))
+vi.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ role: 'owner', can: () => true }) }))
 
 const { Clientes } = await import('./Clientes')
 const { ClienteDialog } = await import('./ClienteDialog')

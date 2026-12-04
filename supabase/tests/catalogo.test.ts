@@ -10,7 +10,7 @@ beforeAll(async () => {
   db = await createTestDb()
   ceo = await db.addStaff('ceo')
   admin = await db.addStaff('admin')
-  nicole = await db.addStaff('nicole')
+  nicole = await db.addStaff('owner')
   santiago = (await db.admin.query<{ id: string }>(`select id from public.sedes where name = 'Santiago'`))[0].id
 })
 afterAll(() => db.close())

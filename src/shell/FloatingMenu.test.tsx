@@ -13,7 +13,7 @@ const setup = (role: Role, onCreate = vi.fn()) => {
 
 describe('T9 menú flotante (S2) y botón crear (S3)', () => {
   it('el círculo abre el menú con todas las secciones y aparece el "+"', () => {
-    setup('nicole')
+    setup('owner')
     const fab = screen.getByRole('button', { name: 'Abrir menú' })
     expect(fab).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('button', { name: 'Crear' })).not.toBeInTheDocument()
@@ -26,7 +26,7 @@ describe('T9 menú flotante (S2) y botón crear (S3)', () => {
   })
 
   it('"+" ofrece Cita primero y solo lo que el rol puede crear', () => {
-    const onCreate = setup('nicole')
+    const onCreate = setup('owner')
     fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }))
     fireEvent.click(screen.getByRole('button', { name: 'Crear' }))
     const list = screen.getByRole('menu', { name: 'Crear' })

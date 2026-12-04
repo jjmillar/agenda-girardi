@@ -9,7 +9,7 @@ beforeAll(async () => {
   db = await createTestDb()
   ceo = await db.addStaff('ceo')
   admin = await db.addStaff('admin')
-  nicole = await db.addStaff('nicole')
+  nicole = await db.addStaff('owner')
 })
 afterAll(() => db.close())
 

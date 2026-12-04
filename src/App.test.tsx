@@ -68,7 +68,7 @@ describe('T8 acceso: login, MFA obligatorio y rol', { timeout: 20000 }, () => {
 
   it('T18: nicole y admin entran solo con contraseña (aal1, sin factor)', async () => {
     fake.session = { user: { id: 'u1' } }
-    fake.staff = { role: 'nicole', full_name: 'Nicole QA', active: true }
+    fake.staff = { role: 'owner', full_name: 'Nicole QA', active: true }
     render(<App />)
     expect(await screen.findByRole('heading', { name: 'Hoy' }, { timeout: 15000 })).toBeInTheDocument()
     expect(screen.queryByText(/verificación en 2 pasos/i)).not.toBeInTheDocument()
@@ -110,7 +110,7 @@ describe('T8 acceso: login, MFA obligatorio y rol', { timeout: 20000 }, () => {
     fake.session = { user: { id: 'u1' } }
     fake.aal = { currentLevel: 'aal2', nextLevel: 'aal2' }
     fake.factors = [{ id: 'f1', status: 'verified' }]
-    fake.staff = { role: 'nicole', full_name: 'Nicole QA', active: true }
+    fake.staff = { role: 'owner', full_name: 'Nicole QA', active: true }
     render(<App />)
     expect(await screen.findByRole('heading', { name: 'Hoy' }, { timeout: 15000 })).toBeInTheDocument()
   })

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { can, type Role } from '../../auth/permissions'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
 
-const auth = vi.hoisted(() => ({ role: 'nicole' as Role }))
+const auth = vi.hoisted(() => ({ role: 'owner' as Role }))
 vi.mock('../../lib/supabase', () => ({ supabase: supabaseMock }))
 vi.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ role: auth.role, can: (a: Parameters<typeof can>[1]) => can(auth.role, a) }) }))
 
@@ -19,7 +19,7 @@ const CONVS = [
 ]
 
 beforeEach(() => {
-  auth.role = 'nicole'
+  auth.role = 'owner'
   resetMock({ conversations: CONVS, messages: [{ id: 'm1', direction: 'in', body: '¿Tienen hora mañana?', status: 'received', sent_at: '2026-12-03T12:00:00Z' }], clients: [] })
 })
 const renderInbox = () => render(<MemoryRouter><Inbox /></MemoryRouter>)

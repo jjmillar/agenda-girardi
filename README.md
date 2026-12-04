@@ -25,7 +25,7 @@ ODD: cada funcionalidad se documenta en `odd/tasks/<feature>.md` y se implementa
 - **Auth:** sin registro público. Solo entra quien el CEO invita, con contraseña de 10 caracteres o más (mayúsculas, minúsculas y números). La verificación en 2 pasos (TOTP) es obligatoria solo para el CEO, que administra usuarios y Meta.
 
 ## Permisos
-| | CEO | Admin | Nicole |
+| | CEO | Admin | Owner |
 |---|---|---|---|
 | Agenda, clientes y ficha clínica, inbox | sí | sí | sí |
 | Servicios, precios, inventario, sedes, profesionales | editar | editar | solo ver |

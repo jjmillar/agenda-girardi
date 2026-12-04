@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
   const role = input.role
   if (!EMAIL.test(email)) return json(req, 400, { error: 'Correo inválido' })
   if (name.length < 1 || name.length > 120) return json(req, 400, { error: 'Nombre inválido' })
-  if (role !== 'admin' && role !== 'nicole') return json(req, 400, { error: 'Rol inválido' })
+  if (role !== 'admin' && role !== 'owner') return json(req, 400, { error: 'Rol inválido' })
 
   const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } })
   const appUrl = Deno.env.get('APP_URL') ?? 'https://agenda.esteticagirardi.com'

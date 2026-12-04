@@ -11,7 +11,7 @@ Vite + React 19 + TypeScript SPA, Supabase (Postgres con RLS, Auth con contrase�
 
 ## Users
 - El CEO (dueño de Girardi Clínica): agenda, atiende el inbox, administra todo y gestiona usuarios y la conexión con Meta.
-- Nicole (rol "nicole", la madre del CEO): agenda, ve y completa fichas clínicas, responde el inbox; ve servicios e inventario sin editarlos.
+- Nicole Vollaire (rol "owner", antes "nicole"; la madre del CEO): agenda, ve y completa fichas clínicas, responde el inbox, contabilidad; ve servicios e inventario sin editarlos.
 - Admins invitados por el CEO: todo menos usuarios/permisos y Meta.
 Uso principal: desde el celular, dentro de la clínica, durante el día, entre atenciones, con buena luz.
 
