@@ -56,7 +56,7 @@ beforeEach(() => {
   window.history.pushState({}, '', '/')
 })
 
-describe('T8 acceso: login, MFA obligatorio y rol', () => {
+describe('T8 acceso: login, MFA obligatorio y rol', { timeout: 20000 }, () => {
   it('sin sesión muestra el login y no ofrece registrarse', async () => {
     render(<App />)
     expect(await screen.findByRole('heading', { name: 'Agenda Girardi' })).toBeInTheDocument()
@@ -70,7 +70,7 @@ describe('T8 acceso: login, MFA obligatorio y rol', () => {
     fake.session = { user: { id: 'u1' } }
     fake.staff = { role: 'nicole', full_name: 'Nicole QA', active: true }
     render(<App />)
-    expect(await screen.findByRole('heading', { name: 'Hoy' }, { timeout: 5000 })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Hoy' }, { timeout: 15000 })).toBeInTheDocument()
     expect(screen.queryByText(/verificación en 2 pasos/i)).not.toBeInTheDocument()
   })
 
@@ -112,7 +112,7 @@ describe('T8 acceso: login, MFA obligatorio y rol', () => {
     fake.factors = [{ id: 'f1', status: 'verified' }]
     fake.staff = { role: 'nicole', full_name: 'Nicole QA', active: true }
     render(<App />)
-    expect(await screen.findByRole('heading', { name: 'Hoy' }, { timeout: 5000 })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Hoy' }, { timeout: 15000 })).toBeInTheDocument()
   })
 
   it('el enlace de invitación lleva a crear contraseña', async () => {

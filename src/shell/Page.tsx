@@ -5,6 +5,10 @@ import './page.css'
 export function Page({ title, sub, actions, children }: { title: string; sub?: ReactNode; actions?: ReactNode; children?: ReactNode }) {
   return (
     <main className="page enter">
+      <div className="page__brand">
+        <img src="/logo.svg" alt="" width={20} height={24} />
+        <span>Agenda Girardi</span>
+      </div>
       <header className="page__head">
         <div className="page__titles">
           <h1 className="page__title">{title}</h1>
