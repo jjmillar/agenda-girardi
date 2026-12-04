@@ -1,7 +1,7 @@
 // Agenda Girardi · service worker.
 // Solo cachea el shell estático del mismo origen (HTML de navegación y /assets con hash).
 // NUNCA toca Supabase (datos clínicos), otros orígenes ni peticiones que no sean GET.
-const VERSION = 'ag-shell-v1'
+const VERSION = 'ag-shell-v2' // v2: logo de Girardi Clínica
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png']
 
 self.addEventListener('install', (e) => {

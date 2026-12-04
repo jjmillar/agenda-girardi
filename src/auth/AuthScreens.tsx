@@ -4,10 +4,15 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthProvider'
 import './auth.css'
 
+function AuthLogo() {
+  return <span className="auth__logo"><img src="/logo.svg" alt="Girardi Clínica" width={30} height={36} /></span>
+}
+
 function AuthLayout({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
   return (
     <main className="auth">
       <div className="auth__sheet enter">
+        <AuthLogo />
         <h1 className="auth__title">{title}</h1>
         {lead && <p className="auth__lead">{lead}</p>}
         {children}
@@ -53,6 +58,7 @@ export function Login() {
   return (
     <main className="auth">
       <div className="auth__sheet enter">
+        <AuthLogo />
         <h1 className="auth__title auth__title--brand">Agenda Girardi</h1>
         <p className="auth__lead">Entra con tu cuenta de Girardi Clínica.</p>
         <form className="auth__form" onSubmit={submit} noValidate>
