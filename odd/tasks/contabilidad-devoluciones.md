@@ -24,7 +24,7 @@ Sumar y restar el dinero de la clínica en la app: ingresos por citas, gastos e 
   - Files: supabase/migrations/20261204000010_contabilidad.sql, supabase/tests/contabilidad.test.ts
 - [x] C3-T1 [C3] Base: devoluciones, notas, decisión y pago solo CEO, gasto al pagar
   - Files: supabase/migrations/20261204000011_devoluciones.sql, supabase/tests/devoluciones.test.ts
-- [ ] C4-T1 [C4] Base: políticas de reserva (CEO edita, equipo lee)
+- [x] C4-T1 [C4] Base: políticas de reserva (CEO edita, equipo lee)
   - Files: supabase/migrations/20261204000012_politicas.sql, supabase/tests/politicas.test.ts
 - [ ] C2-T2 [C2] UI Contabilidad (resumen, categorías, movimientos, nuevo movimiento) y medio de pago en la cita
   - UI: impeccable craft (Operate). Capturas 390/1440, claro/oscuro.
@@ -41,3 +41,4 @@ Sumar y restar el dinero de la clínica en la app: ingresos por citas, gastos e 
 - 2026-12-04 L1 C1-T1 RED: tests con rol owner (enum sin owner: tests de BD no arrancan; app sin rol ni etiqueta). GREEN: alter type rename value nicole→owner (filas existentes conservan el valor), permissions/UsuariosSection/invite-staff con owner y etiqueta "Owner". npm test 111/111.
 - 2026-12-04 L2 C2-T1 RED 5/5 (tabla inexistente). GREEN: can_accounting() (ceo/owner + mfa_ok), accounting_entries con categorías por tipo, sin update/delete, void_accounting_entry solo manuales, ingreso automático por cita completada (precio, sede, fecha en hora de Chile, medio de pago; se actualiza y se anula si deja de estar completada; uno vigente por cita), appointments.payment_method. BD 56/56.
 - 2026-12-04 L3 C3-T1 RED 7/7. GREEN: refunds (contacto, cliente/cita/sede opcionales, monto, motivo, detalle) nace pendiente con autor fijado por la base; refund_notes append-only con autor; el equipo edita solo columnas de datos mientras está pendiente (privilegios por columna + RLS); decide_refund y mark_refund_paid solo CEO (aal2); al pagar, egreso Devoluciones en Contabilidad (uno vigente por caso). BD 63/63.
+- 2026-12-04 L4 C4-T1 RED 2/2. GREEN: clinic_settings (una fila: booking_policies ≤8000, booking_email_enabled) leída por el equipo, editada solo por el CEO con autor y fecha fijados por la base. BD 65/65.
