@@ -36,10 +36,11 @@ describe('T3 clientes y ficha clínica', () => {
     await expect(db.as(admin).query(NEW_CLIENT, ['12.345.678-0'])).rejects.toThrow(/check/)
   })
 
-  it('anon no accede a clientes ni a la ficha; aal1 y no-staff no ven nada', async () => {
+  it('anon no accede a clientes ni a la ficha; no-staff no ve nada; nicole sin código (aal1) sí', async () => {
     await expect(db.anon().query('select * from public.clients')).rejects.toThrow(/permission denied/)
     await expect(db.anon().query('select public.open_clinical_record($1)', [clientId])).rejects.toThrow(/permission denied/)
-    expect(await db.as(nicole, 'aal1').query('select * from public.clients')).toHaveLength(0)
+    expect(await db.as(nicole, 'aal1').query('select * from public.clients')).toHaveLength(1)
+    expect(await db.as(ceo, 'aal1').query('select * from public.clients')).toHaveLength(0)
     expect(await db.as(outsider).query('select * from public.clients')).toHaveLength(0)
   })
 
@@ -67,8 +68,8 @@ describe('T3 clientes y ficha clínica', () => {
     ])
   })
 
-  it('con aal1 o sin staff las RPC de ficha fallan', async () => {
-    await expect(db.as(nicole, 'aal1').query('select public.open_clinical_record($1)', [clientId])).rejects.toThrow(/no autorizado/)
+  it('el CEO sin código o sin staff: las RPC de ficha fallan', async () => {
+    await expect(db.as(ceo, 'aal1').query('select public.open_clinical_record($1)', [clientId])).rejects.toThrow(/no autorizado/)
     await expect(db.as(outsider).query(`select public.add_clinical_note($1, 'x')`, [clientId])).rejects.toThrow(/no autorizado/)
   })
 

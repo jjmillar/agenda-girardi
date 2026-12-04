@@ -121,6 +121,10 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Files: src/App.tsx, src/AppMain.tsx, src/App.test.tsx
   - No TDD de UI: se verifica con el tamaño del build y la QA con la CSP de producción.
 
+- [x] T18 [S1] Verificación en 2 pasos solo para el CEO
+  - Files: supabase/migrations/20261204000008_codigo_solo_ceo.sql, src/auth/AuthProvider.tsx, src/App.test.tsx, supabase/tests/*.test.ts, textos y plantillas de correo
+  - Decisión del usuario: el autenticador era un problema para el equipo. Admin y nicole entran con contraseña; el CEO conserva el código porque administra usuarios, roles y Meta.
+
 ## Verification
 - npm test
 - npm run build
@@ -159,3 +163,4 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-04 L27 Correo propio con Resend: dominio esteticagirardi.com verificado (DKIM, SPF en send., DMARC p=quarantine en Netlify DNS), clave de solo envío restringida al dominio en ~/.secrets (RESEND_SMTP_KEY), SMTP en config.jsonc vía env(), límite 30 correos/hora. config push lo corre el usuario.
 - 2026-12-04 L28 T16 RED: 6 tablas con dos políticas permisivas de SELECT. GREEN: 51/51 tests de BD (incluye nicole lee sin editar, admin edita y borra). Advisors restantes: 13 RPC security definer (intencionales, validan rol y aal2 adentro) y protección de contraseñas filtradas (solo plan pago). db push pendiente del usuario.
 - 2026-12-04 L29 T17: bloque inicial 599 KB → 458 KB (el login no descarga la app); AppMain 91 KB tras entrar; Clientes 18, Ajustes 13, Inbox 11, Inventario 10, Servicios 2 KB bajo demanda. npm test 107/107, tsc ok, lint 0. QA con la CSP de producción: 8 pantallas sin errores.
+- 2026-12-04 L30 T18 RED: 5 tests de BD (admin/nicole con aal1 no veían nada) y 2 de app (nicole con aal1 caía en activar código; sin staff también). GREEN: mfa_ok() = aal2 o rol distinto de CEO; la app pide el rol (RPC my_role) antes del código y solo al CEO lo manda a activar/escribir el código. El CEO con aal1 no tiene ningún permiso (probado en staff, catálogo, clientes, ficha e inbox). Textos: bienvenida, invitación, Mi cuenta (fila de 2 pasos solo para CEO), correos de invitación y recuperación; README, security.md y PRODUCT.md. npm test 109/109, BD 51/51, tsc, lint 0, build ok.

@@ -7,7 +7,7 @@
 web
 
 ## Stack
-Vite + React 19 + TypeScript SPA, Supabase (Postgres con RLS, Auth con MFA TOTP, Storage, Edge Functions, Realtime), Netlify (agenda.esteticagirardi.com). Instalable como PWA. Elegido con el usuario.
+Vite + React 19 + TypeScript SPA, Supabase (Postgres con RLS, Auth con contraseña y MFA TOTP para el CEO, Storage, Edge Functions, Realtime), Netlify (agenda.esteticagirardi.com). Instalable como PWA. Elegido con el usuario.
 
 ## Users
 - El CEO (dueño de Girardi Clínica): agenda, atiende el inbox, administra todo y gestiona usuarios y la conexión con Meta.
@@ -28,7 +28,7 @@ Hecha a la medida de una clínica estética con 6 sedes (Antofagasta, Calama, Ar
 - Comparte dominio con la landing esteticagirardi.com.
 
 ## Capabilities and Constraints
-- Datos de salud sensibles (Ley 20.584, Ley 21.719): MFA obligatorio, sin registro público, evoluciones append-only y registro de accesos a la ficha.
+- Datos de salud sensibles (Ley 20.584, Ley 21.719): MFA obligatorio para el CEO (el resto entra con contraseña, decisión del usuario), sin registro público, evoluciones append-only y registro de accesos a la ficha.
 - Repo público: nunca datos reales ni secretos.
 - Pendiente: la app de Meta (verificación y revisión) para recibir mensajes de clientes reales.
 

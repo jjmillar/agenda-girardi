@@ -29,8 +29,9 @@ describe('T2 catálogo: sedes, profesionales, servicios e inventario', () => {
     }
   })
 
-  it('con aal1 no se ve nada', async () => {
-    expect(await db.as(admin, 'aal1').query('select * from public.sedes')).toHaveLength(0)
+  it('T18: admin sin código ve el catálogo; el CEO sin código no ve nada', async () => {
+    expect((await db.as(admin, 'aal1').query('select * from public.sedes')).length).toBeGreaterThan(0)
+    expect(await db.as(ceo, 'aal1').query('select * from public.sedes')).toHaveLength(0)
   })
 
   it('nicole lee todo pero no escribe nada del catálogo', async () => {

@@ -39,7 +39,7 @@ vi.mock('./lib/supabase', () => {
         },
       },
       from: () => chain(),
-      rpc: async () => ({ data: null, error: null }),
+      rpc: async (name: string) => ({ data: name === 'my_role' && fake.staff?.active ? fake.staff.role : null, error: null }),
       channel: () => ({ on() { return this }, subscribe() { return this } }),
       removeChannel: () => {},
     },
@@ -66,15 +66,31 @@ describe('T8 acceso: login, MFA obligatorio y rol', () => {
     expect(screen.queryByText(/regist/i)).not.toBeInTheDocument()
   })
 
-  it('con sesión aal1 y sin factor exige activar el código de 2 pasos', async () => {
+  it('T18: nicole y admin entran solo con contraseña (aal1, sin factor)', async () => {
     fake.session = { user: { id: 'u1' } }
+    fake.staff = { role: 'nicole', full_name: 'Nicole QA', active: true }
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Hoy' }, { timeout: 5000 })).toBeInTheDocument()
+    expect(screen.queryByText(/verificación en 2 pasos/i)).not.toBeInTheDocument()
+  })
+
+  it('T18: con aal1 y sin staff activo muestra sin acceso (sin pedir código)', async () => {
+    fake.session = { user: { id: 'u1' } }
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Sin acceso' })).toBeInTheDocument()
+  })
+
+  it('el CEO con aal1 y sin factor debe activar el código de 2 pasos', async () => {
+    fake.session = { user: { id: 'u1' } }
+    fake.staff = { role: 'ceo', full_name: 'CEO QA', active: true }
     render(<App />)
     expect(await screen.findByRole('heading', { name: 'Activa la verificación en 2 pasos' })).toBeInTheDocument()
     expect(await screen.findByRole('img', { name: /código QR/i })).toBeInTheDocument()
   })
 
-  it('con sesión aal1 y factor verificado pide el código', async () => {
+  it('el CEO con aal1 y factor verificado debe escribir el código', async () => {
     fake.session = { user: { id: 'u1' } }
+    fake.staff = { role: 'ceo', full_name: 'CEO QA', active: true }
     fake.aal = { currentLevel: 'aal1', nextLevel: 'aal2' }
     fake.factors = [{ id: 'f1', status: 'verified' }]
     render(<App />)

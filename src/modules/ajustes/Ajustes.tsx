@@ -30,7 +30,7 @@ export function Ajustes() {
         {can('manage.users') && <Section {...props('usuarios')} title="Usuarios" sub="Invitar, permisos y acceso" icon={Users}><UsuariosSection /></Section>}
         {can('manage.meta') && <Section {...props('meta')} title="Conexión con Meta" sub="WhatsApp, Instagram y Messenger" icon={MessageCircle}><MetaSection /></Section>}
         {can('manage.catalog') && <Section {...props('sedes')} title="Sedes y profesionales" icon={Store}><SedesSection /></Section>}
-        <Section {...props('cuenta')} title="Mi cuenta" sub="Contraseña, verificación y sesión" icon={UserRound}><CuentaSection /></Section>
+        <Section {...props('cuenta')} title="Mi cuenta" sub="Contraseña y sesión" icon={UserRound}><CuentaSection /></Section>
         <Section {...props('tema')} title="Tema" sub="Claro, oscuro o automático (como el teléfono)" icon={Palette}><ThemeSection /></Section>
       </div>
     </Page>

@@ -22,7 +22,7 @@ ODD: cada funcionalidad se documenta en `odd/tasks/<feature>.md` y se implementa
 - **Supabase:** proyecto `sfjrukybjpzzocyalgeg` (sa-east-1). Migraciones en `supabase/migrations`, con RLS en toda tabla. Reglas de seguridad en `docs/security.md`.
 - **Variables:** copiar `.env.example` a `.env.local`. En Netlify ya están cargadas.
 - **Deploy:** cada push a `main` publica en https://agenda.esteticagirardi.com (también `agenda-girardi.netlify.app`). Cabeceras de seguridad y CSP en `netlify.toml`.
-- **Auth:** sin registro público. Solo entra quien el CEO invita, siempre con contraseña de 10 caracteres o más y verificación en 2 pasos (TOTP).
+- **Auth:** sin registro público. Solo entra quien el CEO invita, con contraseña de 10 caracteres o más (mayúsculas, minúsculas y números). La verificación en 2 pasos (TOTP) es obligatoria solo para el CEO, que administra usuarios y Meta.
 
 ## Permisos
 | | CEO | Admin | Nicole |
@@ -36,7 +36,7 @@ La seguridad real la imponen RLS y las RPC de la base; la app solo decide qué m
 ## Primer CEO (una vez)
 1. Poner en `~/.secrets/agenda-girardi.env`: `CEO_EMAIL`, `CEO_NAME` y `APP_URL=https://agenda.esteticagirardi.com`.
 2. `node scripts/bootstrap-ceo.mjs`: invita al correo y crea la fila `staff` con rol CEO (no imprime el correo).
-3. El enlace del correo lleva a `/bienvenida`: crear contraseña y activar la verificación en 2 pasos.
+3. El enlace del correo lleva a `/bienvenida`: crear contraseña; como CEO, después se activa la verificación en 2 pasos.
 
 Los demás usuarios se invitan desde **Ajustes → Usuarios** (Edge Function `invite-staff`).
 

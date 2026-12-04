@@ -4,7 +4,7 @@ Software personal de Girardi Clínica. Maneja fichas clínicas (datos de salud s
 
 ## Reglas
 1. **Sin registro público.** Solo entran usuarios que el CEO invita (Edge Function `invite-staff`). Signups deshabilitados en Supabase Auth.
-2. **MFA obligatorio.** Toda política RLS pasa por `is_staff()`, `can_manage()` o `is_ceo()`, que exigen `aal2` vía `mfa_ok()`. Un helper nuevo debe mantener esa exigencia.
+2. **MFA solo para el CEO (decisión del usuario, 2026-12-04).** Toda política RLS pasa por `is_staff()`, `can_manage()` o `is_ceo()`, que llaman a `mfa_ok()`: admin y nicole pasan con contraseña (aal1); el CEO necesita `aal2`, y sin él no tiene ningún permiso. Un helper nuevo debe seguir pasando por `mfa_ok()`.
 3. **Roles** (`app_role`):
    - `ceo`: todo, más usuarios/permisos y la conexión con Meta (`is_ceo()`).
    - `admin`: todo menos usuarios/permisos y Meta (`can_manage()`).

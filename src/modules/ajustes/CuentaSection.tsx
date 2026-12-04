@@ -15,7 +15,7 @@ export function CuentaSection() {
         <div><dt>Nombre</dt><dd>{staff?.full_name}</dd></div>
         <div><dt>Correo</dt><dd>{session?.user.email}</dd></div>
         <div><dt>Permiso</dt><dd>{staff ? ROLE_LABEL[staff.role] : ''}</dd></div>
-        <div><dt>Verificación en 2 pasos</dt><dd className="ok-text"><ShieldCheck size={18} strokeWidth={1.75} aria-hidden />{mfa ? 'Activa' : 'Pendiente'}</dd></div>
+        {staff?.role === 'ceo' && <div><dt>Verificación en 2 pasos</dt><dd className="ok-text"><ShieldCheck size={18} strokeWidth={1.75} aria-hidden />{mfa ? 'Activa' : 'Pendiente'}</dd></div>}
       </dl>
       <div className="actions-wrap">
         <button type="button" className="btn btn-ghost" onClick={() => setPwd(true)}><KeyRound size={18} strokeWidth={1.75} aria-hidden />Cambiar contraseña</button>

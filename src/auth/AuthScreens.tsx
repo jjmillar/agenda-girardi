@@ -97,7 +97,7 @@ export function Welcome() {
   }
 
   return (
-    <AuthLayout title="Crea tu contraseña" lead="Después activarás la verificación en 2 pasos.">
+    <AuthLayout title="Crea tu contraseña" lead="Con ella entrarás a Agenda Girardi desde el celular o el computador.">
       <form className="auth__form" onSubmit={submit} noValidate>
         <label className="field">
           <span>Contraseña nueva</span>

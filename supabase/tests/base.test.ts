@@ -24,9 +24,15 @@ describe('T1 base: roles, MFA y RLS en staff', () => {
     expect(await db.as(outsider).query('select * from public.staff')).toHaveLength(0)
   })
 
-  it('un staff con aal1 (sin MFA) no ve nada', async () => {
-    expect(await db.as(admin, 'aal1').query('select * from public.staff')).toHaveLength(0)
-    expect((await db.as(admin, 'aal1').query('select public.is_staff() as ok'))[0].ok).toBe(false)
+  it('T18: admin y nicole entran sin código (aal1); el CEO sin código no tiene ningún permiso', async () => {
+    expect(await db.as(admin, 'aal1').query('select * from public.staff')).toHaveLength(4)
+    const [n] = await db.as(nicole, 'aal1').query('select public.is_staff() as s, public.can_manage() as m')
+    expect(n).toEqual({ s: true, m: false })
+    const [a] = await db.as(admin, 'aal1').query('select public.is_staff() as s, public.can_manage() as m, public.is_ceo() as c')
+    expect(a).toEqual({ s: true, m: true, c: false })
+    expect(await db.as(ceo, 'aal1').query('select * from public.staff')).toHaveLength(0)
+    const [c] = await db.as(ceo, 'aal1').query('select public.is_staff() as s, public.can_manage() as m, public.is_ceo() as c, public.my_role() as r')
+    expect(c).toEqual({ s: false, m: false, c: false, r: 'ceo' })
   })
 
   it('un staff inactivo no ve nada', async () => {

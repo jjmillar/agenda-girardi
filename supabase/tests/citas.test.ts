@@ -41,9 +41,14 @@ const stock = async () =>
 describe('T4 citas', () => {
   let first: string
 
-  it('anon no accede; aal1 no ve nada', async () => {
+  it('anon no accede; nicole sin código (aal1) sí ve la agenda', async () => {
     await expect(db.anon().query('select * from public.appointments')).rejects.toThrow(/permission denied/)
-    expect(await db.as(nicole, 'aal1').query('select * from public.appointments')).toHaveLength(0)
+    const [a] = await db.as(nicole, 'aal1').query<{ id: string; status: string }>(
+      `insert into public.appointments (client_id, service_id, professional_id, sede_id, starts_at)
+       values ($1, $2, $3, $4, '2026-12-20T10:00:00-03:00') returning id, status`, [client, service, pro2, santiago])
+    expect(a.status).toBe('agendada')
+    expect(await db.as(nicole, 'aal1').query('select id from public.appointments where id = $1', [a.id])).toHaveLength(1)
+    await db.as(nicole, 'aal1').query(`update public.appointments set status = 'anulada' where id = $1`, [a.id])
   })
 
   it('nicole agenda: fin calculado con la duración, precio del servicio y estado agendada', async () => {

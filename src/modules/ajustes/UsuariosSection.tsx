@@ -101,7 +101,7 @@ export function InviteDialog({ open, onClose }: { open: boolean; onClose: () => 
             <label key={r} className="segmented__opt"><input type="radio" name="inv-role" checked={role === r} onChange={() => setRole(r)} /><span>{ROLE_LABEL[r]}</span></label>
           ))}
         </fieldset>
-        <p className="small muted">Le llegará un correo para crear su contraseña y activar la verificación en 2 pasos. Por seguridad, el permiso CEO no se invita: se asigna después.</p>
+        <p className="small muted">Le llegará un correo para crear su contraseña. Por seguridad, el permiso CEO no se invita: se asigna después.</p>
       </form>
     </Modal>
   )

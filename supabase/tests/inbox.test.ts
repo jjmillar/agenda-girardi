@@ -62,7 +62,8 @@ describe('T5 inbox', () => {
     const [after] = await db.admin.query<{ unread_count: number; client_id: string }>(
       'select unread_count, client_id from public.conversations where id = $1', [c.id])
     expect(after).toEqual({ unread_count: 0, client_id: cl.id })
-    await expect(db.as(nicole, 'aal1').query('select public.mark_conversation_read($1)', [c.id])).rejects.toThrow(/no autorizado/)
+    await db.as(nicole, 'aal1').query('select public.mark_conversation_read($1)', [c.id])
+    await expect(db.as(ceo, 'aal1').query('select public.mark_conversation_read($1)', [c.id])).rejects.toThrow(/no autorizado/)
   })
 
   it('la conexión con Meta solo la ve y edita el CEO (sin tokens)', async () => {

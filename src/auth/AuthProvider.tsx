@@ -32,8 +32,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!s) { setStaff(null); setStatus('signed-out'); return }
     if (onWelcomePath()) { setStatus('welcome'); return }
 
-    const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
-    if (aal?.currentLevel !== 'aal2') {
+    // Rol primero (my_role no exige código). Solo el CEO debe usar la verificación en 2 pasos;
+    // la base de datos lo impone igual (mfa_ok), esto solo decide qué pantalla mostrar.
+    const { data: role } = await supabase.rpc('my_role')
+    if (!role) { setStaff(null); setStatus('no-access'); return }
+
+    const { data: aal } = role === 'ceo' ? await supabase.auth.mfa.getAuthenticatorAssuranceLevel() : { data: null }
+    if (role === 'ceo' && aal?.currentLevel !== 'aal2') {
       const { data: factors } = await supabase.auth.mfa.listFactors()
       const verified = (factors?.totp ?? []).filter((f) => f.status === 'verified')
       setStatus(verified.length ? 'mfa-verify' : 'mfa-enroll')
