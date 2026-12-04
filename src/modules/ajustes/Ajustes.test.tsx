@@ -31,6 +31,7 @@ beforeEach(() => {
     meta_connection: [{ whatsapp_connected: false, instagram_connected: false, messenger_connected: false, page_name: null, whatsapp_number: null }],
     sedes: [{ id: 's1', name: 'Santiago', address: null, phone: null, active: true }],
     professionals: [],
+    clinic_settings: [{ id: 1, booking_policies: 'Reservas\nCon 4 horas de anticipación.', booking_email_enabled: true }],
   })
 })
 afterEach(() => setUA(UA))
@@ -59,7 +60,7 @@ describe('T14 secciones por rol', () => {
   it('nicole solo ve Instalar, Mi cuenta y Tema', () => {
     auth.role = 'owner'
     renderAjustes()
-    for (const s of ['Instalar la app', 'Mi cuenta', 'Tema']) expect(section(s)).toBeInTheDocument()
+    for (const s of ['Instalar la app', 'Políticas de reserva', 'Mi cuenta', 'Tema']) expect(section(s)).toBeInTheDocument()
     for (const s of ['Usuarios', 'Conexión con Meta', 'Sedes y profesionales']) expect(section(s)).not.toBeInTheDocument()
   })
 
@@ -84,5 +85,29 @@ describe('T14 secciones por rol', () => {
     fireEvent.change(screen.getByLabelText('Nombre'), { target: { value: 'Ana' } })
     fireEvent.click(screen.getByRole('button', { name: 'Enviar invitación' }))
     await waitFor(() => expect(mock.invokes).toEqual([{ name: 'invite-staff', body: { email: 'ana@example.com', full_name: 'Ana', role: 'admin' } }]))
+  })
+})
+
+describe('C4 políticas de reserva', () => {
+  it('el CEO edita el texto y el envío del correo', async () => {
+    renderAjustes()
+    fireEvent.click(screen.getByText('Políticas de reserva'))
+    const s = section('Políticas de reserva')!
+    const box = await within(s).findByLabelText('Texto de las políticas')
+    await waitFor(() => expect(box).toHaveValue('Reservas\nCon 4 horas de anticipación.'))
+    fireEvent.change(box, { target: { value: 'Llega 10 minutos antes.' } })
+    fireEvent.click(within(s).getByRole('switch', { name: 'Enviar confirmación por correo al agendar' }))
+    fireEvent.click(within(s).getByRole('button', { name: 'Guardar políticas' }))
+    await waitFor(() => expect(mock.writes.find((w) => w.table === 'clinic_settings')?.values)
+      .toEqual({ booking_policies: 'Llega 10 minutos antes.', booking_email_enabled: false }))
+  })
+
+  it('el resto del equipo las lee, sin editarlas', async () => {
+    auth.role = 'owner'
+    renderAjustes()
+    fireEvent.click(screen.getByText('Políticas de reserva'))
+    const s = section('Políticas de reserva')!
+    expect(await within(s).findByText('Con 4 horas de anticipación.')).toBeInTheDocument()
+    expect(within(s).queryByLabelText('Texto de las políticas')).not.toBeInTheDocument()
   })
 })

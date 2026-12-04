@@ -5,12 +5,13 @@ import { readPersisted } from '../../lib/persist'
 import { clp, todayISO } from '../../lib/dates'
 import { notifyChanged } from '../../lib/events'
 import { Modal } from '../../ui/Modal'
+import { Toggle } from '../../ui/Toggle'
 import { citaError } from './citaError'
 
 interface Service { id: string; name: string; duration_min: number; price: number }
 interface Sede { id: string; name: string }
 interface Pro { id: string; full_name: string; professional_sedes: { sede_id: string }[] }
-interface ClientHit { id: string; first_names: string; last_name_p: string | null; last_name_m: string | null; phone: string | null; rut: string | null }
+interface ClientHit { id: string; first_names: string; last_name_p: string | null; last_name_m: string | null; phone: string | null; rut: string | null; email?: string | null }
 
 const fullName = (c: ClientHit) => [c.first_names, c.last_name_p, c.last_name_m].filter(Boolean).join(' ')
 const clean = (s: string) => s.replace(/[%,()]/g, ' ').trim()
@@ -29,6 +30,7 @@ export function CitaDialog({ open, onClose, date }: { open: boolean; onClose: ()
   const [notes, setNotes] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const [sendMail, setSendMail] = useState(true)
 
   useEffect(() => {
     let alive = true
@@ -47,7 +49,7 @@ export function CitaDialog({ open, onClose, date }: { open: boolean; onClose: ()
     if (client || q.length < 2) return
     const t = setTimeout(async () => {
       const { data } = await supabase.from('clients')
-        .select('id, first_names, last_name_p, last_name_m, phone, rut')
+        .select('id, first_names, last_name_p, last_name_m, phone, rut, email')
         .or(`first_names.ilike.%${q}%,last_name_p.ilike.%${q}%,phone.ilike.%${q}%,rut.ilike.%${q}%`)
         .eq('active', true).order('first_names').limit(8)
       setHits((data ?? []) as ClientHit[])
@@ -67,12 +69,15 @@ export function CitaDialog({ open, onClose, date }: { open: boolean; onClose: ()
     if (!ready || saving) return
     setSaving(true)
     setError('')
-    const { error: err } = await supabase.from('appointments').insert({
+    const { data: created, error: err } = await supabase.from('appointments').insert({
       client_id: client!.id, service_id: serviceId, professional_id: proId, sede_id: sedeId,
       starts_at: new Date(`${day}T${time}`).toISOString(), notes: notes.trim() || null,
     }).select('id').single()
     setSaving(false)
     if (err) { setError(citaError(err)); return }
+    // C4: la confirmación se envía en segundo plano; la base decide si corresponde (una vez por cita).
+    const id = (created as { id?: string } | null)?.id
+    if (id && sendMail && client!.email) void supabase.functions.invoke('booking-email', { body: { appointment_id: id } })
     notifyChanged('appointments')
     onClose()
   }
@@ -147,6 +152,9 @@ export function CitaDialog({ open, onClose, date }: { open: boolean; onClose: ()
           <label htmlFor="cita-notas">Notas <span className="muted">(opcional)</span></label>
           <textarea id="cita-notas" className="input" rows={2} maxLength={1000} value={notes} onChange={(e) => setNotes(e.target.value)} />
         </div>
+        {client && (client.email
+          ? <Toggle label="Enviar confirmación por correo" hint={`A ${client.email}, con las políticas de reserva`} checked={sendMail} onChange={setSendMail} />
+          : <p className="small muted">Este cliente no tiene correo registrado: no se enviará confirmación.</p>)}
       </form>
     </Modal>
   )

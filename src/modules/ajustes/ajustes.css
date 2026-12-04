@@ -29,3 +29,6 @@
 .mini-list > li[data-inactive] { opacity: 0.6; }
 .row-link { padding: 0; min-height: var(--tap); color: var(--text); font-weight: 550; }
 .row-link svg { color: var(--muted); }
+.policies { display: grid; gap: 14px; }
+.policies h4 { margin: 0 0 2px; font-size: 1rem; font-weight: 650; }
+.policies p { margin: 0; line-height: 1.5; white-space: pre-wrap; }

@@ -17,7 +17,7 @@ const FIX = {
   sedes: [SEDE],
   services: [{ id: 'sv1', name: 'Limpieza facial', duration_min: 60, price: 30000, active: true }],
   professionals: [{ id: 'p1', full_name: 'Dra. QA', active: true, professional_sedes: [{ sede_id: 's1' }] }],
-  clients: [{ id: 'c1', first_names: 'Ana', last_name_p: 'QA', last_name_m: null, phone: '+56900000000', rut: null }],
+  clients: [{ id: 'c1', first_names: 'Ana', last_name_p: 'QA', last_name_m: null, phone: '+56900000000', rut: null, email: 'ana@example.com' }],
 }
 
 beforeEach(() => resetMock({ ...FIX, appointments: [] }))
@@ -109,5 +109,44 @@ describe('C2 medio de pago en la cita', () => {
     await waitFor(() => expect(mock.writes.at(-1)).toMatchObject({ table: 'appointments', op: 'update', values: { payment_method: 'debito' } }))
     fireEvent.click(screen.getByRole('button', { name: 'Completar' }))
     await waitFor(() => expect(mock.writes.at(-1)?.values).toEqual({ status: 'completada', payment_method: 'debito' }))
+  })
+})
+
+describe('C4 confirmación por correo al agendar', () => {
+  const fill = async () => {
+    fireEvent.change(screen.getByLabelText('Cliente'), { target: { value: 'Ana' } })
+    fireEvent.click(await screen.findByRole('option', { name: /Ana QA/ }))
+    fireEvent.change(await screen.findByLabelText('Servicio'), { target: { value: 'sv1' } })
+    fireEvent.change(screen.getByLabelText('Sede'), { target: { value: 's1' } })
+    fireEvent.change(await screen.findByLabelText('Profesional'), { target: { value: 'p1' } })
+    fireEvent.change(screen.getByLabelText('Hora'), { target: { value: '10:00' } })
+  }
+
+  it('si la clienta tiene correo, se envía la confirmación al agendar', async () => {
+    const onClose = vi.fn()
+    render(<CitaDialog open onClose={onClose} />)
+    await fill()
+    expect(screen.getByRole('switch', { name: 'Enviar confirmación por correo' })).toHaveAttribute('aria-checked', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'Agendar' }))
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(mock.invokes).toEqual([{ name: 'booking-email', body: { appointment_id: 'new-id' } }])
+  })
+
+  it('se puede desactivar para esa cita', async () => {
+    const onClose = vi.fn()
+    render(<CitaDialog open onClose={onClose} />)
+    await fill()
+    fireEvent.click(screen.getByRole('switch', { name: 'Enviar confirmación por correo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Agendar' }))
+    await waitFor(() => expect(onClose).toHaveBeenCalled())
+    expect(mock.invokes).toEqual([])
+  })
+
+  it('sin correo registrado no ofrece el envío', async () => {
+    mock.tables.clients = [{ id: 'c1', first_names: 'Ana', last_name_p: 'QA', last_name_m: null, phone: null, rut: null, email: null }]
+    render(<CitaDialog open onClose={vi.fn()} />)
+    await fill()
+    expect(screen.queryByRole('switch', { name: 'Enviar confirmación por correo' })).not.toBeInTheDocument()
+    expect(screen.getByText(/no tiene correo/)).toBeInTheDocument()
   })
 })

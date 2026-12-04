@@ -1,4 +1,4 @@
-import { Download, MessageCircle, Palette, Store, UserRound, Users } from 'lucide-react'
+import { Download, MessageCircle, Palette, ScrollText, Store, UserRound, Users } from 'lucide-react'
 import { useAuth } from '../../auth/AuthProvider'
 import { ROLE_LABEL } from '../../auth/permissions'
 import { usePersisted } from '../../lib/persist'
@@ -7,6 +7,7 @@ import { Page } from '../../shell/Page'
 import { CuentaSection } from './CuentaSection'
 import { InstallSection } from './InstallSection'
 import { MetaSection } from './MetaSection'
+import { PoliticasSection } from './PoliticasSection'
 import { Section } from './Section'
 import { SedesSection } from './SedesSection'
 import { ThemeSection } from './ThemeSection'
@@ -30,6 +31,7 @@ export function Ajustes() {
         {can('manage.users') && <Section {...props('usuarios')} title="Usuarios" sub="Invitar, permisos y acceso" icon={Users}><UsuariosSection /></Section>}
         {can('manage.meta') && <Section {...props('meta')} title="Conexión con Meta" sub="WhatsApp, Instagram y Messenger" icon={MessageCircle}><MetaSection /></Section>}
         {can('manage.catalog') && <Section {...props('sedes')} title="Sedes y profesionales" icon={Store}><SedesSection /></Section>}
+        <Section {...props('politicas')} title="Políticas de reserva" sub="Van en el correo de confirmación" icon={ScrollText}><PoliticasSection /></Section>
         <Section {...props('cuenta')} title="Mi cuenta" sub="Contraseña y sesión" icon={UserRound}><CuentaSection /></Section>
         <Section {...props('tema')} title="Tema" sub="Claro, oscuro o automático (como el teléfono)" icon={Palette}><ThemeSection /></Section>
       </div>
