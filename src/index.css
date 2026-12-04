@@ -78,6 +78,7 @@ a { color: var(--primary); text-underline-offset: 3px; }
 
 .num { font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
+.strong { font-weight: 650; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }

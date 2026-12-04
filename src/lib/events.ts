@@ -1,5 +1,5 @@
 // Aviso liviano entre pantallas cuando cambian datos (p. ej. el "+" crea una cita y la agenda recarga).
-export type DataTopic = 'appointments' | 'clients' | 'services' | 'inventory' | 'staff' | 'catalog'
+export type DataTopic = 'appointments' | 'clients' | 'services' | 'inventory' | 'staff' | 'catalog' | 'accounting' | 'refunds'
 
 export const notifyChanged = (topic: DataTopic) => window.dispatchEvent(new CustomEvent('ag:changed', { detail: topic }))
 

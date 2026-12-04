@@ -92,3 +92,22 @@ describe('T10 pop-up de cita', () => {
     expect(w?.values).toMatchObject({ client_id: 'c1', service_id: 'sv1', professional_id: 'p1', sede_id: 's1' })
   })
 })
+
+describe('C2 medio de pago en la cita', () => {
+  it('se elige en la cita y se guarda; al completar se envía junto con el estado', async () => {
+    mock.tables.appointments = [{
+      id: 'a1', starts_at: at(10), ends_at: at(11), status: 'confirmada', price: 30000, notes: null, payment_method: null,
+      client: { id: 'c1', first_names: 'Ana', last_name_p: 'QA' },
+      service: { id: 'sv1', name: 'Limpieza facial', color: null },
+      professional: { id: 'p1', full_name: 'Dra. QA' },
+      sede: SEDE,
+    }]
+    renderAgenda()
+    fireEvent.click(await screen.findByRole('button', { name: /Ana QA/ }))
+    const sel = await screen.findByRole('combobox', { name: 'Medio de pago' })
+    fireEvent.change(sel, { target: { value: 'debito' } })
+    await waitFor(() => expect(mock.writes.at(-1)).toMatchObject({ table: 'appointments', op: 'update', values: { payment_method: 'debito' } }))
+    fireEvent.click(screen.getByRole('button', { name: 'Completar' }))
+    await waitFor(() => expect(mock.writes.at(-1)?.values).toEqual({ status: 'completada', payment_method: 'debito' }))
+  })
+})

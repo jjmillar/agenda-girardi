@@ -26,9 +26,9 @@ Sumar y restar el dinero de la clínica en la app: ingresos por citas, gastos e 
   - Files: supabase/migrations/20261204000011_devoluciones.sql, supabase/tests/devoluciones.test.ts
 - [x] C4-T1 [C4] Base: políticas de reserva (CEO edita, equipo lee)
   - Files: supabase/migrations/20261204000012_politicas.sql, supabase/tests/politicas.test.ts
-- [ ] C2-T2 [C2] UI Contabilidad (resumen, categorías, movimientos, nuevo movimiento) y medio de pago en la cita
+- [x] C2-T2 [C2] UI Contabilidad (resumen, categorías, movimientos, nuevo movimiento) y medio de pago en la cita
   - UI: impeccable craft (Operate). Capturas 390/1440, claro/oscuro.
-- [ ] C3-T2 [C3] UI Devoluciones (tarjetas, filtro por estado, detalle con notas, decisión CEO)
+- [x] C3-T2 [C3] UI Devoluciones (tarjetas, filtro por estado, detalle con notas, decisión CEO)
   - UI: impeccable craft (Operate). Capturas 390/1440, claro/oscuro.
 - [ ] C4-T2 [C4] Edge Function booking-email + plantilla + Ajustes "Políticas de reserva" + toggle en la cita
 - [ ] C5 Publicación: migraciones, función, secreto RESEND_SEND_KEY, merge (con OK del usuario)
@@ -42,3 +42,4 @@ Sumar y restar el dinero de la clínica en la app: ingresos por citas, gastos e 
 - 2026-12-04 L2 C2-T1 RED 5/5 (tabla inexistente). GREEN: can_accounting() (ceo/owner + mfa_ok), accounting_entries con categorías por tipo, sin update/delete, void_accounting_entry solo manuales, ingreso automático por cita completada (precio, sede, fecha en hora de Chile, medio de pago; se actualiza y se anula si deja de estar completada; uno vigente por cita), appointments.payment_method. BD 56/56.
 - 2026-12-04 L3 C3-T1 RED 7/7. GREEN: refunds (contacto, cliente/cita/sede opcionales, monto, motivo, detalle) nace pendiente con autor fijado por la base; refund_notes append-only con autor; el equipo edita solo columnas de datos mientras está pendiente (privilegios por columna + RLS); decide_refund y mark_refund_paid solo CEO (aal2); al pagar, egreso Devoluciones en Contabilidad (uno vigente por caso). BD 63/63.
 - 2026-12-04 L4 C4-T1 RED 2/2. GREEN: clinic_settings (una fila: booking_policies ≤8000, booking_email_enabled) leída por el equipo, editada solo por el CEO con autor y fecha fijados por la base. BD 65/65.
+- 2026-12-04 L5 C2-T2 + C3-T2 RED: permisos/menú (6 fallos), módulos Contabilidad y Devoluciones inexistentes, medio de pago en la cita. GREEN: acciones accounting/refunds/refunds.decide, menú filtra secciones por rol, opciones Devolución y Movimiento en "+"; Contabilidad (estado de resultados del mes vs anterior, por categoría con barras, movimientos 3+10, anulación con motivo, mes y sede persistidos, ruta solo CEO/Owner); Devoluciones (tarjetas con autor/resolutor, filtro de estado persistido, detalle con contacto, seguimiento append-only, decisión y pago solo CEO, editar mientras está pendiente); medio de pago en la cita, enviado junto con "Completar". QA 390/1440 claro/oscuro: corregido desborde horizontal (columna de .page a minmax(0,1fr)) y mes recortado en escritorio. npm test 139/139.

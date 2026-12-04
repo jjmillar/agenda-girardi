@@ -1,15 +1,17 @@
 import {
-  CalendarDays, CalendarPlus, Boxes, MapPin, Menu, MessageCircle, Package, Plus, Settings, Sparkles,
-  Stethoscope, UserPlus, UserRoundCog, Users, X, type LucideIcon,
+  ArrowLeftRight, CalendarDays, CalendarPlus, Boxes, HandCoins, MapPin, Menu, MessageCircle, Package, Plus, ReceiptText,
+  Settings, Sparkles, Stethoscope, Undo2, UserPlus, UserRoundCog, Users, X, type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router'
-import { createOptions, type CreateKey, type Role } from '../auth/permissions'
+import { can, createOptions, type Action, type CreateKey, type Role } from '../auth/permissions'
 import './floating-menu.css'
 
-const SECTIONS: { to: string; label: string; icon: LucideIcon }[] = [
+const SECTIONS: { to: string; label: string; icon: LucideIcon; action?: Action }[] = [
   { to: '/', label: 'Agenda', icon: CalendarDays },
   { to: '/clientes', label: 'Clientes', icon: Users },
+  { to: '/devoluciones', label: 'Devoluciones', icon: HandCoins, action: 'refunds' },
+  { to: '/contabilidad', label: 'Contabilidad', icon: ReceiptText, action: 'accounting' },
   { to: '/servicios', label: 'Servicios', icon: Sparkles },
   { to: '/inventario', label: 'Inventario', icon: Package },
   { to: '/inbox', label: 'Inbox', icon: MessageCircle },
@@ -17,7 +19,7 @@ const SECTIONS: { to: string; label: string; icon: LucideIcon }[] = [
 ]
 
 const CREATE_ICON: Record<CreateKey, LucideIcon> = {
-  cita: CalendarPlus, cliente: UserPlus, servicio: Sparkles, producto: Boxes,
+  cita: CalendarPlus, cliente: UserPlus, devolucion: Undo2, movimiento: ArrowLeftRight, servicio: Sparkles, producto: Boxes,
   profesional: Stethoscope, sede: MapPin, usuario: UserRoundCog,
 }
 
@@ -48,7 +50,7 @@ export function FloatingMenu({ role, onCreate, unread = 0 }: Props) {
       <div className="fab" data-open={open || undefined}>
         {open && !creating && (
           <nav className="fab__panel" aria-label="Secciones">
-            {SECTIONS.map(({ to, label, icon: Icon }) => (
+            {SECTIONS.filter((s) => !s.action || can(role, s.action)).map(({ to, label, icon: Icon }) => (
               <NavLink key={to} to={to} end={to === '/'} className="fab__item" onClick={close}>
                 <Icon size={22} strokeWidth={1.75} aria-hidden />
                 <span>{label}</span>

@@ -4,17 +4,25 @@ export type Role = 'ceo' | 'admin' | 'owner'
 export type Action =
   | 'create.cita' | 'create.cliente' | 'create.servicio' | 'create.producto'
   | 'create.profesional' | 'create.sede' | 'create.usuario'
+  | 'create.devolucion' | 'create.movimiento'
   | 'clinical.read' | 'inbox' | 'manage.catalog' | 'manage.users' | 'manage.meta'
+  | 'accounting' | 'refunds' | 'refunds.decide'
 
 const ALL: Role[] = ['ceo', 'admin', 'owner']
 const MANAGERS: Role[] = ['ceo', 'admin']
 const CEO: Role[] = ['ceo']
+const BOOKS: Role[] = ['ceo', 'owner'] // contabilidad (decisión del usuario, 2026-12-04)
 
 const RULES: Record<Action, Role[]> = {
   'create.cita': ALL,
   'create.cliente': ALL,
   'clinical.read': ALL,
   inbox: ALL,
+  refunds: ALL,
+  'create.devolucion': ALL,
+  accounting: BOOKS,
+  'create.movimiento': BOOKS,
+  'refunds.decide': CEO,
   'create.servicio': MANAGERS,
   'create.producto': MANAGERS,
   'create.profesional': MANAGERS,
@@ -27,11 +35,13 @@ const RULES: Record<Action, Role[]> = {
 
 export const can = (role: Role | null | undefined, action: Action) => !!role && RULES[action].includes(role)
 
-export type CreateKey = 'cita' | 'cliente' | 'servicio' | 'producto' | 'profesional' | 'sede' | 'usuario'
+export type CreateKey = 'cita' | 'cliente' | 'devolucion' | 'movimiento' | 'servicio' | 'producto' | 'profesional' | 'sede' | 'usuario'
 
 const CREATE: { key: CreateKey; label: string; action: Action }[] = [
   { key: 'cita', label: 'Cita', action: 'create.cita' },
   { key: 'cliente', label: 'Cliente', action: 'create.cliente' },
+  { key: 'devolucion', label: 'Devolución', action: 'create.devolucion' },
+  { key: 'movimiento', label: 'Movimiento', action: 'create.movimiento' },
   { key: 'servicio', label: 'Servicio', action: 'create.servicio' },
   { key: 'producto', label: 'Producto', action: 'create.producto' },
   { key: 'profesional', label: 'Profesional', action: 'create.profesional' },

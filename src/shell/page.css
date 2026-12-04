@@ -3,7 +3,7 @@
   position: relative;
   width: 100%; max-width: 46rem; margin: 0 auto;
   padding: var(--page-top) var(--page-x) calc(112px + env(safe-area-inset-bottom));
-  display: grid; gap: 20px; align-content: start;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start;
 }
 /* Marca en la línea del título, a la derecha, fuera del flujo: no empuja nada hacia abajo. */
 .page__brand {

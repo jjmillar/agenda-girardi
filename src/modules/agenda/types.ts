@@ -1,3 +1,5 @@
+import type { PaymentMethod } from '../../lib/payments'
+
 export type Status = 'agendada' | 'confirmada' | 'completada' | 'no_asistio' | 'anulada'
 
 export const STATUS_LABEL: Record<Status, string> = {
@@ -11,6 +13,7 @@ export interface Appointment {
   status: Status
   price: number
   notes: string | null
+  payment_method?: PaymentMethod | null
   client: { id: string; first_names: string; last_name_p: string | null } | null
   service: { id: string; name: string; color: string | null } | null
   professional: { id: string; full_name: string } | null

@@ -9,10 +9,11 @@ import { Page } from '../../shell/Page'
 import { Modal } from '../../ui/Modal'
 import { CitaDialog } from './CitaDialog'
 import { citaError } from './citaError'
+import { PAYMENT_LABEL, PAYMENT_METHODS, type PaymentMethod } from '../../lib/payments'
 import { clientName, STATUS_LABEL, type Appointment, type Status } from './types'
 import './agenda.css'
 
-const SELECT = 'id, starts_at, ends_at, status, price, notes, client:clients(id, first_names, last_name_p), service:services(id, name, color), professional:professionals(id, full_name), sede:sedes(id, name)'
+const SELECT = 'id, starts_at, ends_at, status, price, notes, payment_method, client:clients(id, first_names, last_name_p), service:services(id, name, color), professional:professionals(id, full_name), sede:sedes(id, name)'
 
 /** S1: la app abre en la agenda del día, en lista. Fecha en sesión (una app recién abierta vuelve a hoy). */
 export function Agenda() {
@@ -120,13 +121,25 @@ const NEXT: Record<Status, { to: Status; label: string; primary?: boolean }[]> =
 /** Detalle de la cita en el lugar: cambiar estado sin salir de la agenda. */
 function AppointmentSheet({ appt, onClose }: { appt: Appointment; onClose: () => void }) {
   const [status, setStatus] = useState<Status>(appt.status)
+  const [payment, setPayment] = useState<PaymentMethod | ''>(appt.payment_method ?? '')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+
+  async function pay(method: PaymentMethod | '') {
+    const prev = payment
+    setPayment(method)
+    setError('')
+    const { error: err } = await supabase.from('appointments').update({ payment_method: method || null }).eq('id', appt.id)
+    if (err) { setPayment(prev); setError(citaError(err)); return }
+    notifyChanged('appointments')
+  }
 
   async function move(to: Status) {
     setBusy(true)
     setError('')
-    const { error: err } = await supabase.from('appointments').update({ status: to }).eq('id', appt.id)
+    // C2: al completar, el medio de pago viaja con el estado para que el ingreso nazca completo.
+    const values = to === 'completada' ? { status: to, payment_method: payment || null } : { status: to }
+    const { error: err } = await supabase.from('appointments').update(values).eq('id', appt.id)
     setBusy(false)
     if (err) { setError(citaError(err)); return }
     setStatus(to)
@@ -146,6 +159,15 @@ function AppointmentSheet({ appt, onClose }: { appt: Appointment; onClose: () =>
         <div><dt>Estado</dt><dd><span className="chip" data-status={status}>{STATUS_LABEL[status]}</span></dd></div>
         {appt.notes && <div><dt>Notas</dt><dd>{appt.notes}</dd></div>}
       </dl>
+      {status !== 'anulada' && (
+        <div className="field">
+          <label htmlFor={`pay-${appt.id}`}>Medio de pago</label>
+          <select id={`pay-${appt.id}`} className="input" value={payment} disabled={busy} onChange={(e) => pay(e.target.value as PaymentMethod | '')}>
+            <option value="">Sin indicar</option>
+            {PAYMENT_METHODS.map((m) => <option key={m} value={m}>{PAYMENT_LABEL[m]}</option>)}
+          </select>
+        </div>
+      )}
       <div className="actions-wrap">
         {NEXT[status].map((n) => (
           <button key={n.to} type="button" disabled={busy} onClick={() => move(n.to)}
@@ -154,7 +176,7 @@ function AppointmentSheet({ appt, onClose }: { appt: Appointment; onClose: () =>
           </button>
         ))}
       </div>
-      {status === 'completada' && <p className="muted small">Los insumos del servicio se descontaron del inventario de la sede.</p>}
+      {status === 'completada' && <p className="muted small">Los insumos del servicio se descontaron del inventario de la sede y el ingreso quedó en Contabilidad.</p>}
     </Modal>
   )
 }

@@ -21,7 +21,7 @@ describe('T9 menú flotante (S2) y botón crear (S3)', () => {
     expect(screen.getByRole('button', { name: 'Cerrar menú' })).toHaveAttribute('aria-expanded', 'true')
     const nav = screen.getByRole('navigation', { name: 'Secciones' })
     expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(
-      ['Agenda', 'Clientes', 'Servicios', 'Inventario', 'Inbox', 'Ajustes'])
+      ['Agenda', 'Clientes', 'Devoluciones', 'Contabilidad', 'Servicios', 'Inventario', 'Inbox', 'Ajustes'])
     expect(screen.getByRole('button', { name: 'Crear' })).toBeInTheDocument()
   })
 
@@ -30,10 +30,18 @@ describe('T9 menú flotante (S2) y botón crear (S3)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }))
     fireEvent.click(screen.getByRole('button', { name: 'Crear' }))
     const list = screen.getByRole('menu', { name: 'Crear' })
-    expect(within(list).getAllByRole('menuitem').map((b) => b.textContent)).toEqual(['Cita', 'Cliente'])
+    expect(within(list).getAllByRole('menuitem').map((b) => b.textContent)).toEqual(['Cita', 'Cliente', 'Devolución', 'Movimiento'])
     fireEvent.click(within(list).getByRole('menuitem', { name: 'Cita' }))
     expect(onCreate).toHaveBeenCalledWith('cita')
     expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('C2: el admin no ve Contabilidad, pero sí Devoluciones', () => {
+    setup('admin')
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }))
+    const nav = screen.getByRole('navigation', { name: 'Secciones' })
+    expect(within(nav).queryByRole('link', { name: 'Contabilidad' })).not.toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'Devoluciones' })).toBeInTheDocument()
   })
 
   it('el CEO puede crear usuarios; el admin no', () => {
