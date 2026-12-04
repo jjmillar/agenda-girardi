@@ -95,7 +95,7 @@ export function Agenda() {
                 <span className="appt__client">{clientName(a.client)}</span>
                 <span className="chip" data-status={a.status}>{STATUS_LABEL[a.status]}</span>
                 <span className="appt__meta">
-                  <span>{a.service?.name}</span>
+                  <span className="appt__svc"><i className="appt__dot" aria-hidden /><span>{a.service?.name}</span></span>
                   <span>{[a.professional?.full_name, !sede && a.sede?.name].filter(Boolean).join(' · ')}</span>
                 </span>
               </button>

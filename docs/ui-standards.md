@@ -11,3 +11,5 @@ Reglas del usuario para toda la app. Revisar cada cambio contra ellas, con captu
 7. **Crear desde el "+".** Cada módulo registra su pop-up de creación en `src/shell/createRegistry.ts`; el menú flotante lo filtra por rol (`createOptions`).
 8. **Pulgar primero.** Objetivos de 48 px como mínimo, texto base de 16 px, iconos lucide de trazo 1.75 y horas con numerales tabulares (`.num`).
 9. **Tema.** Claro por defecto; oscuro o automático (como el teléfono) desde Ajustes (`src/lib/theme.ts`).
+10. **Estilos compartidos en CSS global.** Una clase que usa más de un módulo vive en `src/index.css`, `src/ui` o `src/shell` (los módulos cargan perezosos). Lo vigila `tests/cssScope.test.ts`.
+11. **Color del servicio como punto**, nunca como franja lateral en una tarjeta redondeada.

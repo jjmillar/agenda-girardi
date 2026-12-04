@@ -20,6 +20,9 @@
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgb(21 35 63 / 0.06), 0 10px 28px rgb(21 35 63 / 0.10);
   --shadow-fab: 0 2px 6px rgb(21 35 63 / 0.18), 0 12px 28px rgb(44 86 163 / 0.28);
+  --shadow-sm: 0 1px 3px rgb(21 35 63 / 0.18);
+  --on-accent: #0d1524;
+  --chevron: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23526182' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
 
   /* Motion único del proyecto: entra con fade + 8 px de subida, ease-out exponencial. */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -59,6 +62,8 @@
   --warning: #f2c46b;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.35);
   --shadow-fab: 0 2px 6px rgb(0 0 0 / 0.4), 0 12px 28px rgb(0 0 0 / 0.45);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.45);
+  --chevron: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23a5b4cf' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -66,6 +71,10 @@
 html, body { margin: 0; min-height: 100dvh; }
 body { background: var(--bg); }
 #root { min-height: 100dvh; }
+
+html { scrollbar-color: var(--border-strong) transparent; }
+small { font-size: 0.875rem; }
+.nowrap { white-space: nowrap; }
 
 ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--text); }
 
@@ -88,8 +97,11 @@ a { color: var(--primary); text-underline-offset: 3px; }
 .enter { animation: rise var(--dur) var(--ease) both; }
 [data-motion] > * { animation: rise var(--dur) var(--ease) both; }
 
+/* Movimiento reducido: se conserva el fundido (el cambio de estado se ve), sin desplazamientos ni pulsos. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  :root { --rise: 0px; }
+  [class*='--ghost'] { animation: none; }
+  .fab__btn:active { scale: 1; }
 }
 
 /* Formularios */
@@ -131,13 +143,28 @@ textarea.input { padding: 12px 14px; min-height: 96px; resize: vertical; }
 .alert--warn { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: color-mix(in srgb, var(--warning) 12%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
 .alert--warn > svg { color: var(--warning); margin-top: 1px; }
 .alert--warn p { margin: 0; }
+/* Listas compartidas (fichas, inventario, servicios, ajustes) y error de campo. */
+.mini-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.mini-list > li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--tap); padding: 8px 0; border-bottom: 1px solid var(--border); }
+.mini-list > li:last-child { border-bottom: none; }
+.field-error { color: var(--danger); font-weight: 550; }
+
+/* Barra de día/mes con flechas y sede (Agenda, Contabilidad). */
+.day-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; }
+.day-bar__date { text-align: center; }
+.day-bar__sede { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .day-bar { grid-template-columns: auto 12rem auto 1fr; }
+  .day-bar__sede { grid-column: auto; justify-self: end; width: 16rem; }
+}
+
 .alert__list { margin: 6px 0 8px; padding: 0; list-style: none; display: grid; gap: 2px; }
 
 /* ── Piezas comunes de pantallas (T10+) ── */
 .field > label { font-size: 0.9375rem; font-weight: 550; }
 .field small { font-size: 0.875rem; }
 textarea.input { min-height: 0; padding-top: 12px; padding-bottom: 12px; resize: vertical; line-height: 1.45; }
-select.input { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23526182' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+select.input { appearance: none; padding-right: 40px; background-image: var(--chevron); background-repeat: no-repeat; background-position: right 12px center; }
 .form-grid { display: grid; gap: 16px; }
 .form-row { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
 .small { font-size: 0.875rem; }
@@ -182,6 +209,6 @@ a.btn, .btn { text-decoration: none; }
 .segmented__opt { position: relative; }
 .segmented__opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .segmented__opt span { display: grid; place-items: center; min-height: 40px; border-radius: 999px; font-weight: 600; color: var(--muted); transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
-.segmented__opt input:checked + span { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgb(21 35 63 / 0.15); }
+.segmented__opt input:checked + span { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
 .segmented__opt input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
 html, body { overflow-x: clip; }

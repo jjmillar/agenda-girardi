@@ -1,30 +1,27 @@
-.day-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; }
-.day-bar__date { text-align: center; }
-.day-bar__sede { grid-column: 1 / -1; }
-@media (min-width: 720px) {
-  .day-bar { grid-template-columns: auto 12rem auto 1fr; }
-  .day-bar__sede { grid-column: auto; justify-self: end; width: 16rem; }
-}
 
 .appts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .appt {
   --svc: var(--primary);
   width: 100%; display: grid; grid-template-columns: 4rem 1fr auto; grid-template-areas: 'time client chip' 'time meta meta';
   gap: 4px 12px; align-items: center;
-  min-height: 72px; padding: 12px 14px 12px 12px;
+  min-height: 72px; padding: 12px 14px;
   background: var(--surface); color: var(--text); text-align: left; font: inherit;
-  border: 1px solid var(--border); border-left: 4px solid var(--svc); border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 14px; cursor: pointer;
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .appt:hover { background: var(--surface-alt); }
 .appt__time { grid-area: time; align-self: start; display: grid; font-size: 1.125rem; font-weight: 650; line-height: 1.2; }
-.appt__time small { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+.appt__time small { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
 .appt .chip { grid-area: chip; height: 26px; }
 .appt__client { grid-area: client; min-width: 0; font-size: 1.0625rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .appt__meta { grid-area: meta; display: grid; min-width: 0; font-size: 0.9375rem; color: var(--muted); }
 .appt__meta > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .appt__meta > span:empty { display: none; }
-.appt[data-status='anulada'], .appt[data-status='no_asistio'] { border-left-color: var(--border-strong); }
+/* El color del servicio va en un punto junto a su nombre, como en Servicios. */
+.appt__svc { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.appt__svc > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appt__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--svc); }
+.appt[data-status='anulada'] .appt__dot, .appt[data-status='no_asistio'] .appt__dot { background: var(--border-strong); }
 .appt[data-status='anulada'] .appt__client { text-decoration: line-through; color: var(--muted); }
 .appt--ghost { height: 72px; border-radius: 14px; background: var(--surface-alt); animation: pulse 1.2s var(--ease) infinite alternate; }
 .empty { display: grid; gap: 16px; justify-items: center; }

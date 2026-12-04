@@ -30,7 +30,7 @@
 .bubble p { white-space: pre-wrap; overflow-wrap: anywhere; }
 .bubble[data-dir='in'] { justify-self: start; background: var(--surface-alt); border-bottom-left-radius: 6px; }
 .bubble[data-dir='out'] { justify-self: end; background: var(--primary); color: var(--on-primary); border-bottom-right-radius: 6px; }
-.bubble__meta { justify-self: end; font-size: 0.75rem; opacity: 0.75; }
+.bubble__meta { justify-self: end; font-size: 0.8125rem; opacity: 0.75; }
 .composer { display: grid; grid-template-columns: 1fr auto; gap: 8px; width: 100%; align-items: end; }
 .composer textarea { min-height: var(--tap); max-height: 9rem; resize: none; field-sizing: content; }
 .composer__send { width: var(--tap); padding: 0; }

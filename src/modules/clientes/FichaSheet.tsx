@@ -1,5 +1,5 @@
 import { FileUp, MessageCircle, Pencil, Phone, Plus } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent, Fragment } from 'react'
 import { supabase } from '../../lib/supabase'
 import { clp, longDate, timeHM, toISODate } from '../../lib/dates'
 import { notifyChanged, onChanged } from '../../lib/events'
@@ -85,7 +85,10 @@ export function FichaSheet({ clientId, onClose }: { clientId: string; onClose: (
       <section aria-label="Datos">
         <div className="section-title">
           <span className="muted">
-            {[years !== null && `${years} años`, client?.rut, client?.prevision && PREVISION[client.prevision]].filter(Boolean).join(' · ') || 'Sin RUT ni edad registrados'}
+            {(() => {
+              const facts = [years !== null && `${years} años`, client?.rut, client?.prevision && PREVISION[client.prevision]].filter(Boolean) as string[]
+              return facts.length ? facts.map((f, i) => <Fragment key={f}>{i > 0 && ' '}<span className="nowrap num">{i > 0 && '· '}{f}</span></Fragment>) : 'Sin RUT ni edad registrados'
+            })()}
           </span>
           {client && <button type="button" className="btn btn-text" onClick={() => setEditClient(true)}><Pencil size={18} strokeWidth={1.75} aria-hidden />Editar datos</button>}
         </div>

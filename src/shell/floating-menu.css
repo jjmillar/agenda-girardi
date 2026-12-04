@@ -55,6 +55,6 @@
 .fab__badge {
   margin-left: auto; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
   display: grid; place-items: center; font-size: 0.8125rem; font-weight: 650;
-  background: var(--accent); color: #0d1524;
+  background: var(--accent); color: var(--on-accent);
 }
 .fab__btn--plus[aria-expanded='true'] { box-shadow: var(--shadow-fab), 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }

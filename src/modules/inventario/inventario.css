@@ -12,7 +12,7 @@
 .stock-row__meta { display: flex; align-items: center; gap: 4px; font-size: 0.9375rem; color: var(--muted); }
 .stock-row__qty { display: grid; justify-items: end; line-height: 1.15; }
 .stock-row__qty .num { font-size: 1.375rem; font-weight: 650; }
-.stock-row__qty small { font-size: 0.8125rem; color: var(--muted); }
+.stock-row__qty small { font-size: 0.875rem; color: var(--muted); }
 .stock-row[data-low] .stock-row__qty .num { color: var(--warning); }
 .chip--low { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); height: 24px; }
 .stock-cell { display: inline-flex; align-items: center; gap: 8px; }
