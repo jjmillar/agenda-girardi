@@ -96,7 +96,7 @@ describe('T8 acceso: login, MFA obligatorio y rol', () => {
     fake.factors = [{ id: 'f1', status: 'verified' }]
     fake.staff = { role: 'nicole', full_name: 'Nicole QA', active: true }
     render(<App />)
-    expect(await screen.findByRole('heading', { name: 'Hoy' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Hoy' }, { timeout: 5000 })).toBeInTheDocument()
   })
 
   it('el enlace de invitación lleva a crear contraseña', async () => {

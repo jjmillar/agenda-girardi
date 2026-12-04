@@ -95,4 +95,22 @@ describe('T2 catálogo: sedes, profesionales, servicios e inventario', () => {
     await expect(db.as(admin).query(`insert into public.services (name, duration_min, price, color) values ('X', 30, 1, 'red;}')`)).rejects.toThrow(/check/)
     await expect(db.as(admin).query(`insert into public.inventory_movements (item_id, sede_id, delta, reason) values ((select id from public.inventory_items limit 1), $1, 0, 'compra')`, [santiago])).rejects.toThrow(/check/)
   })
+
+  it('T16: una sola política de lectura por tabla (las de escritura no incluyen SELECT)', async () => {
+    const rows = await db.admin.query<{ tablename: string; n: number }>(
+      `select tablename, count(*)::int as n from pg_policies
+       where schemaname = 'public' and permissive = 'PERMISSIVE' and 'authenticated' = any(roles) and cmd in ('SELECT', 'ALL')
+       group by tablename having count(*) > 1`)
+    expect(rows).toEqual([])
+  })
+
+  it('T16: nicole sigue leyendo el catálogo y sin poder editarlo; admin edita y borra', async () => {
+    expect((await db.as(nicole).query('select * from public.services')).length).toBeGreaterThan(0)
+    await expect(db.as(nicole).query(`insert into public.services (name, duration_min, price) values ('N', 30, 1)`)).rejects.toThrow(/row-level security/)
+    expect(await db.as(nicole).query(`update public.services set price = 1 returning id`)).toHaveLength(0)
+    const [s] = await db.as(admin).query<{ id: string }>(`insert into public.services (name, duration_min, price) values ('Borrable', 30, 1) returning id`)
+    expect(await db.as(admin).query(`update public.services set price = 2 where id = $1 returning id`, [s.id])).toHaveLength(1)
+    expect(await db.as(nicole).query(`delete from public.services where id = $1 returning id`, [s.id])).toHaveLength(0)
+    expect(await db.as(admin).query(`delete from public.services where id = $1 returning id`, [s.id])).toHaveLength(1)
+  })
 })

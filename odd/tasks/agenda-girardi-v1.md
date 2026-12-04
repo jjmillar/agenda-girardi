@@ -114,6 +114,13 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
   - Risk: item 5 (deploy y dominio)
   - Detalle: CSP (default-src 'self'; connect-src a supabase.co y wss; img-src a self, data: y blob: más storage de supabase; frame-ancestors 'none'), dominio `agenda.esteticagirardi.com` en el sitio Netlify, Auth de Supabase con signups deshabilitados y site_url/redirects del dominio. El README documenta el bootstrap del CEO y los secretos de Meta.
 
+- [x] T16 [S10] Una sola política de lectura por tabla del catálogo
+  - Files: supabase/migrations/20261204000007_politicas_catalogo.sql, supabase/tests/catalogo.test.ts
+  - Origen: advisor multiple_permissive_policies (6 tablas). Las políticas *_write "for all" también evaluaban SELECT; se separan en insert/update/delete con los mismos permisos.
+- [x] T17 [S9] Carga diferida: login liviano y secciones bajo demanda
+  - Files: src/App.tsx, src/AppMain.tsx, src/App.test.tsx
+  - No TDD de UI: se verifica con el tamaño del build y la QA con la CSP de producción.
+
 ## Verification
 - npm test
 - npm run build
@@ -150,3 +157,5 @@ App personal (no se vende) de Girardi Clínica para agendar. Al abrirla se ve la
 - 2026-12-04 L25 Correos de Auth en español con la marca (supabase/templates): invitación, recuperación, cambio de correo, código de confirmación y avisos de contraseña cambiada y 2 pasos activada. Revisados en 390 y 900 px. Vencimiento del enlace según otp_expiry (1 hora). config push pendiente de confirmación del usuario (solo cambia asuntos y contenidos de esos 6 correos).
 - 2026-12-04 L26 Importación desde Agendapia (aprobada por el usuario): +Viña del Mar (7 sedes), direcciones de Antofagasta y Calama, 40 servicios activos con categoría, precio y color por categoría (inactivos y promos vencidas fuera; duración 30 min como en Agendapia salvo Morpheus full face 45), profesional Nicole Vollaire en todas las sedes. SQL idempotente fuera del repo (repo público). Recepcionistas no son profesionales: se invitan desde Ajustes si usarán la app.
 - 2026-12-04 L27 Correo propio con Resend: dominio esteticagirardi.com verificado (DKIM, SPF en send., DMARC p=quarantine en Netlify DNS), clave de solo envío restringida al dominio en ~/.secrets (RESEND_SMTP_KEY), SMTP en config.jsonc vía env(), límite 30 correos/hora. config push lo corre el usuario.
+- 2026-12-04 L28 T16 RED: 6 tablas con dos políticas permisivas de SELECT. GREEN: 51/51 tests de BD (incluye nicole lee sin editar, admin edita y borra). Advisors restantes: 13 RPC security definer (intencionales, validan rol y aal2 adentro) y protección de contraseñas filtradas (solo plan pago). db push pendiente del usuario.
+- 2026-12-04 L29 T17: bloque inicial 599 KB → 458 KB (el login no descarga la app); AppMain 91 KB tras entrar; Clientes 18, Ajustes 13, Inbox 11, Inventario 10, Servicios 2 KB bajo demanda. npm test 107/107, tsc ok, lint 0. QA con la CSP de producción: 8 pantallas sin errores.
