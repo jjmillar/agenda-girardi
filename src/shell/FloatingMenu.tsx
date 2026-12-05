@@ -7,10 +7,11 @@ import { NavLink } from 'react-router'
 import { can, createOptions, type Action, type CreateKey, type Role } from '../auth/permissions'
 import './floating-menu.css'
 
-const SECTIONS: { to: string; label: string; icon: LucideIcon; action?: Action }[] = [
+// hideIf: quien puede esa acción ya la tiene en otra sección (D1: Devoluciones dentro de Contabilidad).
+const SECTIONS: { to: string; label: string; icon: LucideIcon; action?: Action; hideIf?: Action }[] = [
   { to: '/', label: 'Agenda', icon: CalendarDays },
   { to: '/clientes', label: 'Clientes', icon: Users },
-  { to: '/devoluciones', label: 'Devoluciones', icon: HandCoins, action: 'refunds' },
+  { to: '/devoluciones', label: 'Devoluciones', icon: HandCoins, action: 'refunds', hideIf: 'accounting' },
   { to: '/contabilidad', label: 'Contabilidad', icon: ReceiptText, action: 'accounting' },
   { to: '/servicios', label: 'Servicios', icon: Sparkles },
   { to: '/inventario', label: 'Inventario', icon: Package },
@@ -50,7 +51,7 @@ export function FloatingMenu({ role, onCreate, unread = 0 }: Props) {
       <div className="fab" data-open={open || undefined}>
         {open && !creating && (
           <nav className="fab__panel" aria-label="Secciones">
-            {SECTIONS.filter((s) => !s.action || can(role, s.action)).map(({ to, label, icon: Icon }) => (
+            {SECTIONS.filter((s) => (!s.action || can(role, s.action)) && !(s.hideIf && can(role, s.hideIf))).map(({ to, label, icon: Icon }) => (
               <NavLink key={to} to={to} end={to === '/'} className="fab__item" onClick={close}>
                 <Icon size={22} strokeWidth={1.75} aria-hidden />
                 <span>{label}</span>

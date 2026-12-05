@@ -28,7 +28,13 @@ beforeEach(() => {
     sedes: [{ id: 's1', name: 'Santiago' }, { id: 's2', name: 'Calama' }],
     staff: [{ user_id: 'u1', full_name: 'Nicole Vollaire' }],
     accounting_entries: ENTRIES,
+    refunds: [
+      { id: 'r1', status: 'pendiente', contact_name: 'Ana QA', contact_phone: null, contact_email: null, amount: 49900, reason: 'No pudo asistir', details: null,
+        sede_id: 's1', client_id: null, appointment_id: null, decision_note: null, decided_by: null, decided_at: null, paid_on: null, paid_method: null, paid_by: null,
+        created_by: 'u1', created_at: '2026-12-04T13:00:00Z' },
+    ],
   })
+  localStorage.removeItem('ag.devoluciones.estado')
   localStorage.setItem('ag.contabilidad.mes', JSON.stringify('2026-12'))
   localStorage.removeItem('ag.contabilidad.sede')
 })
@@ -98,5 +104,15 @@ describe('C2 contabilidad (UI)', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Anular movimiento' }))
     await waitFor(() => expect(mock.writes.find((w) => w.table === 'rpc:void_accounting_entry')?.values)
       .toEqual({ p_entry: 'e2', p_reason: 'Monto equivocado' }))
+  })
+
+  it('D1: las devoluciones se gestionan dentro de Contabilidad, en la misma página', async () => {
+    renderPage()
+    const block = await screen.findByRole('region', { name: 'Devoluciones' })
+    const card = await within(block).findByRole('button', { name: /Ana QA/ })
+    expect(within(card).getByText('$49.900')).toBeInTheDocument()
+    expect(within(block).getByText('1 pendiente')).toBeInTheDocument()
+    fireEvent.click(within(block).getByRole('button', { name: 'Nueva devolución' }))
+    expect(await screen.findByRole('dialog', { name: 'Nueva devolución' })).toBeInTheDocument()
   })
 })

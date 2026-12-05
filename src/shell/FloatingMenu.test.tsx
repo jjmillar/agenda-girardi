@@ -21,7 +21,7 @@ describe('T9 menú flotante (S2) y botón crear (S3)', () => {
     expect(screen.getByRole('button', { name: 'Cerrar menú' })).toHaveAttribute('aria-expanded', 'true')
     const nav = screen.getByRole('navigation', { name: 'Secciones' })
     expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(
-      ['Agenda', 'Clientes', 'Devoluciones', 'Contabilidad', 'Servicios', 'Inventario', 'Inbox', 'Ajustes'])
+      ['Agenda', 'Clientes', 'Contabilidad', 'Servicios', 'Inventario', 'Inbox', 'Ajustes'])
     expect(screen.getByRole('button', { name: 'Crear' })).toBeInTheDocument()
   })
 
@@ -42,6 +42,14 @@ describe('T9 menú flotante (S2) y botón crear (S3)', () => {
     const nav = screen.getByRole('navigation', { name: 'Secciones' })
     expect(within(nav).queryByRole('link', { name: 'Contabilidad' })).not.toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'Devoluciones' })).toBeInTheDocument()
+  })
+
+  it('D1: CEO y Owner tienen Devoluciones dentro de Contabilidad, no como sección aparte', () => {
+    setup('ceo')
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }))
+    const nav = screen.getByRole('navigation', { name: 'Secciones' })
+    expect(within(nav).getByRole('link', { name: 'Contabilidad' })).toBeInTheDocument()
+    expect(within(nav).queryByRole('link', { name: 'Devoluciones' })).not.toBeInTheDocument()
   })
 
   it('el CEO puede crear usuarios; el admin no', () => {

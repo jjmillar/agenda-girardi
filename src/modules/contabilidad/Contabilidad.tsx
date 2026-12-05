@@ -9,6 +9,7 @@ import { clp, longDate, toISODate } from '../../lib/dates'
 import { PAYMENT_LABEL } from '../../lib/payments'
 import { Page } from '../../shell/Page'
 import { Modal } from '../../ui/Modal'
+import { DevolucionesSection } from '../devoluciones/Devoluciones'
 import { MovimientoContableDialog } from './MovimientoContableDialog'
 import { addMonths, monthLabel, monthName, signed, thisMonth, type Entry } from './types'
 import './contabilidad.css'
@@ -23,7 +24,7 @@ const totals = (rows: Entry[]) => {
   return { ingresos, gastos, resultado: ingresos - gastos }
 }
 
-/** C2: ingresos y gastos del mes. Solo CEO y Owner (la base lo impone; aquí solo se oculta). */
+/** C2: ingresos y gastos del mes, y las devoluciones (D1). Solo CEO y Owner (la base lo impone; aquí solo se oculta). */
 export function Contabilidad() {
   const { can } = useAuth()
   const allowed = can('accounting')
@@ -157,6 +158,8 @@ export function Contabilidad() {
           )}
         {current.length > limit && <button type="button" className="btn btn-ghost" onClick={() => setLimit((l) => l + 10)}>Mostrar más</button>}
       </section>
+
+      <DevolucionesSection />
 
       {open && <EntrySheet entry={open} names={names} sedeName={sedeName} onClose={() => setOpen(null)} />}
       {creating && <MovimientoContableDialog open sedeId={sede} onClose={() => setCreating(false)} />}

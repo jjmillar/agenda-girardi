@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { can, type Role } from '../../auth/permissions'
 import { todayISO } from '../../lib/dates'
@@ -9,7 +9,7 @@ const auth = vi.hoisted(() => ({ role: 'admin' as Role }))
 vi.mock('../../lib/supabase', () => ({ supabase: supabaseMock }))
 vi.mock('../../auth/AuthProvider', () => ({ useAuth: () => ({ role: auth.role, can: (a: Parameters<typeof can>[1]) => can(auth.role, a) }) }))
 
-const { Devoluciones } = await import('./Devoluciones')
+const { Devoluciones, DevolucionesSection } = await import('./Devoluciones')
 
 const R = (id: string, status: string, extra: object = {}) => ({
   id, status, contact_name: 'Ana QA', contact_phone: '+56911111111', contact_email: 'ana@example.com',
@@ -30,6 +30,8 @@ beforeEach(() => {
 })
 
 const renderPage = () => render(<MemoryRouter><Devoluciones /></MemoryRouter>)
+// CEO y Owner gestionan las devoluciones dentro de Contabilidad (D1).
+const renderSection = () => render(<MemoryRouter><DevolucionesSection /></MemoryRouter>)
 
 describe('C3 devoluciones (UI)', () => {
   it('la tarjeta muestra contacto, monto, estado, motivo y quién la creó', async () => {
@@ -79,7 +81,7 @@ describe('C3 devoluciones (UI)', () => {
 
   it('el CEO decide si corresponde, con su evaluación', async () => {
     auth.role = 'ceo'
-    renderPage()
+    renderSection()
     fireEvent.click(await screen.findByRole('button', { name: /Ana QA/ }))
     const dialog = await screen.findByRole('dialog', { name: 'Ana QA' })
     fireEvent.change(within(dialog).getByLabelText('Evaluación'), { target: { value: 'Avisó a tiempo' } })
@@ -91,7 +93,7 @@ describe('C3 devoluciones (UI)', () => {
   it('el CEO marca pagada una devolución aprobada', async () => {
     auth.role = 'ceo'
     mock.tables.refunds = [R('r1', 'aprobada', { decided_by: 'u0', decision_note: 'Avisó a tiempo', decided_at: '2026-12-04T15:00:00Z' })]
-    renderPage()
+    renderSection()
     const card = await screen.findByRole('button', { name: /Ana QA/ })
     expect(within(card).getByText(/Resuelta por CEO QA/)).toBeInTheDocument()
     fireEvent.click(card)
@@ -100,5 +102,24 @@ describe('C3 devoluciones (UI)', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Marcar pagada' }))
     await waitFor(() => expect(mock.writes.find((w) => w.table === 'rpc:mark_refund_paid')?.values)
       .toEqual({ p_refund: 'r1', p_method: 'transferencia', p_paid_on: todayISO() }))
+  })
+
+  it('D1: CEO y Owner que abren /devoluciones llegan a Contabilidad', async () => {
+    auth.role = 'owner'
+    render(<MemoryRouter initialEntries={['/devoluciones']}><Routes>
+      <Route path="/devoluciones" element={<Devoluciones />} />
+      <Route path="/contabilidad" element={<p>Página Contabilidad</p>} />
+    </Routes></MemoryRouter>)
+    expect(await screen.findByText('Página Contabilidad')).toBeInTheDocument()
+  })
+
+  it('D1: la sección muestra 3 casos y luego de a 10', async () => {
+    auth.role = 'ceo'
+    mock.tables.refunds = Array.from({ length: 5 }, (_, i) => R(`r${i}`, 'pendiente', { contact_name: `Caso ${i}`, created_at: `2026-12-0${i + 1}T13:00:00Z` }))
+    renderSection()
+    await screen.findByRole('button', { name: /Caso 4/ })
+    expect(screen.getAllByRole('button', { name: /Caso/ })).toHaveLength(3)
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar más' }))
+    expect(screen.getAllByRole('button', { name: /Caso/ })).toHaveLength(5)
   })
 })

@@ -1,5 +1,6 @@
 import { Pencil, Plus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
+import { Navigate } from 'react-router'
 import { useAuth } from '../../auth/AuthProvider'
 import { supabase } from '../../lib/supabase'
 import { usePersisted } from '../../lib/persist'
@@ -14,15 +15,13 @@ import './devoluciones.css'
 
 type Names = Record<string, string>
 const day = (ts: string) => longDate(toISODate(new Date(ts)))
+const pendingLabel = (n: number) => (n ? `${n} ${n === 1 ? 'pendiente' : 'pendientes'}` : 'Sin casos pendientes')
 
-/** C3: casos de devolución. Todo el equipo los abre y sigue; solo el CEO decide y paga. */
-export function Devoluciones() {
-  const [estado, setEstado] = usePersisted<'' | RefundStatus>('devoluciones.estado', '')
+/** Casos, nombres del equipo y sedes; se recarga cuando cambia una devolución. */
+function useRefunds() {
   const [rows, setRows] = useState<Refund[] | null>(null)
   const [names, setNames] = useState<Names>({})
   const [sedes, setSedes] = useState<Record<string, string>>({})
-  const [openId, setOpenId] = useState<string | null>(null)
-  const [creating, setCreating] = useState(false)
   const [version, setVersion] = useState(0)
 
   useEffect(() => onChanged('refunds', () => setVersion((v) => v + 1)), [])
@@ -41,20 +40,65 @@ export function Devoluciones() {
     return () => { alive = false }
   }, [version])
 
+  const pending = (rows ?? []).filter((r) => r.status === 'pendiente').length
+  return { rows, names, sedes, pending }
+}
+
+/** C3: casos de devolución para quien no tiene Contabilidad. CEO y Owner los ven dentro de Contabilidad (D1). */
+export function Devoluciones() {
+  const { can } = useAuth()
+  const data = useRefunds()
+  const [creating, setCreating] = useState(false)
+  if (can('accounting')) return <Navigate to="/contabilidad" replace />
+
+  return (
+    <Page title="Devoluciones" sub={data.rows === null ? 'Cargando…' : pendingLabel(data.pending)}
+      actions={<button type="button" className="btn btn-primary" onClick={() => setCreating(true)}><Plus size={20} strokeWidth={1.75} aria-hidden />Nueva devolución</button>}>
+      <RefundCases {...data} onCreate={() => setCreating(true)} />
+      {creating && <DevolucionDialog open onClose={() => setCreating(false)} />}
+    </Page>
+  )
+}
+
+/** D1: la misma gestión de casos, como sección de la página de Contabilidad. */
+export function DevolucionesSection() {
+  const data = useRefunds()
+  const [creating, setCreating] = useState(false)
+
+  return (
+    <section className="books-block refunds-block" aria-labelledby="refunds-title">
+      <div className="refunds-block__head">
+        <div className="refunds-block__titles">
+          <h2 id="refunds-title" className="books-block__title">Devoluciones</h2>
+          <p className="small muted">{data.rows === null ? 'Cargando…' : pendingLabel(data.pending)}</p>
+        </div>
+        <button type="button" className="btn btn-ghost" onClick={() => setCreating(true)}><Plus size={20} strokeWidth={1.75} aria-hidden />Nueva devolución</button>
+      </div>
+      <RefundCases {...data} paged onCreate={() => setCreating(true)} />
+      {creating && <DevolucionDialog open onClose={() => setCreating(false)} />}
+    </section>
+  )
+}
+
+interface CasesProps { rows: Refund[] | null; names: Names; sedes: Record<string, string>; paged?: boolean; onCreate: () => void }
+
+function RefundCases({ rows, names, sedes, paged, onCreate }: CasesProps) {
+  const [estado, setEstado] = usePersisted<'' | RefundStatus>('devoluciones.estado', '')
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [limit, setLimit] = useState(3)
+
   // Pendientes primero; dentro de cada grupo, lo más reciente arriba.
   const shown = useMemo(() => (rows ?? []).filter((r) => !estado || r.status === estado)
     .sort((a, b) => Number(b.status === 'pendiente') - Number(a.status === 'pendiente') || b.created_at.localeCompare(a.created_at)), [rows, estado])
-  const pending = (rows ?? []).filter((r) => r.status === 'pendiente').length
+  const visible = paged ? shown.slice(0, limit) : shown
   const open = rows?.find((r) => r.id === openId) ?? null
   const who = (id: string | null) => (id && names[id]) || 'alguien del equipo'
 
   return (
-    <Page title="Devoluciones"
-      sub={rows === null ? 'Cargando…' : pending ? `${pending} ${pending === 1 ? 'pendiente' : 'pendientes'}` : 'Sin casos pendientes'}
-      actions={<button type="button" className="btn btn-primary" onClick={() => setCreating(true)}><Plus size={20} strokeWidth={1.75} aria-hidden />Nueva devolución</button>}>
+    <>
       <div>
         <label className="visually-hidden" htmlFor="rf-filter">Estado</label>
-        <select id="rf-filter" className="input" value={estado} onChange={(e) => setEstado(e.target.value as '' | RefundStatus)}>
+        <select id="rf-filter" className="input" value={estado} onChange={(e) => { setEstado(e.target.value as '' | RefundStatus); setLimit(3) }}>
           <option value="">Todos los casos</option>
           {(Object.keys(REFUND_STATUS) as RefundStatus[]).map((s) => <option key={s} value={s}>{REFUND_STATUS[s]}s</option>)}
         </select>
@@ -63,10 +107,10 @@ export function Devoluciones() {
       {rows === null ? <ul className="refunds" aria-busy="true">{[0, 1].map((i) => <li key={i} className="refund refund--ghost" />)}</ul>
         : shown.length === 0 ? (
           <div className="empty"><p>{estado ? `No hay casos ${REFUND_STATUS[estado].toLowerCase()}s` : 'Todavía no hay devoluciones'}</p>
-            {!estado && <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}><Plus size={20} strokeWidth={1.75} aria-hidden />Crear caso</button>}</div>
+            {!estado && <button type="button" className="btn btn-primary" onClick={onCreate}><Plus size={20} strokeWidth={1.75} aria-hidden />Crear caso</button>}</div>
         ) : (
           <ul className="refunds">
-            {shown.map((r) => (
+            {visible.map((r) => (
               <li key={r.id}>
                 <button type="button" className="refund" data-status={r.status} onClick={() => setOpenId(r.id)}>
                   <span className="refund__top">
@@ -84,10 +128,10 @@ export function Devoluciones() {
             ))}
           </ul>
         )}
+      {paged && shown.length > limit && <button type="button" className="btn btn-ghost" onClick={() => setLimit((l) => l + 10)}>Mostrar más</button>}
 
       {open && <RefundSheet refund={open} names={names} sede={open.sede_id ? sedes[open.sede_id] : undefined} onClose={() => setOpenId(null)} />}
-      {creating && <DevolucionDialog open onClose={() => setCreating(false)} />}
-    </Page>
+    </>
   )
 }
 

@@ -11,9 +11,6 @@
 .ledger__total[data-negative] dd { color: var(--danger); }
 .ledger__prev { margin: 0; line-height: 1.5; }
 
-.books-block { display: grid; gap: 12px; }
-.books-block__title { margin: 8px 0 0; font-size: 1.125rem; font-weight: 650; }
-
 .cats { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .cat { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
 .cat__name { font-weight: 550; }

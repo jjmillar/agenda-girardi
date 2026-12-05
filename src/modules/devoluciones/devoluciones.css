@@ -30,3 +30,9 @@
 .followup__list { list-style: none; margin: 0; padding: 0; display: grid; }
 .followup__list > li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .followup__list > li:last-child { border-bottom: none; }
+
+/* D1 · Sección dentro de Contabilidad: título, conteo y acción en una fila. */
+.refunds-block { margin-top: 12px; }
+.refunds-block__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.refunds-block__titles { display: grid; gap: 2px; }
+.refunds-block__titles p { margin: 0; }
