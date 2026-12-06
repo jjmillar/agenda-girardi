@@ -25,3 +25,17 @@
 .appt[data-status='anulada'] .appt__client { text-decoration: line-through; color: var(--muted); }
 .appt--ghost { height: 72px; border-radius: 14px; background: var(--surface-alt); animation: pulse 1.2s var(--ease) infinite alternate; }
 .empty { display: grid; gap: 16px; justify-items: center; }
+
+/* S4: en escritorio la cita es un renglón con columnas alineadas entre citas (sigue siendo una lista por hora). */
+@media (min-width: 1024px) {
+  .appt {
+    grid-template-columns: 4.5rem minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) 7.5rem;
+    grid-template-areas: 'time client svc pro chip';
+    gap: 0 20px; min-height: 64px; padding: 10px 18px;
+  }
+  .appt__time { align-self: center; }
+  .appt__meta { display: contents; }
+  .appt__meta > :first-child { grid-area: svc; }
+  .appt__meta > :last-child { grid-area: pro; }
+  .appt .chip { justify-self: end; }
+}

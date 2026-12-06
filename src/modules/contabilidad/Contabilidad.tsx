@@ -107,59 +107,65 @@ export function Contabilidad() {
         </select>
       </div>
 
-      <section className="ledger" aria-label="Resumen del mes" aria-busy={entries === null || undefined}>
-        <dl className="ledger__rows">
-          <div><dt>Ingresos</dt><dd className="num" data-testid="ingresos">{clp(now.ingresos)}</dd></div>
-          <div><dt>Gastos</dt><dd className="num" data-testid="gastos">{clp(now.gastos)}</dd></div>
-          <div className="ledger__total" data-negative={now.resultado < 0 || undefined}>
-            <dt>Resultado</dt><dd className="num" data-testid="resultado">{signed(now.resultado, clp)}</dd>
-          </div>
-        </dl>
-        <p className="ledger__prev small muted">
-          En {monthName(prev)}: ingresos <span className="num">{clp(before.ingresos)}</span> · gastos <span className="num">{clp(before.gastos)}</span> · resultado <span className="num">{signed(before.resultado, clp)}</span>
-        </p>
-      </section>
+      {/* S5: en escritorio, el resumen a la izquierda (fijo) y las listas a la derecha; en móvil, el mismo orden en una columna. */}
+      <div className="books-grid">
+        <div className="books-side">
+          <section className="ledger" aria-label="Resumen del mes" aria-busy={entries === null || undefined}>
+            <dl className="ledger__rows">
+              <div><dt>Ingresos</dt><dd className="num" data-testid="ingresos">{clp(now.ingresos)}</dd></div>
+              <div><dt>Gastos</dt><dd className="num" data-testid="gastos">{clp(now.gastos)}</dd></div>
+              <div className="ledger__total" data-negative={now.resultado < 0 || undefined}>
+                <dt>Resultado</dt><dd className="num" data-testid="resultado">{signed(now.resultado, clp)}</dd>
+              </div>
+            </dl>
+            <p className="ledger__prev small muted">
+              En {monthName(prev)}: ingresos <span className="num">{clp(before.ingresos)}</span> · gastos <span className="num">{clp(before.gastos)}</span> · resultado <span className="num">{signed(before.resultado, clp)}</span>
+            </p>
+          </section>
 
-      <section className="books-block" aria-label="Por categoría">
-        <h2 className="books-block__title">Por categoría</h2>
-        {byCategory.length === 0 ? <p className="muted">Sin movimientos este mes.</p> : (
-          <ul className="cats">
-            {byCategory.map((c) => (
-              <li key={`${c.kind}${c.category}`} className="cat" data-kind={c.kind}>
-                <span className="cat__name">{c.category}</span>
-                <span className="cat__amount num">{c.kind === 'egreso' ? `−${clp(c.amount)}` : clp(c.amount)}</span>
-                <span className="cat__bar" aria-hidden><span style={{ width: `${Math.max(2, (c.amount / scale) * 100)}%` }} /></span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+          <section className="books-block" aria-label="Por categoría">
+            <h2 className="books-block__title">Por categoría</h2>
+            {byCategory.length === 0 ? <p className="muted">Sin movimientos este mes.</p> : (
+              <ul className="cats">
+                {byCategory.map((c) => (
+                  <li key={`${c.kind}${c.category}`} className="cat" data-kind={c.kind}>
+                    <span className="cat__name">{c.category}</span>
+                    <span className="cat__amount num">{c.kind === 'egreso' ? `−${clp(c.amount)}` : clp(c.amount)}</span>
+                    <span className="cat__bar" aria-hidden><span style={{ width: `${Math.max(2, (c.amount / scale) * 100)}%` }} /></span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+        <div className="books-main">
+          <section className="books-block" aria-label="Movimientos">
+            <h2 className="books-block__title">Movimientos</h2>
+            {entries === null ? <ul className="moves" aria-busy="true">{[0, 1, 2].map((i) => <li key={i} className="move move--ghost" />)}</ul>
+              : current.length === 0 ? (
+                <div className="empty"><p>Todavía no hay movimientos en {monthName(month)}</p>
+                  <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}><Plus size={20} strokeWidth={1.75} aria-hidden />Registrar el primero</button></div>
+              ) : (
+                <ul className="moves">
+                  {current.slice(0, limit).map((e) => (
+                    <li key={e.id}>
+                      <button type="button" className="move" data-voided={!!e.voided_at || undefined} onClick={() => setOpen(e)}>
+                        <span className="move__main">
+                          <span className="move__name">{e.category}{e.voided_at && <span className="chip chip--void">Anulado</span>}</span>
+                          <span className="move__meta">{longDate(e.occurred_on)} · {sedeName(e.sede_id)}{e.method && ` · ${PAYMENT_LABEL[e.method]}`}</span>
+                        </span>
+                        <span className="move__amount num" data-kind={e.kind}>{e.kind === 'egreso' ? `−${clp(e.amount)}` : `+${clp(e.amount)}`}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            {current.length > limit && <button type="button" className="btn btn-ghost" onClick={() => setLimit((l) => l + 10)}>Mostrar más</button>}
+          </section>
 
-      <section className="books-block" aria-label="Movimientos">
-        <h2 className="books-block__title">Movimientos</h2>
-        {entries === null ? <ul className="moves" aria-busy="true">{[0, 1, 2].map((i) => <li key={i} className="move move--ghost" />)}</ul>
-          : current.length === 0 ? (
-            <div className="empty"><p>Todavía no hay movimientos en {monthName(month)}</p>
-              <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}><Plus size={20} strokeWidth={1.75} aria-hidden />Registrar el primero</button></div>
-          ) : (
-            <ul className="moves">
-              {current.slice(0, limit).map((e) => (
-                <li key={e.id}>
-                  <button type="button" className="move" data-voided={!!e.voided_at || undefined} onClick={() => setOpen(e)}>
-                    <span className="move__main">
-                      <span className="move__name">{e.category}{e.voided_at && <span className="chip chip--void">Anulado</span>}</span>
-                      <span className="move__meta">{longDate(e.occurred_on)} · {sedeName(e.sede_id)}{e.method && ` · ${PAYMENT_LABEL[e.method]}`}</span>
-                    </span>
-                    <span className="move__amount num" data-kind={e.kind}>{e.kind === 'egreso' ? `−${clp(e.amount)}` : `+${clp(e.amount)}`}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        {current.length > limit && <button type="button" className="btn btn-ghost" onClick={() => setLimit((l) => l + 10)}>Mostrar más</button>}
-      </section>
-
-      <DevolucionesSection />
+          <DevolucionesSection />
+        </div>
+      </div>
 
       {open && <EntrySheet entry={open} names={names} sedeName={sedeName} onClose={() => setOpen(null)} />}
       {creating && <MovimientoContableDialog open sedeId={sede} onClose={() => setCreating(false)} />}

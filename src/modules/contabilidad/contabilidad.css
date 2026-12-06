@@ -44,3 +44,11 @@
 @media (min-width: 720px) {
   .day-bar--month { grid-template-columns: auto 15rem auto 1fr; }
 }
+
+/* S5: columnas de la página; en móvil apilan con el mismo ritmo que .page. */
+.books-grid, .books-side, .books-main { display: grid; gap: 20px; align-content: start; min-width: 0; }
+@media (min-width: 1024px) {
+  .books-grid { grid-template-columns: 24rem minmax(0, 1fr); gap: 32px; align-items: start; }
+  .books-side { position: sticky; top: 24px; }
+  .books-main .refunds-block { margin-top: 4px; }
+}
