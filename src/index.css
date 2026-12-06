@@ -149,15 +149,6 @@ textarea.input { padding: 12px 14px; min-height: 96px; resize: vertical; }
 .mini-list > li:last-child { border-bottom: none; }
 .field-error { color: var(--danger); font-weight: 550; }
 
-/* Barra de día/mes con flechas y sede (Agenda, Contabilidad). */
-.day-bar { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; }
-.day-bar__date { text-align: center; }
-.day-bar__sede { grid-column: 1 / -1; }
-@media (min-width: 720px) {
-  .day-bar { grid-template-columns: auto 12rem auto 1fr; }
-  .day-bar__sede { grid-column: auto; justify-self: end; width: 16rem; }
-}
-
 .alert__list { margin: 6px 0 8px; padding: 0; list-style: none; display: grid; gap: 2px; }
 
 /* ── Piezas comunes de pantallas (T10+) ── */

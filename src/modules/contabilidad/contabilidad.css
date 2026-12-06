@@ -41,9 +41,6 @@
 @media (min-width: 720px) {
   .ledger { padding: 22px 26px; }
 }
-@media (min-width: 720px) {
-  .day-bar--month { grid-template-columns: auto 15rem auto 1fr; }
-}
 
 /* S5: columnas de la página; en móvil apilan con el mismo ritmo que .page. */
 .books-grid, .books-side, .books-main { display: grid; gap: 20px; align-content: start; min-width: 0; }

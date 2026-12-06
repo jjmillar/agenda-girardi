@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router'
 import { useAuth } from '../../auth/AuthProvider'
@@ -9,6 +9,7 @@ import { clp, longDate, toISODate } from '../../lib/dates'
 import { PAYMENT_LABEL } from '../../lib/payments'
 import { Page } from '../../shell/Page'
 import { Modal } from '../../ui/Modal'
+import { PeriodSedeBar } from '../../ui/PeriodSedeBar'
 import { DevolucionesSection } from '../devoluciones/Devoluciones'
 import { MovimientoContableDialog } from './MovimientoContableDialog'
 import { addMonths, monthLabel, monthName, signed, thisMonth, type Entry } from './types'
@@ -91,21 +92,8 @@ export function Contabilidad() {
   return (
     <Page title="Contabilidad" sub={monthLabel(month)}
       actions={<button type="button" className="btn btn-primary" onClick={() => setCreating(true)}><Plus size={20} strokeWidth={1.75} aria-hidden />Nuevo movimiento</button>}>
-      <div className="day-bar day-bar--month">
-        <button type="button" className="icon-btn" aria-label="Mes anterior" onClick={() => pickMonth(addMonths(month, -1))}>
-          <ChevronLeft size={24} strokeWidth={1.75} aria-hidden />
-        </button>
-        <input type="month" className="input num day-bar__date" aria-label="Elegir mes" value={month}
-          onChange={(e) => e.target.value && pickMonth(e.target.value)} />
-        <button type="button" className="icon-btn" aria-label="Mes siguiente" onClick={() => pickMonth(addMonths(month, 1))}>
-          <ChevronRight size={24} strokeWidth={1.75} aria-hidden />
-        </button>
-        <label className="visually-hidden" htmlFor="books-sede-filter">Sede</label>
-        <select id="books-sede-filter" className="input day-bar__sede" value={sede} onChange={(e) => pickSede(e.target.value)}>
-          <option value="">Todas las sedes</option>
-          {sedes.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-        </select>
-      </div>
+      <PeriodSedeBar kind="month" value={month} onChange={pickMonth} onStep={(n) => pickMonth(addMonths(month, n))}
+        sede={sede} sedes={sedes} onSede={pickSede} sedeId="books-sede-filter" />
 
       {/* S5: en escritorio, el resumen a la izquierda (fijo) y las listas a la derecha; en móvil, el mismo orden en una columna. */}
       <div className="books-grid">

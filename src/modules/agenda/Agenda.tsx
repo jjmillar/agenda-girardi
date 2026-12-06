@@ -1,4 +1,4 @@
-import { CalendarPlus, ChevronLeft, ChevronRight } from 'lucide-react'
+import { CalendarPlus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { supabase } from '../../lib/supabase'
@@ -7,6 +7,7 @@ import { addDays, clp, dayRange, longDate, relativeDay, timeHM, toISODate, today
 import { notifyChanged, onChanged } from '../../lib/events'
 import { Page } from '../../shell/Page'
 import { Modal } from '../../ui/Modal'
+import { PeriodSedeBar } from '../../ui/PeriodSedeBar'
 import { CitaDialog } from './CitaDialog'
 import { citaError } from './citaError'
 import { PAYMENT_LABEL, PAYMENT_METHODS, type PaymentMethod } from '../../lib/payments'
@@ -60,21 +61,8 @@ export function Agenda() {
       sub={<>{longDate(date)}{items && active.length > 0 && <> · <span className="num">{active.length}</span> {active.length === 1 ? 'cita' : 'citas'}</>}</>}
       actions={date !== today && <button type="button" className="btn btn-ghost" onClick={() => setDate(today)} aria-label="Ir a hoy">Hoy</button>}
     >
-      <div className="day-bar">
-        <button type="button" className="icon-btn" aria-label="Día anterior" onClick={() => setDate(addDays(date, -1))}>
-          <ChevronLeft size={24} strokeWidth={1.75} aria-hidden />
-        </button>
-        <input type="date" className="input num day-bar__date" aria-label="Elegir día" value={date}
-          onChange={(e) => e.target.value && setDate(e.target.value)} />
-        <button type="button" className="icon-btn" aria-label="Día siguiente" onClick={() => setDate(addDays(date, 1))}>
-          <ChevronRight size={24} strokeWidth={1.75} aria-hidden />
-        </button>
-        <label className="visually-hidden" htmlFor="agenda-sede">Sede</label>
-        <select id="agenda-sede" className="input day-bar__sede" value={sede} onChange={(e) => setSede(e.target.value)}>
-          <option value="">Todas las sedes</option>
-          {sedes.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-        </select>
-      </div>
+      <PeriodSedeBar kind="day" value={date} onChange={setDate} onStep={(n) => setDate(addDays(date, n))}
+        sede={sede} sedes={sedes} onSede={setSede} sedeId="agenda-sede" />
 
       {error && <p className="alert" role="alert">{error}</p>}
 
