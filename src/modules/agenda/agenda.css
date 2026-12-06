@@ -39,3 +39,10 @@
   .appt__meta > :last-child { grid-area: pro; }
   .appt .chip { justify-self: end; }
 }
+
+/* S5 · Pagar con giftcard al completar la cita. */
+.gift-pay { display: grid; gap: 10px; }
+.gift-pay__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.gift-pay__bad { margin: 0; color: var(--warning); }
+.gift-pay__ok { display: grid; gap: 4px; padding: 12px 14px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--success) 12%, transparent); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
+.gift-pay__ok p { margin: 0; font-size: 0.9375rem; line-height: 1.45; }

@@ -136,6 +136,64 @@ describe('C2 medio de pago en la cita', () => {
   })
 })
 
+describe('S5 pagar con giftcard al completar', () => {
+  const APPT = (extra: object = {}) => ({
+    id: 'a1', starts_at: at(10), ends_at: at(11), status: 'confirmada', price: 30000, notes: null, payment_method: null,
+    gift_card_id: null, gift_card_amount: 0, gift_card: null,
+    client: { id: 'c1', first_names: 'Ana', last_name_p: 'QA' }, service: { id: 'sv1', name: 'Limpieza facial', color: null },
+    professional: { id: 'p1', full_name: 'Dra. QA' }, sede: SEDE, ...extra,
+  })
+  const CARD = (extra: object = {}) => ({ id: 'g1', code: 'GG-7KQM-4HXT', amount: 50000, balance: 20000, expires_on: addDays(todayISO(), 200), voided_at: null, ...extra })
+  const lookup = async (code: string) => {
+    renderAgenda()
+    fireEvent.click(await screen.findByRole('button', { name: /Ana QA/ }))
+    const dialog = await screen.findByRole('dialog', { name: 'Ana QA' })
+    fireEvent.click(within(dialog).getByRole('switch', { name: 'Pagar con giftcard' }))
+    fireEvent.change(within(dialog).getByLabelText('Código de la giftcard'), { target: { value: code } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Buscar giftcard' }))
+    return dialog
+  }
+
+  it('descuenta lo menor entre el saldo y el precio, muestra lo que queda por pagar y lo envía al completar', async () => {
+    mock.tables.appointments = [APPT()]
+    mock.tables.gift_cards = [CARD()]
+    const dialog = await lookup('gg 7kqm 4hxt')
+    expect(await within(dialog).findByText(/Se descuentan \$20\.000/)).toBeInTheDocument()
+    expect(within(dialog).getByText(/Quedan \$10\.000 por pagar/)).toBeInTheDocument()
+    fireEvent.change(within(dialog).getByRole('combobox', { name: 'Medio de pago' }), { target: { value: 'efectivo' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Completar' }))
+    await waitFor(() => expect(mock.writes.at(-1)?.values).toEqual({ status: 'completada', payment_method: 'efectivo', gift_card_id: 'g1', gift_card_amount: 20000 }))
+  })
+
+  it('si cubre todo el precio, no queda nada por pagar', async () => {
+    mock.tables.appointments = [APPT()]
+    mock.tables.gift_cards = [CARD({ balance: 80000 })]
+    const dialog = await lookup('GG-7KQM-4HXT')
+    expect(await within(dialog).findByText(/Se descuentan \$30\.000/)).toBeInTheDocument()
+    expect(within(dialog).getByText(/La giftcard cubre toda la cita/)).toBeInTheDocument()
+  })
+
+  it('una giftcard vencida o inexistente no se aplica y no deja completar con el interruptor activo', async () => {
+    mock.tables.appointments = [APPT()]
+    mock.tables.gift_cards = [CARD({ expires_on: addDays(todayISO(), -2) })]
+    const dialog = await lookup('GG-7KQM-4HXT')
+    expect(await within(dialog).findByText(/venció el/)).toBeInTheDocument()
+    const before = mock.writes.length
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Completar' }))
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent(/giftcard válida/)
+    expect(mock.writes.length).toBe(before)
+  })
+
+  it('una cita completada con giftcard muestra el código y el monto canjeado', async () => {
+    mock.tables.appointments = [APPT({ status: 'completada', gift_card_id: 'g1', gift_card_amount: 20000, gift_card: { code: 'GG-7KQM-4HXT' } })]
+    renderAgenda()
+    fireEvent.click(await screen.findByRole('button', { name: /Ana QA/ }))
+    const dialog = await screen.findByRole('dialog', { name: 'Ana QA' })
+    expect(within(dialog).getByText(/GG-7KQM-4HXT · −\$20\.000/)).toBeInTheDocument()
+    expect(within(dialog).queryByRole('switch', { name: 'Pagar con giftcard' })).not.toBeInTheDocument()
+  })
+})
+
 describe('C4 confirmación por correo al agendar', () => {
   const fill = async () => {
     fireEvent.change(screen.getByLabelText('Cliente'), { target: { value: 'Ana' } })

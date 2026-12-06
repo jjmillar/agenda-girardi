@@ -1,16 +1,16 @@
 import type { PaymentMethod } from '../../lib/payments'
 
 export type Kind = 'ingreso' | 'egreso'
-export type Source = 'manual' | 'cita' | 'devolucion'
+export type Source = 'manual' | 'cita' | 'devolucion' | 'giftcard'
 
 // Mismas listas que el check de la base (20261204000010_contabilidad.sql).
 export const CATEGORIES: Record<Kind, string[]> = {
-  ingreso: ['Citas', 'Venta de productos', 'Otros ingresos'],
+  ingreso: ['Citas', 'Venta de productos', 'Giftcards', 'Otros ingresos'],
   egreso: ['Arriendo', 'Insumos', 'Sueldos y honorarios', 'Publicidad', 'Servicios básicos', 'Comisiones y bancos', 'Impuestos', 'Devoluciones', 'Otros gastos'],
 }
-// A mano no se registran ingresos de citas ni gastos de devoluciones: esos nacen solos.
+// A mano no se registran ingresos de citas o giftcards ni gastos de devoluciones: esos nacen solos.
 export const MANUAL_CATEGORIES: Record<Kind, string[]> = {
-  ingreso: CATEGORIES.ingreso.filter((c) => c !== 'Citas'),
+  ingreso: CATEGORIES.ingreso.filter((c) => c !== 'Citas' && c !== 'Giftcards'),
   egreso: CATEGORIES.egreso.filter((c) => c !== 'Devoluciones'),
 }
 

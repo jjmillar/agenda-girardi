@@ -173,7 +173,7 @@ export function Contabilidad() {
   )
 }
 
-const ORIGIN = { manual: 'Registrado a mano', cita: 'Cita completada', devolucion: 'Devolución pagada' }
+const ORIGIN = { manual: 'Registrado a mano', cita: 'Cita completada', devolucion: 'Devolución pagada', giftcard: 'Venta de giftcard' }
 
 function EntrySheet({ entry: e, names, sedeName, onClose }: { entry: Entry; names: Names; sedeName: (id: string | null) => string; onClose: () => void }) {
   const [reason, setReason] = useState('')
@@ -210,6 +210,7 @@ function EntrySheet({ entry: e, names, sedeName, onClose }: { entry: Entry; name
       {voided ? (!e.voided_at && <p className="muted">Movimiento anulado. Ya no suma en el resumen.</p>)
         : e.source === 'cita' ? <p className="muted small">Este ingreso se anula desde la cita, deshaciendo «Completada».</p>
         : e.source === 'devolucion' ? <p className="muted small">Este gasto viene de una devolución pagada.</p>
+        : e.source === 'giftcard' ? <p className="muted small">Este ingreso se anula desde la giftcard: solo el CEO, en Servicios.</p>
         : (
           <div className="form-grid">
             <div className="field">

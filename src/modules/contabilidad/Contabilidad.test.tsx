@@ -106,6 +106,17 @@ describe('C2 contabilidad (UI)', () => {
       .toEqual({ p_entry: 'e2', p_reason: 'Monto equivocado' }))
   })
 
+  it('S4: la venta de una giftcard es un ingreso «Giftcards» que se anula desde la giftcard', async () => {
+    mock.tables.accounting_entries = [E('e9', 'ingreso', 50000, 'Giftcards', '2026-12-06', { source: 'giftcard', gift_card_id: 'g1', note: 'Venta de giftcard GG-7KQM-4HXT' })]
+    renderPage()
+    const list = await screen.findByRole('region', { name: 'Movimientos' })
+    fireEvent.click(await within(list).findByRole('button', { name: /Giftcards/ }))
+    const dialog = await screen.findByRole('dialog', { name: 'Giftcards' })
+    expect(within(dialog).getByText('Venta de giftcard')).toBeInTheDocument()
+    expect(within(dialog).getByText(/se anula desde la giftcard/i)).toBeInTheDocument()
+    expect(within(dialog).queryByRole('button', { name: 'Anular movimiento' })).not.toBeInTheDocument()
+  })
+
   it('D1: las devoluciones se gestionan dentro de Contabilidad, en la misma página', async () => {
     renderPage()
     const block = await screen.findByRole('region', { name: 'Devoluciones' })

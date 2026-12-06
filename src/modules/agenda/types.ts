@@ -14,6 +14,9 @@ export interface Appointment {
   price: number
   notes: string | null
   payment_method?: PaymentMethod | null
+  gift_card_id?: string | null
+  gift_card_amount?: number
+  gift_card?: { code: string } | null
   client: { id: string; first_names: string; last_name_p: string | null } | null
   service: { id: string; name: string; color: string | null } | null
   professional: { id: string; full_name: string } | null
