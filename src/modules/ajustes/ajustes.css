@@ -32,3 +32,8 @@
 .policies { display: grid; gap: 14px; }
 .policies h4 { margin: 0 0 2px; font-size: 1rem; font-weight: 650; }
 .policies p { margin: 0; line-height: 1.5; white-space: pre-wrap; }
+
+/* Escritorio (S2): secciones en dos columnas, alineadas arriba. */
+@media (min-width: 1024px) {
+  .accs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}

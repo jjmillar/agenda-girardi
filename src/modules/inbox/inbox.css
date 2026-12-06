@@ -34,3 +34,8 @@
 .composer { display: grid; grid-template-columns: 1fr auto; gap: 8px; width: 100%; align-items: end; }
 .composer textarea { min-height: var(--tap); max-height: 9rem; resize: none; field-sizing: content; }
 .composer__send { width: var(--tap); padding: 0; }
+
+/* Escritorio (S2): conversaciones en columnas. */
+@media (min-width: 1024px) {
+  .convs { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); align-items: start; }
+}

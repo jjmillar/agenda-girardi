@@ -36,3 +36,9 @@
 .refunds-block__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
 .refunds-block__titles { display: grid; gap: 2px; }
 .refunds-block__titles p { margin: 0; }
+
+/* Escritorio (S2, S3): casos en columnas; el filtro de estado a su medida. */
+@media (min-width: 1024px) {
+  .refunds { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); align-items: start; }
+  #rf-filter { max-width: 24rem; }
+}

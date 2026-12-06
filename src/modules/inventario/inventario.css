@@ -18,3 +18,8 @@
 .stock-cell { display: inline-flex; align-items: center; gap: 8px; }
 [data-sign='in'] { color: var(--success); }
 
+/* Escritorio (S2, S3): productos en columnas; el filtro de sede a su medida. */
+@media (min-width: 1024px) {
+  .stock { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); align-items: start; }
+  #inv-sede { max-width: 24rem; }
+}

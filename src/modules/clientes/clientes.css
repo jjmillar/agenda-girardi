@@ -33,3 +33,9 @@
 .strong { font-weight: 600; }
 .warn-text { color: var(--warning); font-weight: 550; }
 .btn-sm { min-height: 36px; padding: 0 10px; font-size: 0.9375rem; }
+
+/* Escritorio (S2, S3): fichas en columnas; el buscador a su medida. */
+@media (min-width: 1024px) {
+  .clients { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); align-items: start; }
+  .search { max-width: 24rem; }
+}

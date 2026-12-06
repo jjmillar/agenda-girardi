@@ -21,3 +21,11 @@
 .page__actions { display: flex; gap: 8px; align-items: center; }
 .empty { padding: 32px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--border-strong); border-radius: var(--radius); }
 @media (min-width: 720px) { .page { --page-x: 24px; } }
+
+/* Escritorio (S1): página ancha; las acciones a la derecha, sin pisar la marca. */
+@media (min-width: 1024px) {
+  .page { max-width: 80rem; --page-x: 40px; }
+  .page__head:has(.page__actions) { padding-inline-end: 11.5rem; }
+  .page__head:has(.page__actions) .page__titles { flex: 1 1 auto; }
+  .page__actions { margin-inline-start: auto; }
+}
