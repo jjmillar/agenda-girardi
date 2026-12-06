@@ -216,3 +216,12 @@ html, body { overflow-x: clip; }
 /* Bloque titulado de una página (Contabilidad y su sección Devoluciones). */
 .books-block { display: grid; gap: 12px; }
 .books-block__title { margin: 8px 0 0; font-size: 1.125rem; font-weight: 650; }
+
+/* Compartido por fichas con decisión e historial (devoluciones, giftcards). */
+.pre { white-space: pre-wrap; margin: 0; }
+.decide { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-alt); }
+.followup { display: grid; gap: 12px; }
+.followup__title { margin: 8px 0 0; font-size: 1.0625rem; font-weight: 650; }
+.followup__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.followup__list > li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.followup__list > li:last-child { border-bottom: none; }

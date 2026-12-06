@@ -11,6 +11,7 @@ import { ProfesionalDialog, SedeDialog } from './modules/ajustes/SedesSection'
 import { InviteDialog } from './modules/ajustes/UsuariosSection'
 import { DevolucionDialog } from './modules/devoluciones/DevolucionDialog'
 import { MovimientoContableDialog } from './modules/contabilidad/MovimientoContableDialog'
+import { GiftcardDialog } from './modules/servicios/GiftcardDialog'
 
 // La agenda es la pantalla de inicio: va en este bloque. El resto se descarga al abrirse.
 const Clientes = lazy(() => import('./modules/clientes/Clientes').then((m) => ({ default: m.Clientes })))
@@ -30,6 +31,7 @@ CREATE_DIALOGS.sede = SedeDialog
 CREATE_DIALOGS.usuario = InviteDialog
 CREATE_DIALOGS.devolucion = DevolucionDialog
 CREATE_DIALOGS.movimiento = MovimientoContableDialog
+CREATE_DIALOGS.giftcard = GiftcardDialog
 
 export default function AppMain() {
   return (

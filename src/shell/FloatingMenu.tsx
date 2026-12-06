@@ -1,4 +1,5 @@
 import {
+  Gift,
   ArrowLeftRight, CalendarDays, CalendarPlus, Boxes, HandCoins, MapPin, Menu, MessageCircle, Package, Plus, ReceiptText,
   Settings, Sparkles, Stethoscope, Undo2, UserPlus, UserRoundCog, Users, X, type LucideIcon,
 } from 'lucide-react'
@@ -20,7 +21,7 @@ const SECTIONS: { to: string; label: string; icon: LucideIcon; action?: Action; 
 ]
 
 const CREATE_ICON: Record<CreateKey, LucideIcon> = {
-  cita: CalendarPlus, cliente: UserPlus, devolucion: Undo2, movimiento: ArrowLeftRight, servicio: Sparkles, producto: Boxes,
+  cita: CalendarPlus, cliente: UserPlus, giftcard: Gift, devolucion: Undo2, movimiento: ArrowLeftRight, servicio: Sparkles, producto: Boxes,
   profesional: Stethoscope, sede: MapPin, usuario: UserRoundCog,
 }
 

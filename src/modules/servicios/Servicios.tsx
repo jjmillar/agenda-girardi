@@ -6,6 +6,7 @@ import { onChanged } from '../../lib/events'
 import { clp } from '../../lib/dates'
 import { Page } from '../../shell/Page'
 import { ServicioDialog } from './ServicioDialog'
+import { GiftcardsSection } from './Giftcards'
 import type { Service } from './types'
 import './servicios.css'
 
@@ -53,6 +54,7 @@ export function Servicios() {
             ))}
           </ul>
         )}
+      <GiftcardsSection />
       {open && <ServicioDialog open service={open} onClose={() => setOpen(null)} />}
       {creating && <ServicioDialog open onClose={() => setCreating(false)} />}
     </Page>

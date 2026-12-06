@@ -30,7 +30,7 @@ describe('T9 menú flotante (S2) y botón crear (S3)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Abrir menú' }))
     fireEvent.click(screen.getByRole('button', { name: 'Crear' }))
     const list = screen.getByRole('menu', { name: 'Crear' })
-    expect(within(list).getAllByRole('menuitem').map((b) => b.textContent)).toEqual(['Cita', 'Cliente', 'Devolución', 'Movimiento'])
+    expect(within(list).getAllByRole('menuitem').map((b) => b.textContent)).toEqual(['Cita', 'Cliente', 'Giftcard', 'Devolución', 'Movimiento'])
     fireEvent.click(within(list).getByRole('menuitem', { name: 'Cita' }))
     expect(onCreate).toHaveBeenCalledWith('cita')
     expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveAttribute('aria-expanded', 'false')
