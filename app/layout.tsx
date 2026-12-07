@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
 import type { ReactNode } from 'react'
 import '@fontsource-variable/inter'
 import '../src/index.css'
@@ -14,13 +15,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#f4f7fc' }
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined // CSP por visita (proxy.ts)
   return (
     // El tema se fija en <html> antes de hidratar (data-theme): no es un error de hidratación.
     <html lang="es" suppressHydrationWarning>
       <head>
         {/* Texto fijo del propio código (sin datos de usuarios): aplica el tema guardado antes del primer pintado. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
       <body>{children}</body>
     </html>

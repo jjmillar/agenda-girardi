@@ -18,8 +18,8 @@
   - Test: src/App.test.tsx
   - Risk: item 5 (cambio de framework y dependencias; build y despliegue)
   - UI: impeccable audit
-- [ ] T2 [S3] CSP con nonce por visita y cabeceras de seguridad desde Next.js (proxy), con test de la política
-  - Files: proxy.ts, src/lib/csp.ts, src/lib/csp.test.ts, next.config.ts, app/layout.tsx, docs/security.md
+- [x] T2 [S3] CSP con nonce por visita y cabeceras de seguridad desde Next.js (proxy), con test de la política
+  - Files: proxy.ts, src/lib/csp.ts, src/lib/csp.test.ts, next.config.ts, app/layout.tsx, app/(app)/error.tsx, docs/security.md
   - Test: src/lib/csp.test.ts
   - Risk: item 2 (cabeceras de seguridad)
   - UI: impeccable harden
@@ -42,3 +42,4 @@
 - 2026-12-07 L1 Usuario: "si me refiero a esta. En el mcp de desarrollo siempre explicito que usemos next.js por temas de escalaiblidad. Ademas me gusta como corre como spa. Los layouts son geniales para los menus y otras cosas. Vamos a hacer el refactor a next.js y agrega al mcp de desarrollo de software que siempre usemos next.js por defecto, a menos que se diga lo contrario"
 - 2026-12-07 L2 Usuario eligió «Con servidor (Recomendado)»: Next.js completo en Netlify con CSP estricta con nonce.
 - 2026-12-07 T1 completed: RED observado (src/App.test.tsx: 3 tests nuevos fallaban: sin páginas del App Router, el layout ignoraba la página, React Router en uso). GREEN: Next.js 16.5.1 App Router; app/layout.tsx (metadatos de index.html + tema antes de pintar con THEME_BOOT), app/(app)/layout.tsx (puerta de sesión + Shell con menú flotante y pop-ups de «+»), una página por menú, /bienvenida y [...resto] → redirect('/'); next/link + usePathname (aria-current) en el menú, useRouter/useSearchParams en Clientes, Navigate propio; NEXT_PUBLIC_*; Vite queda solo para Vitest. Tests: app 95/95, DB 107/107, tsc, lint, next build ok, npm audit 0. impeccable audit: capturas 390 claro (agenda, detalle, clientes, ficha, contabilidad, devoluciones, servicios, inventario, inbox, ajustes, menú, crear, login, bienvenida) y 1440 oscuro: sin cambios visuales ni errores de consola; navegación entre menús sin recarga y atrás cierra la ficha (verificado con Playwright sobre next start). Pendiente T2: hoy el script del tema es inline y aún no hay CSP en Next.
+- 2026-12-07 T2 completed: RED observado (src/lib/csp.test.ts: no existía ./csp). GREEN 5/5: buildCsp con nonce + strict-dynamic (unsafe-eval solo en dev), SECURITY_HEADERS en next.config, proxy.ts con nonce de 18 bytes aleatorios por visita (no en estáticos ni prefetch), nonce en el script del tema. Navegador (next start): cabeceras presentes; 0 violaciones de CSP en agenda, login, bienvenida, ficha, giftcards, menú, crear y navegación SPA (claro/oscuro). Hallazgo: la pantalla de error de Next usa <style> inline (bloqueado por la CSP) → app/(app)/error.tsx propio con Page/.empty/.btn, verificado forzando un fallo: se ve con el diseño de la app y sin violaciones. Todas las rutas pasan a dinámicas (ƒ) por el nonce, como se esperaba con servidor.

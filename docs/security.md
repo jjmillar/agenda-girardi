@@ -14,7 +14,7 @@ Software personal de Girardi Clínica. Maneja fichas clínicas (datos de salud s
 6. **Ficha clínica:** las evoluciones son append-only (no se editan ni se borran) y cada apertura queda en `clinical_access_log`. Los archivos van en un bucket privado con URLs firmadas de vida corta.
 7. **Secretos:** nunca en el repo (es público) ni en el frontend. El frontend usa solo la clave publicable. Los tokens de Meta viven en secretos de Edge Functions. El correo del CEO se asigna con `scripts/bootstrap-ceo.mjs` leyendo `~/.secrets/agenda-girardi.env`.
 8. **Datos reales:** nunca en tests, seeds ni capturas. Los tests usan `qa-*@example.com`.
-9. **Cabeceras:** CSP, HSTS, nosniff, `X-Frame-Options: DENY` (netlify.toml). El service worker cachea solo el shell estático, nunca respuestas de Supabase.
+9. **Cabeceras:** CSP por visita con nonce (`proxy.ts` + `src/lib/csp.ts`: `script-src 'self' 'nonce-…' 'strict-dynamic'`, sin `unsafe-inline`; `unsafe-eval` solo en `next dev`), y HSTS, nosniff, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy y COOP desde `next.config.ts`. Todo script inline propio lleva el nonce (`headers().get('x-nonce')`); nada de estilos inline en elementos `<style>` (por eso `app/(app)/error.tsx` reemplaza la pantalla de error de Next). El service worker cachea solo el shell estático, nunca respuestas de Supabase.
 
 ## Cómo se prueba
 - `npm test` corre los tests de base de datos en PGlite (`supabase/tests/db.ts` imita roles, auth y storage de Supabase; eso vive solo en el arnés, nunca en migraciones).
