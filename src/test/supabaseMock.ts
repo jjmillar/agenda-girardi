@@ -23,6 +23,7 @@ export function resetMock(tables: Record<string, Row[]> = {}) {
 function builder(table: string) {
   let op = 'select'
   let values: unknown
+  let slice: [number, number] | null = null
   const result = () => {
     if (op !== 'select') {
       mock.writes.push({ table, op, values })
@@ -31,12 +32,14 @@ function builder(table: string) {
       const row = Array.isArray(values) ? values[0] : values
       return { data: { id: 'new-id', ...(row as Row) }, error: null }
     }
-    return { data: mock.tables[table] ?? [], error: null }
+    const rows = mock.tables[table] ?? []
+    return { data: slice ? rows.slice(slice[0], slice[1] + 1) : rows, error: null }
   }
   const q: Record<string, unknown> = {}
   for (const m of ['select', 'eq', 'neq', 'gte', 'lt', 'lte', 'gt', 'order', 'or', 'ilike', 'in', 'limit', 'range', 'is', 'not', 'match', 'filter']) {
     q[m] = () => q
   }
+  q.range = (from: number, to: number) => { slice = [from, to]; mock.writes.push({ table, op: 'range', values: [from, to] }); return q }
   q.insert = (v: unknown) => { op = 'insert'; values = v; return q }
   q.update = (v: unknown) => { op = 'update'; values = v; return q }
   q.upsert = (v: unknown) => { op = 'upsert'; values = v; return q }

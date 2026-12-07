@@ -8,3 +8,6 @@ afterEach(() => {
   localStorage.clear()
   sessionStorage.clear()
 })
+
+// jsdom no implementa scrollIntoView (los pop-ups llevan el foco al primer error).
+if (typeof window !== 'undefined' && !Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {}

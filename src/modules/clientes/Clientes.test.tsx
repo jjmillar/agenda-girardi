@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
@@ -33,6 +33,24 @@ describe('T11 lista de clientes (S4)', () => {
     expect(await screen.findByRole('button', { name: /Ana QA Test/ })).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar cliente' }), { target: { value: 'ana' } })
     expect(JSON.parse(sessionStorage.getItem('ag.clientes.q')!)).toBe('ana')
+  })
+})
+
+describe('Clientes: carga al bajar', () => {
+  it('trae de a 50 y pide la siguiente página cuando el final de la lista se ve', async () => {
+    let visible: ((e: { isIntersecting: boolean }[]) => void) | undefined
+    vi.stubGlobal('IntersectionObserver', class { constructor(cb: typeof visible) { visible = cb } observe() {} disconnect() {} unobserve() {} })
+    const many = Array.from({ length: 120 }, (_, i) => ({ ...ANA, id: `c${i}`, first_names: `Cliente ${String(i).padStart(3, '0')}` }))
+    resetMock({ clients: many })
+    render(<MemoryRouter><Clientes /></MemoryRouter>)
+    expect(await screen.findByRole('button', { name: /Cliente 049/ })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Cliente 050/ })).not.toBeInTheDocument()
+    act(() => visible!([{ isIntersecting: true }]))
+    expect(await screen.findByRole('button', { name: /Cliente 099/ })).toBeInTheDocument()
+    act(() => visible!([{ isIntersecting: true }]))
+    expect(await screen.findByRole('button', { name: /Cliente 119/ })).toBeInTheDocument()
+    expect(mock.writes.filter((w) => w.op === 'range').map((w) => w.values)).toEqual([[0, 49], [50, 99], [100, 149]])
+    vi.unstubAllGlobals()
   })
 })
 
