@@ -1,9 +1,12 @@
 import type { NextConfig } from 'next'
+import { fileURLToPath } from 'node:url'
 import { SECURITY_HEADERS } from './src/lib/csp'
 
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Raíz del proyecto explícita: hay otro package-lock.json en la carpeta de usuario y Next lo tomaría como raíz.
+  turbopack: { root: fileURLToPath(new URL('.', import.meta.url)) },
   // TypeScript 7 (nativo) no expone la API que usa el chequeo de `next build`: los tipos se revisan con `tsc` en `npm run build`.
   typescript: { ignoreBuildErrors: true },
   // Cabeceras de seguridad en todo (la CSP con nonce la pone proxy.ts en cada página).
