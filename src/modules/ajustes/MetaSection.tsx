@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { Toggle } from '../../ui/Toggle'
 
 interface Conn { whatsapp_connected: boolean; instagram_connected: boolean; messenger_connected: boolean; page_name: string | null; whatsapp_number: string | null }
-const WEBHOOK = `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1/meta-webhook`
+const WEBHOOK = `${process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''}/functions/v1/meta-webhook`
 const SECRETS = ['META_APP_SECRET', 'META_VERIFY_TOKEN', 'WHATSAPP_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID', 'META_PAGE_TOKEN']
 
 /** S7: estado de la conexión y pasos. Los tokens nunca pasan por la app: viven como secretos de Supabase. */

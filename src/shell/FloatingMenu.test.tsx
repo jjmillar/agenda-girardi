@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import type { Role } from '../auth/permissions'
 import { Modal } from '../ui/Modal'
@@ -7,7 +6,7 @@ import { Toggle } from '../ui/Toggle'
 import { FloatingMenu } from './FloatingMenu'
 
 const setup = (role: Role, onCreate = vi.fn()) => {
-  render(<MemoryRouter><FloatingMenu role={role} onCreate={onCreate} /></MemoryRouter>)
+  render(<FloatingMenu role={role} onCreate={onCreate} />)
   return onCreate
 }
 

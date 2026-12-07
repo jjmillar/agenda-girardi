@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
 import { addDays, todayISO } from '../../lib/dates'
@@ -22,7 +21,7 @@ const FIX = {
 
 beforeEach(() => resetMock({ ...FIX, appointments: [] }))
 
-const renderAgenda = () => render(<MemoryRouter><Agenda /></MemoryRouter>)
+const renderAgenda = () => render(<Agenda />)
 
 describe('T10 agenda en lista (S1)', () => {
   it('abre en hoy con la fecha completa y estado vacío', async () => {

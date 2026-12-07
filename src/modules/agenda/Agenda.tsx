@@ -1,6 +1,6 @@
 import { CalendarPlus } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import Link from 'next/link'
 import { supabase } from '../../lib/supabase'
 import { usePersisted } from '../../lib/persist'
 import { addDays, clp, dayRange, longDate, relativeDay, timeHM, toISODate, todayISO } from '../../lib/dates'
@@ -174,7 +174,7 @@ function AppointmentSheet({ appt, onClose }: { appt: Appointment; onClose: () =>
 
   return (
     <Modal open title={clientName(appt.client)} onClose={onClose}
-      more={appt.client && <Link to={`/clientes?c=${appt.client.id}`} onClick={onClose}>Para más información, ver la ficha en Clientes →</Link>}>
+      more={appt.client && <Link href={`/clientes?c=${appt.client.id}`} onClick={onClose}>Para más información, ver la ficha en Clientes →</Link>}>
       {error && <p className="alert" role="alert">{error}</p>}
       <dl className="facts">
         <div><dt>Horario</dt><dd className="num">{timeHM(appt.starts_at)} a {timeHM(appt.ends_at)} · {longDate(toISODate(new Date(appt.starts_at)))}</dd></div>

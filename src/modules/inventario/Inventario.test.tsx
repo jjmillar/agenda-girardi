@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { can, type Role } from '../../auth/permissions'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
@@ -33,7 +32,7 @@ beforeEach(() => {
   localStorage.setItem('ag.inventario.sede', JSON.stringify('s1'))
 })
 
-const renderInv = () => render(<MemoryRouter><Inventario /></MemoryRouter>)
+const renderInv = () => render(<Inventario />)
 
 describe('T12 inventario (S5)', () => {
   it('destaca el stock bajo de la sede elegida', async () => {
@@ -91,7 +90,7 @@ describe('T12 inventario (S5)', () => {
 describe('T12 servicios', () => {
   it('nicole ve los servicios con sus insumos, sin botones de editar', async () => {
     auth.role = 'owner'
-    render(<MemoryRouter><Servicios /></MemoryRouter>)
+    render(<Servicios />)
     fireEvent.click(await screen.findByRole('button', { name: /Relleno de labios/ }))
     expect(await screen.findByText('Ácido hialurónico 1 ml')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Guardar servicio' })).not.toBeInTheDocument()

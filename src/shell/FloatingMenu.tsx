@@ -4,7 +4,8 @@ import {
   Settings, Sparkles, Stethoscope, Undo2, UserPlus, UserRoundCog, Users, X, type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { can, createOptions, type Action, type CreateKey, type Role } from '../auth/permissions'
 import './floating-menu.css'
 
@@ -45,6 +46,8 @@ export function FloatingMenu({ role, onCreate, unread = 0 }: Props) {
   }, [open])
 
   const options = createOptions(role)
+  const path = usePathname()
+  const current = (to: string) => (to === '/' ? path === '/' : path === to || path.startsWith(to + '/'))
 
   return (
     <>
@@ -53,11 +56,11 @@ export function FloatingMenu({ role, onCreate, unread = 0 }: Props) {
         {open && !creating && (
           <nav className="fab__panel" aria-label="Secciones">
             {SECTIONS.filter((s) => (!s.action || can(role, s.action)) && !(s.hideIf && can(role, s.hideIf))).map(({ to, label, icon: Icon }) => (
-              <NavLink key={to} to={to} end={to === '/'} className="fab__item" onClick={close}>
+              <Link key={to} href={to} className="fab__item" aria-current={current(to) ? 'page' : undefined} onClick={close}>
                 <Icon size={22} strokeWidth={1.75} aria-hidden />
                 <span>{label}</span>
                 {to === '/inbox' && unread > 0 && <span className="fab__badge num" aria-label={`${unread} sin leer`}>{unread > 99 ? '99+' : unread}</span>}
-              </NavLink>
+              </Link>
             ))}
           </nav>
         )}

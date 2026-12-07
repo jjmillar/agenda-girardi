@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { Navigate } from 'react-router'
+import { Navigate } from '../../lib/nav'
 import { useAuth } from '../../auth/AuthProvider'
 import { supabase } from '../../lib/supabase'
 import { usePersisted } from '../../lib/persist'
@@ -87,7 +87,7 @@ export function Contabilidad() {
   const scale = Math.max(now.ingresos, now.gastos, 1)
   const sedeName = (id: string | null) => (id ? sedes.find((s) => s.id === id)?.name ?? '—' : 'General')
 
-  if (!allowed) return <Navigate to="/" replace />
+  if (!allowed) return <Navigate to="/" />
 
   return (
     <Page title="Contabilidad" sub={monthLabel(month)}

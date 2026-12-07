@@ -1,6 +1,6 @@
 import { Pencil, Plus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { Navigate } from 'react-router'
+import { Navigate } from '../../lib/nav'
 import { useAuth } from '../../auth/AuthProvider'
 import { supabase } from '../../lib/supabase'
 import { usePersisted } from '../../lib/persist'
@@ -49,7 +49,7 @@ export function Devoluciones() {
   const { can } = useAuth()
   const data = useRefunds()
   const [creating, setCreating] = useState(false)
-  if (can('accounting')) return <Navigate to="/contabilidad" replace />
+  if (can('accounting')) return <Navigate to="/contabilidad" />
 
   return (
     <Page title="Devoluciones" sub={data.rows === null ? 'Cargando…' : pendingLabel(data.pending)}

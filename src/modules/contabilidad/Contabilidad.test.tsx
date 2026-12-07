@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { can, type Role } from '../../auth/permissions'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
@@ -39,7 +38,7 @@ beforeEach(() => {
   localStorage.removeItem('ag.contabilidad.sede')
 })
 
-const renderPage = () => render(<MemoryRouter><Contabilidad /></MemoryRouter>)
+const renderPage = () => render(<Contabilidad />)
 
 describe('C2 contabilidad (UI)', () => {
   it('resume ingresos, gastos y resultado del mes, sin contar lo anulado, y lo compara con el mes anterior', async () => {

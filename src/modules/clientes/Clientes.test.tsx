@@ -1,5 +1,4 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
 
@@ -28,7 +27,7 @@ describe('T11 RUT', () => {
 
 describe('T11 lista de clientes (S4)', () => {
   it('lista y busca; la búsqueda queda en la sesión', async () => {
-    render(<MemoryRouter><Clientes /></MemoryRouter>)
+    render(<Clientes />)
     expect(screen.getByRole('heading', { level: 1, name: 'Clientes' })).toBeInTheDocument()
     expect(await screen.findByRole('button', { name: /Ana QA Test/ })).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar cliente' }), { target: { value: 'ana' } })
@@ -42,7 +41,7 @@ describe('Clientes: carga al bajar', () => {
     vi.stubGlobal('IntersectionObserver', class { constructor(cb: typeof visible) { visible = cb } observe() {} disconnect() {} unobserve() {} })
     const many = Array.from({ length: 120 }, (_, i) => ({ ...ANA, id: `c${i}`, first_names: `Cliente ${String(i).padStart(3, '0')}` }))
     resetMock({ clients: many })
-    render(<MemoryRouter><Clientes /></MemoryRouter>)
+    render(<Clientes />)
     expect(await screen.findByRole('button', { name: /Cliente 049/ })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /Cliente 050/ })).not.toBeInTheDocument()
     act(() => visible!([{ isIntersecting: true }]))
@@ -84,7 +83,7 @@ describe('T11 ficha clínica', () => {
   })
 
   it('se abre con la RPC (deja registro), muestra 3 evoluciones y "Mostrar más"', async () => {
-    render(<MemoryRouter><FichaSheet clientId="c1" onClose={() => {}} /></MemoryRouter>)
+    render(<FichaSheet clientId="c1" onClose={() => {}} />)
     expect(await screen.findByText('Penicilina')).toBeInTheDocument()
     const call = mock.writes.find((w) => w.table === 'rpc:open_clinical_record')
     expect(call?.values).toMatchObject({ p_client: 'c1', p_notes_limit: 3, p_notes_offset: 0 })
@@ -97,7 +96,7 @@ describe('T11 ficha clínica', () => {
   })
 
   it('las evoluciones no se editan: se corrigen con una nueva', async () => {
-    render(<MemoryRouter><FichaSheet clientId="c1" onClose={() => {}} /></MemoryRouter>)
+    render(<FichaSheet clientId="c1" onClose={() => {}} />)
     await screen.findByText('Penicilina')
     expect(screen.queryByRole('button', { name: /editar evoluci/i })).not.toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: 'Corregir' })[1])

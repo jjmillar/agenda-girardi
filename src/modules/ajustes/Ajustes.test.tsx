@@ -1,5 +1,4 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { can, type Role } from '../../auth/permissions'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
@@ -20,7 +19,7 @@ const { resetInstallState } = await import('../../pwa/install')
 
 const UA = navigator.userAgent
 const setUA = (ua: string) => Object.defineProperty(window.navigator, 'userAgent', { value: ua, configurable: true })
-const renderAjustes = () => render(<MemoryRouter><Ajustes /></MemoryRouter>)
+const renderAjustes = () => render(<Ajustes />)
 const section = (name: string) => screen.queryByRole('group', { name })
 
 beforeEach(() => {

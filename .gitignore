@@ -28,3 +28,8 @@ dist-ssr
 
 # Permisos locales de Claude Code
 .claude/settings.local.json
+
+# Next.js
+.next
+next-env.d.ts
+*.tsbuildinfo

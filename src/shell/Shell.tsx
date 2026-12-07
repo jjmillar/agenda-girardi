@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useAuth } from '../auth/AuthProvider'
 import type { CreateKey } from '../auth/permissions'
-import { CREATE_DIALOGS } from './createRegistry'
+import { CREATE_DIALOGS } from './dialogs'
 import { FloatingMenu } from './FloatingMenu'
 import { useUnread } from './useUnread'
 

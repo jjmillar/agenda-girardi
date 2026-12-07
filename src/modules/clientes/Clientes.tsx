@@ -1,6 +1,6 @@
 import { Search, UserPlus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '../../auth/AuthProvider'
 import { supabase } from '../../lib/supabase'
 import { usePersisted } from '../../lib/persist'
@@ -19,7 +19,8 @@ export function Clientes() {
   const { can } = useAuth()
   const [q, setQ] = usePersisted('clientes.q', '', 'session')
   const [rows, setRows] = useState<Row[] | null>(null)
-  const [params, setParams] = useSearchParams()
+  const params = useSearchParams()
+  const router = useRouter()
   const [creating, setCreating] = useState(false)
   const [version, setVersion] = useState(0)
   const openId = params.get('c')
@@ -67,7 +68,8 @@ export function Clientes() {
     return () => io.disconnect()
   }, [hasMore, loadingMore, rows])
 
-  const open = (id: string | null) => setParams(id ? { c: id } : {}, { replace: !id })
+  // Abrir una ficha agrega una entrada al historial (atrás la cierra); cerrarla la reemplaza.
+  const open = (id: string | null) => (id ? router.push(`/clientes?c=${encodeURIComponent(id)}`, { scroll: false }) : router.replace('/clientes', { scroll: false }))
 
   return (
     <Page title="Clientes" sub="Datos, ficha clínica, evoluciones y archivos"

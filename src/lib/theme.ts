@@ -17,3 +17,4 @@ export function setTheme(t: Theme) {
   writePersisted('theme', t)
   applyTheme(t)
 }
+

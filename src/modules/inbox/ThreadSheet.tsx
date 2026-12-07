@@ -1,6 +1,6 @@
 import { Link2, Send } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router'
+import Link from 'next/link'
 import { supabase } from '../../lib/supabase'
 import { longDate, timeHM, toISODate } from '../../lib/dates'
 import { Modal } from '../../ui/Modal'
@@ -84,7 +84,7 @@ export function ThreadSheet({ conversation: c, onClose }: { conversation: Conver
         <span className="muted">{CHANNEL_LABEL[c.channel]}</span>
         <span className="thread-head__client">
           {client
-            ? <Link to={`/clientes?c=${client.id}`} onClick={onClose}>Ficha de {[client.first_names, client.last_name_p].filter(Boolean).join(' ')} →</Link>
+            ? <Link href={`/clientes?c=${client.id}`} onClick={onClose}>Ficha de {[client.first_names, client.last_name_p].filter(Boolean).join(' ')} →</Link>
             : <button type="button" className="btn-text" onClick={() => setLinking((v) => !v)}><Link2 size={18} strokeWidth={1.75} aria-hidden />Vincular a cliente</button>}
         </span>
       </div>

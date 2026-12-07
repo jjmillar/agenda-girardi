@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { can, type Role } from '../../auth/permissions'
 import { todayISO } from '../../lib/dates'
@@ -29,9 +28,9 @@ beforeEach(() => {
   localStorage.removeItem('ag.devoluciones.estado')
 })
 
-const renderPage = () => render(<MemoryRouter><Devoluciones /></MemoryRouter>)
+const renderPage = () => render(<Devoluciones />)
 // CEO y Owner gestionan las devoluciones dentro de Contabilidad (D1).
-const renderSection = () => render(<MemoryRouter><DevolucionesSection /></MemoryRouter>)
+const renderSection = () => render(<DevolucionesSection />)
 
 describe('C3 devoluciones (UI)', () => {
   it('la tarjeta muestra contacto, monto, estado, motivo y quién la creó', async () => {
@@ -106,11 +105,9 @@ describe('C3 devoluciones (UI)', () => {
 
   it('D1: CEO y Owner que abren /devoluciones llegan a Contabilidad', async () => {
     auth.role = 'owner'
-    render(<MemoryRouter initialEntries={['/devoluciones']}><Routes>
-      <Route path="/devoluciones" element={<Devoluciones />} />
-      <Route path="/contabilidad" element={<p>Página Contabilidad</p>} />
-    </Routes></MemoryRouter>)
-    expect(await screen.findByText('Página Contabilidad')).toBeInTheDocument()
+    window.history.pushState({}, '', '/devoluciones')
+    render(<Devoluciones />)
+    await waitFor(() => expect(window.location.pathname).toBe('/contabilidad'))
   })
 
   it('D1: la sección muestra 3 casos y luego de a 10', async () => {

@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { can, type Role } from '../../auth/permissions'
 import { addDays, todayISO } from '../../lib/dates'
@@ -32,7 +31,7 @@ beforeEach(() => {
   localStorage.removeItem('ag.giftcards.estado')
 })
 
-const renderPage = () => render(<MemoryRouter><Servicios /></MemoryRouter>)
+const renderPage = () => render(<Servicios />)
 
 describe('S8 giftcards en Servicios', () => {
   it('la sección muestra código, saldo, estado y para quién es', async () => {
@@ -110,7 +109,7 @@ describe('S8 giftcards en Servicios', () => {
 describe('S3 vender una giftcard', () => {
   it('valida el monto, sugiere el precio de un servicio, vende, envía el correo y muestra el código para entregar', async () => {
     mock.rpc.sell_gift_card = G('g9', { code: 'GG-ZZZZ-9999', amount: 40000, balance: 40000 })
-    render(<MemoryRouter><GiftcardDialog open onClose={() => {}} /></MemoryRouter>)
+    render(<GiftcardDialog open onClose={() => {}} />)
     const dialog = await screen.findByRole('dialog', { name: 'Vender giftcard' })
     fireEvent.click(within(dialog).getByRole('button', { name: 'Vender' }))
     expect(await within(dialog).findByRole('alert')).toHaveTextContent('El monto debe estar entre $5.000 y $2.000.000')
@@ -135,7 +134,7 @@ describe('S3 vender una giftcard', () => {
   })
 
   it('sin correo no ofrece el envío', async () => {
-    render(<MemoryRouter><GiftcardDialog open onClose={() => {}} /></MemoryRouter>)
+    render(<GiftcardDialog open onClose={() => {}} />)
     const dialog = await screen.findByRole('dialog', { name: 'Vender giftcard' })
     expect(within(dialog).queryByRole('switch', { name: 'Enviar por correo' })).not.toBeInTheDocument()
     fireEvent.change(within(dialog).getByLabelText('Correo de quien compra'), { target: { value: 'ana@example.com' } })

@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { can, type Role } from '../../auth/permissions'
 import { mock, resetMock, supabaseMock } from '../../test/supabaseMock'
@@ -22,7 +21,7 @@ beforeEach(() => {
   auth.role = 'owner'
   resetMock({ conversations: CONVS, messages: [{ id: 'm1', direction: 'in', body: '¿Tienen hora mañana?', status: 'received', sent_at: '2026-12-03T12:00:00Z' }], clients: [] })
 })
-const renderInbox = () => render(<MemoryRouter><Inbox /></MemoryRouter>)
+const renderInbox = () => render(<Inbox />)
 
 describe('T13 inbox unificado (S7)', () => {
   it('ordena por último mensaje y muestra el ícono del canal', async () => {

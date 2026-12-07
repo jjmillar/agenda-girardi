@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import Link from 'next/link'
 import { useAuth } from '../../auth/AuthProvider'
 import { supabase } from '../../lib/supabase'
 import { usePersisted } from '../../lib/persist'
@@ -70,7 +70,7 @@ export function Inbox() {
         : shown.length === 0 ? (
           <div className="empty">
             {sorted.length === 0 && connected === false
-              ? <><p>Conecta Meta en Ajustes para recibir mensajes</p><Link className="btn btn-primary" to="/ajustes#meta">Ir a Ajustes</Link></>
+              ? <><p>Conecta Meta en Ajustes para recibir mensajes</p><Link className="btn btn-primary" href="/ajustes#meta">Ir a Ajustes</Link></>
               : <p>{canal ? `Sin conversaciones de ${CHANNEL_LABEL[canal]}` : 'Cuando lleguen mensajes de WhatsApp, Instagram o Facebook aparecerán aquí.'}</p>}
           </div>
         ) : (

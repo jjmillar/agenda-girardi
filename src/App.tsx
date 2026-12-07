@@ -1,11 +1,16 @@
-import { lazy, Suspense } from 'react'
+'use client'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { AuthProvider, useAuth } from './auth/AuthProvider'
 import { Loading, Login, MfaEnroll, MfaVerify, NoAccess, Welcome } from './auth/AuthScreens'
+import { applyTheme } from './lib/theme'
+import { initInstall } from './pwa/install'
 
-// Login y verificación cargan solo lo de autenticación; la app se descarga tras entrar.
-const AppMain = lazy(() => import('./AppMain'))
+// Login y verificación cargan solo lo de autenticación; el menú y los pop-ups de crear se descargan tras entrar.
+const Shell = lazy(() => import('./shell/Shell').then((m) => ({ default: m.Shell })))
 
-function Gate() {
+initInstall() // escuchar beforeinstallprompt desde el arranque: Chrome lo dispara una sola vez
+
+function Gate({ children }: { children: ReactNode }) {
   const { status } = useAuth()
   switch (status) {
     case 'loading': return <Loading />
@@ -17,16 +22,21 @@ function Gate() {
     case 'ready':
       return (
         <Suspense fallback={<Loading />}>
-          <AppMain />
+          <Shell>{children}</Shell>
         </Suspense>
       )
   }
 }
 
-export default function App() {
+/** Puerta de sesión de la app (layout de Next.js): solo con sesión y rol muestra la página pedida. */
+export default function App({ children }: { children?: ReactNode }) {
+  useEffect(() => {
+    applyTheme()
+    if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') void navigator.serviceWorker.register('/sw.js')
+  }, [])
   return (
     <AuthProvider>
-      <Gate />
+      <Gate>{children}</Gate>
     </AuthProvider>
   )
 }
