@@ -1,36 +1,16 @@
+# Next.js con servidor: Netlify detecta Next y usa su runtime (OpenNext). Sin redirect de SPA: las rutas las resuelve Next.
 [build]
   command = "npm run build"
-  publish = "dist"
+  publish = ".next"
 
-# SPA: todas las rutas sirven index.html
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
-    Cross-Origin-Opener-Policy = "same-origin"
-    # CSP: solo código propio; datos únicamente con el proyecto Supabase (HTTPS + realtime por WSS).
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://sfjrukybjpzzocyalgeg.supabase.co; font-src 'self'; connect-src 'self' https://sfjrukybjpzzocyalgeg.supabase.co wss://sfjrukybjpzzocyalgeg.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+# Las cabeceras de seguridad y la CSP con nonce las pone Next (next.config.ts y proxy.ts).
+# NO agregar aquí otra Content-Security-Policy: el navegador aplicaría las dos y bloquearía los scripts con nonce.
 
 # El service worker siempre se revalida (si no, una versión vieja podría quedar pegada).
 [[headers]]
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
-
-# Archivos con hash: inmutables.
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
 
 # Tipo correcto del manifest (con nosniff, octet-stream impediría instalar la app).
 [[headers]]

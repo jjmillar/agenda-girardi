@@ -1,7 +1,7 @@
 // Agenda Girardi · service worker.
-// Solo cachea el shell estático del mismo origen (HTML de navegación y /assets con hash).
+// Solo cachea el shell estático del mismo origen (HTML de navegación y /_next/static con hash).
 // NUNCA toca Supabase (datos clínicos), otros orígenes ni peticiones que no sean GET.
-const VERSION = 'ag-shell-v2' // v2: logo de Girardi Clínica
+const VERSION = 'ag-shell-v3' // v3: Next.js (los archivos con hash viven en /_next/static)
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png']
 
 self.addEventListener('install', (e) => {
@@ -33,7 +33,7 @@ self.addEventListener('fetch', (e) => {
   }
 
   // Archivos con hash: inmutables, caché primero.
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/')) {
+  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/')) {
     e.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)) }
