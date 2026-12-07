@@ -3,6 +3,10 @@
   command = "npm run build"
   publish = ".next"
 
+# Runtime de Next.js en Netlify (funciones del servidor y proxy). El sitio nació como SPA de Vite y no lo activa solo.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 # Las cabeceras de seguridad y la CSP con nonce las pone Next (next.config.ts y proxy.ts).
 # NO agregar aquí otra Content-Security-Policy: el navegador aplicaría las dos y bloquearía los scripts con nonce.
 
