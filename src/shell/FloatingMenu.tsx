@@ -55,8 +55,9 @@ export function FloatingMenu({ role, onCreate, unread = 0 }: Props) {
       <div className="fab" data-open={open || undefined}>
         {open && !creating && (
           <nav className="fab__panel" aria-label="Secciones">
+            {/* prefetch: al abrir el menú se precargan las secciones, así el cambio es inmediato. */}
             {SECTIONS.filter((s) => (!s.action || can(role, s.action)) && !(s.hideIf && can(role, s.hideIf))).map(({ to, label, icon: Icon }) => (
-              <Link key={to} href={to} className="fab__item" aria-current={current(to) ? 'page' : undefined} onClick={close}>
+              <Link key={to} href={to} prefetch className="fab__item" aria-current={current(to) ? 'page' : undefined} onClick={close}>
                 <Icon size={22} strokeWidth={1.75} aria-hidden />
                 <span>{label}</span>
                 {to === '/inbox' && unread > 0 && <span className="fab__badge num" aria-label={`${unread} sin leer`}>{unread > 99 ? '99+' : unread}</span>}
