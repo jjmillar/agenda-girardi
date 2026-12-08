@@ -34,7 +34,7 @@
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 16px 12px 8px 20px;
 }
-.modal__title { font-size: 1.25rem; font-weight: 650; }
+.modal__title { font-family: var(--serif); font-size: 1.75rem; font-weight: 600; letter-spacing: 0; }
 .modal__body { padding: 8px 20px 20px; min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; gap: 16px; }
 .modal__foot {
   display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap;
@@ -58,6 +58,8 @@
 .modal--wide, .modal--wide .modal__sheet { max-height: 96dvh; }
 @media (min-width: 720px) { .modal--wide { width: min(760px, calc(100% - 48px)); } }
 .modal__body > section { display: grid; gap: 12px; }
-.modal__body > section + section { padding-top: 16px; border-top: 1px solid var(--border); }
-.section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 1.0625rem; font-weight: 650; }
+.modal__body > section + section { padding-top: 18px; border-top: 1px solid var(--gold-line); }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--serif); font-size: 1.375rem; font-weight: 600; letter-spacing: 0; }
 .modal__sheet:focus { outline: none; }
+/* La serif es solo para el título: los datos y los botones de la misma línea siguen en Inter. */
+.section-title > :not(h2, h3) { font-family: var(--font); font-size: 1rem; letter-spacing: normal; }

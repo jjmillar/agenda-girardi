@@ -19,11 +19,11 @@
 }
 .auth__logo {
   display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-bottom: .25rem;
-  border-radius: 1rem; background: #fff; border: 1px solid var(--border);
+  border-radius: 50%; background: #fff; border: 1px solid var(--gold-line);
 }
 .auth__logo img { display: block; }
-.auth__title { font-size: 1.5rem; font-weight: 650; }
-.auth__title--brand { font-size: 1.75rem; color: var(--primary); }
+.auth__title { font-family: var(--serif); font-size: 1.875rem; font-weight: 600; letter-spacing: 0; }
+.auth__title--brand { font-size: 2.125rem; color: var(--primary); }
 .auth__lead { color: var(--muted); margin-bottom: 8px; }
 .auth__form { display: grid; gap: 16px; }
 .auth__hint { font-size: 0.875rem; color: var(--muted); margin-top: -8px; }

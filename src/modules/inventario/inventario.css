@@ -1,11 +1,9 @@
 .stock { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .stock-row {
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding: 10px 16px;
-  background: var(--surface); color: var(--text); font: inherit; text-align: left;
-  border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: background var(--dur) var(--ease);
+  color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background var(--dur) var(--ease);
 }
 .stock-row:hover { background: var(--surface-alt); }
-.stock-row[data-lowsome] { border-color: color-mix(in srgb, var(--warning) 45%, var(--border)); }
 .stock-row--ghost { height: 68px; border-radius: 14px; background: var(--surface-alt); animation: pulse 1.2s var(--ease) infinite alternate; }
 .stock-row__main { display: grid; gap: 4px; min-width: 0; }
 .stock-row__name { font-size: 1.0625rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -14,7 +12,7 @@
 .stock-row__qty .num { font-size: 1.375rem; font-weight: 650; }
 .stock-row__qty small { font-size: 0.875rem; color: var(--muted); }
 .stock-row[data-low] .stock-row__qty .num { color: var(--warning); }
-.chip--low { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); height: 24px; }
+.chip--low { --dot: var(--warning); color: var(--text); height: 24px; }
 .stock-cell { display: inline-flex; align-items: center; gap: 8px; }
 [data-sign='in'] { color: var(--success); }
 

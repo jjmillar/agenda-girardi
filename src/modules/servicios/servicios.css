@@ -1,13 +1,12 @@
 .svcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .svc {
   width: 100%; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 10px 16px;
-  background: var(--surface); color: var(--text); font: inherit; text-align: left;
-  border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: background var(--dur) var(--ease);
+  color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background var(--dur) var(--ease);
 }
 .svc:hover { background: var(--surface-alt); }
 .svc[data-inactive] { opacity: 0.6; }
 .svc--ghost { height: 68px; border-radius: 14px; background: var(--surface-alt); animation: pulse 1.2s var(--ease) infinite alternate; }
-.svc__dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
+.svc__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .svc__main { display: grid; gap: 2px; min-width: 0; flex: 1; }
 .svc__name { font-size: 1.0625rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .svc__meta { font-size: 0.9375rem; color: var(--muted); }
@@ -28,9 +27,9 @@
 }
 
 /* S8 · Giftcards en Servicios: sección propia bajo los servicios, en la misma página. */
-.gc-block { margin-top: 28px; }
+.gc-block { margin-top: 32px; }
 .gc-block__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-.gc-block__titles { display: grid; gap: 2px; }
+.gc-block__titles { display: grid; gap: 2px; flex: 1 1 16rem; min-width: 0; }
 .gc-block__titles p { margin: 0; }
 .gc-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .gc-search { position: relative; }
@@ -39,8 +38,7 @@
 
 .gcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .gc {
-  width: 100%; display: grid; gap: 6px; padding: 14px 16px; background: var(--surface); color: var(--text); font: inherit; text-align: left;
-  border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: background var(--dur) var(--ease);
+  width: 100%; display: grid; gap: 6px; padding: 14px 16px; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background var(--dur) var(--ease);
 }
 .gc:hover { background: var(--surface-alt); }
 .gc:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -53,22 +51,22 @@
 .gc__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.875rem; color: var(--muted); }
 .gc__foot .chip { height: 24px; }
 
-.chip[data-gift='activa'] { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
-.chip[data-gift='agotada'] { background: var(--surface-alt); color: var(--muted); }
-.chip[data-gift='vencida'] { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
-.chip[data-gift='anulada'] { background: var(--danger-bg); color: var(--danger); }
+.chip[data-gift='activa'] { --dot: var(--success); color: var(--text); }
+.chip[data-gift='vencida'] { --dot: var(--warning); }
+.chip[data-gift='anulada'] { --dot: var(--danger); }
 
 /* La giftcard como se entrega: color de marca, monto grande, código legible. */
 .gc-ticket {
-  display: grid; gap: 4px; padding: 22px 22px 20px; border-radius: 18px; color: #fff;
-  /* Azul de marca fijo (el mismo del correo): el blanco mantiene contraste en tema claro y oscuro. */
-  background: linear-gradient(135deg, #2c56a3, #1c3b7a);
-  box-shadow: 0 10px 24px -12px rgb(28 59 122 / 0.6);
+  display: grid; gap: 4px; padding: 24px 26px 22px; border-radius: 18px; color: #fff;
+  /* Azul tinta fijo: el blanco mantiene contraste en tema claro y oscuro. Marco dorado fino por dentro (U5). */
+  background: linear-gradient(135deg, #1f4590, #12295a);
+  outline: 1px solid rgb(216 196 155 / 0.7); outline-offset: -9px;
+  box-shadow: 0 10px 24px -12px rgb(18 41 90 / 0.6);
 }
 .gc-ticket[data-compact] { padding: 16px 18px; }
 .gc-ticket__brand { font-size: 0.875rem; font-weight: 600; color: rgb(255 255 255 / 0.86); }
-.gc-ticket__amount { font-size: 2.25rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
-.gc-ticket[data-compact] .gc-ticket__amount { font-size: 1.75rem; }
+.gc-ticket__amount { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 2.75rem; line-height: 1.1; font-weight: 600; letter-spacing: 0; }
+.gc-ticket[data-compact] .gc-ticket__amount { font-size: 2.125rem; }
 .gc-ticket__of { font-size: 0.875rem; color: rgb(255 255 255 / 0.86); }
 .gc-ticket__code { margin-top: 10px; font-size: 1.375rem; font-weight: 700; letter-spacing: 0.12em; }
 .gc-ticket__until { font-size: 0.9375rem; color: rgb(255 255 255 / 0.92); }

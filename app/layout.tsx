@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 import type { ReactNode } from 'react'
 import '@fontsource-variable/inter'
+import '@fontsource-variable/cormorant-garamond'
 import '../src/index.css'
 import { THEME_BOOT } from '../src/lib/themeBoot'
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   other: { 'mobile-web-app-capable': 'yes' },
 }
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#f4f7fc' }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#ffffff' }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const nonce = (await headers()).get('x-nonce') ?? undefined // CSP por visita (proxy.ts)

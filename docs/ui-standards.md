@@ -13,3 +13,6 @@ Reglas del usuario para toda la app. Revisar cada cambio contra ellas, con captu
 9. **Tema.** Claro por defecto; oscuro o automático (como el teléfono) desde Ajustes (`src/lib/theme.ts`).
 10. **Estilos compartidos en CSS global.** Una clase que usa más de un módulo vive en `src/index.css`, `src/ui` o `src/shell` (los módulos cargan perezosos). Lo vigila `tests/cssScope.test.ts`.
 11. **Color del servicio como punto**, nunca como franja lateral en una tarjeta redondeada.
+12. **Blanco, azul y dorado.** Fondo blanco, texto y acciones en azul; el dorado (`--gold`, `--gold-line`, `--ornament`) solo en adornos: filete con rombo bajo el título, filete de los títulos de sección (`.books-block__title`), anillo del menú flotante, marco de la giftcard, íconos de Ajustes. Nunca texto dorado (lo vigila `tests/paleta.test.ts`).
+13. **Renglones, no tarjetas.** Las listas son renglones a todo el ancho separados por un filete (`index.css`, bloque «Renglones del libro»); los estados son punto + texto (`.chip` con `--dot`), sin píldora de color.
+14. **Serif para títulos.** `var(--serif)` (Cormorant Garamond autoalojada) en títulos de página, sección y pop-up y en la hora de la cita; nunca en datos de una línea con números (RUT, montos de fila).

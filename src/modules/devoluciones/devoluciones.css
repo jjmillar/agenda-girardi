@@ -1,12 +1,10 @@
 /* C3 · Devoluciones: tarjetas con todo lo del caso a la vista. */
 .refunds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .refund {
-  width: 100%; display: grid; gap: 8px; padding: 14px 16px; background: var(--surface); color: var(--text); font: inherit; text-align: left;
-  border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  width: 100%; display: grid; gap: 8px; padding: 14px 16px; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .refund:hover { background: var(--surface-alt); }
 .refund:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.refund[data-status='pendiente'] { border-color: color-mix(in srgb, var(--warning) 45%, var(--border)); }
 .refund--ghost { height: 118px; border-radius: 14px; background: var(--surface-alt); animation: pulse 1.2s var(--ease) infinite alternate; }
 .refund__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .refund__name { font-size: 1.0625rem; font-weight: 650; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -15,19 +13,19 @@
 .refund__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.875rem; color: var(--muted); }
 .refund__foot .chip { height: 24px; }
 
-.chip[data-refund='pendiente'] { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
-.chip[data-refund='aprobada'] { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); }
-.chip[data-refund='rechazada'] { background: var(--danger-bg); color: var(--danger); }
-.chip[data-refund='pagada'] { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+.chip[data-refund='pendiente'] { --dot: var(--warning); color: var(--text); }
+.chip[data-refund='aprobada'] { --dot: var(--primary); color: var(--text); }
+.chip[data-refund='rechazada'] { --dot: var(--danger); }
+.chip[data-refund='pagada'] { --dot: var(--success); }
 
 .refund-contact { display: grid; gap: 2px; }
 .refund-contact a { color: var(--primary); text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 
 /* D1 · Sección dentro de Contabilidad: título, conteo y acción en una fila. */
-.refunds-block { margin-top: 12px; }
+.refunds-block { margin-top: 20px; }
 .refunds-block__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-.refunds-block__titles { display: grid; gap: 2px; }
+.refunds-block__titles { display: grid; gap: 2px; flex: 1 1 16rem; min-width: 0; }
 .refunds-block__titles p { margin: 0; }
 
 /* Escritorio (S2, S3): casos en columnas; el filtro de estado a su medida. */

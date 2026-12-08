@@ -7,7 +7,7 @@
 web
 
 ## Stack
-Vite + React 19 + TypeScript SPA, Supabase (Postgres con RLS, Auth con contraseña y MFA TOTP para el CEO, Storage, Edge Functions, Realtime), Netlify (agenda.esteticagirardi.com). Instalable como PWA. Elegido con el usuario.
+Next.js (App Router) + React 19 + TypeScript, corre como SPA, Supabase (Postgres con RLS, Auth con contraseña y MFA TOTP para el CEO, Storage, Edge Functions, Realtime), Netlify (agenda.esteticagirardi.com). Instalable como PWA. Elegido con el usuario.
 
 ## Users
 - El CEO (dueño de Girardi Clínica): agenda, atiende el inbox, administra todo y gestiona usuarios y la conexión con Meta.
@@ -33,7 +33,7 @@ Hecha a la medida de una clínica estética con 6 sedes (Antofagasta, Calama, Ar
 - Pendiente: la app de Meta (verificación y revisión) para recibir mensajes de clientes reales.
 
 ## Brand Commitments
-- Hereda la identidad de la landing esteticagirardi.com (decisión del usuario, 2026-12-03): azul #2c56a3 (hover #1f3d79), celeste #41abe2, fondo #f4f7fc, texto #15233f / #526182, bordes #d3e0f2; Inter para el texto (la landing usa Cormorant Garamond solo en titulares de marketing).
+- Paleta blanco, azul y dorado (decisión del usuario, 2026-12-08; reemplaza al celeste y al fondo gris azulado de la landing): papel blanco #ffffff, tinta #13254a / #56627c, azul #1f4590 (hover #163470), dorado #a5803e y filete #d8c49b **solo en adornos** (filetes, rombo, anillos, íconos decorativos), nunca en el texto. Cormorant Garamond (serif de la landing) en títulos y horas; Inter para el texto. Las listas son renglones con filete, no tarjetas.
 - Reglas del usuario para toda UI: un único motion estándar; toggles en vez de checkboxes; pop-ups en el lugar; una sola página sin pestañas; historiales con los 3 últimos más "Mostrar más"; estado de UI persistido; sin etiquetas eyebrow sobre los títulos.
 
 ## Evidence on Hand

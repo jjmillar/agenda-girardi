@@ -10,7 +10,7 @@ export const getTheme = (): Theme => readPersisted<Theme>('theme', 'light')
 export function applyTheme(t: Theme = getTheme()) {
   const resolved = t === 'system' ? (dark() ? 'dark' : 'light') : t
   document.documentElement.dataset.theme = resolved
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#0d1524' : '#f4f7fc')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#0a1428' : '#ffffff')
 }
 
 export function setTheme(t: Theme) {

@@ -1,13 +1,14 @@
 /* C2 · Contabilidad: un estado de resultados del mes, no un tablero de métricas. */
-.ledger { display: grid; gap: 12px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+/* Estado de resultados como en un libro: filetes arriba y abajo, el resultado bajo un filete dorado. */
+.ledger { display: grid; gap: 12px; padding: 8px 0 16px; border-block: 1px solid var(--border); }
 .ledger__rows { display: grid; margin: 0; }
 .ledger__rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 8px 0; }
 .ledger__rows dt { color: var(--muted); font-size: 1rem; }
 .ledger__rows dd { margin: 0; font-size: 1.125rem; font-weight: 600; }
 .ledger__rows > div:first-child dd { color: var(--success); }
-.ledger__total { margin-top: 4px; padding-top: 14px !important; border-top: 1px solid var(--border-strong); }
+.ledger__total { margin-top: 4px; padding-top: 14px !important; border-top: 1px solid var(--gold-line); }
 .ledger__total dt { color: var(--text) !important; font-weight: 650; font-size: 1.0625rem !important; }
-.ledger__total dd { font-size: 1.75rem !important; font-weight: 700 !important; letter-spacing: -0.02em; }
+.ledger__total dd { font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; font-size: 2.25rem !important; font-weight: 600 !important; letter-spacing: 0; }
 .ledger__total[data-negative] dd { color: var(--danger); }
 .ledger__prev { margin: 0; line-height: 1.5; }
 
@@ -23,8 +24,7 @@
 .moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .move {
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding: 10px 16px;
-  background: var(--surface); color: var(--text); font: inherit; text-align: left;
-  border: 1px solid var(--border); border-radius: 14px; cursor: pointer; transition: background var(--dur) var(--ease);
+  color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background var(--dur) var(--ease);
 }
 .move:hover { background: var(--surface-alt); }
 .move:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -36,11 +36,8 @@
 .move__amount[data-kind='ingreso'] { color: var(--success); }
 .move[data-voided] .move__amount { color: var(--muted); text-decoration: line-through; }
 .move[data-voided] .move__name { color: var(--muted); }
-.chip--void { height: 24px; background: var(--danger-bg); color: var(--danger); }
+.chip--void { height: 24px; --dot: var(--danger); }
 
-@media (min-width: 720px) {
-  .ledger { padding: 22px 26px; }
-}
 
 /* S5: columnas de la página; en móvil apilan con el mismo ritmo que .page. */
 .books-grid, .books-side, .books-main { display: grid; gap: 20px; align-content: start; min-width: 0; }

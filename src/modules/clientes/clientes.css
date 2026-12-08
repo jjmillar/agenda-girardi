@@ -5,15 +5,15 @@
 .clients { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .client {
   width: 100%; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 10px 14px;
-  background: var(--surface); color: var(--text); font: inherit; text-align: left;
-  border: 1px solid var(--border); border-radius: 14px; cursor: pointer;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
   transition: background var(--dur) var(--ease);
 }
 .client:hover { background: var(--surface-alt); }
 .client--ghost { height: 68px; border-radius: 14px; background: var(--surface-alt); animation: pulse 1.2s var(--ease) infinite alternate; }
 .client__avatar {
   flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  background: var(--surface-alt); color: var(--primary); font-weight: 650; font-size: 0.9375rem; text-transform: uppercase;
+  border: 1px solid var(--gold-line); background: var(--surface); color: var(--primary);
+  font-family: var(--serif); font-weight: 650; font-size: 1.125rem; text-transform: uppercase;
 }
 .client__main { display: grid; gap: 2px; min-width: 0; }
 .client__name { font-size: 1.0625rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -23,7 +23,7 @@
 .note { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--surface-alt); }
 .note__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .note__body { white-space: pre-wrap; line-height: 1.5; }
-.note .chip { justify-self: start; background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
+.note .chip { justify-self: start; --dot: var(--warning); color: var(--text); }
 .note-form { padding: 14px; border: 1px solid var(--border); border-radius: 12px; }
 .correcting { padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--warning) 12%, transparent); }
 

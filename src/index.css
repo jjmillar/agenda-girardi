@@ -1,34 +1,39 @@
 /* Agenda Girardi · tokens heredados de esteticagirardi.com (claro por defecto: uso en la clínica, de día). */
 :root {
-  --bg: #f4f7fc;
+  /* Papel blanco, tinta azul y filetes dorados (2026-12-08). El dorado nunca va en el texto. */
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-alt: #e8f0fb;
-  --border: #d3e0f2;
-  --border-strong: #b7c9e4;
-  --text: #15233f;
-  --muted: #526182;
-  --primary: #2c56a3;
-  --primary-hover: #1f3d79;
+  --surface-alt: #f2f5fb;
+  --border: #e3e8f1;
+  --border-strong: #b9c5da;
+  --text: #13254a;
+  --muted: #56627c;
+  --primary: #1f4590;
+  --primary-hover: #163470;
   --on-primary: #ffffff;
-  --accent: #41abe2;
+  --accent: #b08a45;
+  --gold: #a5803e;
+  --gold-line: #d8c49b;
   --danger: #b3261e;
   --danger-bg: #fbeceb;
   --success: #2e7d51;
   --warning: #8a5a00;
+  --ornament: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='10' viewBox='0 0 88 10'%3E%3Cpath d='M0 5h36M52 5h36' stroke='%23c9ad74' stroke-width='1'/%3E%3Cpath d='m44 1 4 4-4 4-4-4z' fill='%23a5803e'/%3E%3C/svg%3E");
 
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow: 0 1px 2px rgb(21 35 63 / 0.06), 0 10px 28px rgb(21 35 63 / 0.10);
-  --shadow-fab: 0 2px 6px rgb(21 35 63 / 0.18), 0 12px 28px rgb(44 86 163 / 0.28);
-  --shadow-sm: 0 1px 3px rgb(21 35 63 / 0.18);
-  --on-accent: #0d1524;
-  --chevron: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23526182' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  --shadow: 0 1px 2px rgb(19 37 74 / 0.05), 0 12px 32px rgb(19 37 74 / 0.10);
+  --shadow-fab: 0 2px 6px rgb(19 37 74 / 0.18), 0 12px 28px rgb(31 69 144 / 0.26);
+  --shadow-sm: 0 1px 3px rgb(19 37 74 / 0.18);
+  --on-accent: #13254a;
+  --chevron: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2356627c' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
 
   /* Motion único del proyecto: entra con fade + 8 px de subida, ease-out exponencial. */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 200ms;
   --rise: 8px;
 
+  --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
   --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --tap: 48px;
 
@@ -45,25 +50,28 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #0d1524;
-  --surface: #141f35;
-  --surface-alt: #1b2944;
-  --border: #283a5c;
-  --border-strong: #36507d;
-  --text: #e6edf9;
-  --muted: #a5b4cf;
-  --primary: #8db0f0;
-  --primary-hover: #b2caf5;
-  --on-primary: #0d1524;
-  --accent: #6cc4ee;
+  --bg: #0a1428;
+  --surface: #0f1b34;
+  --surface-alt: #16264a;
+  --border: #20335a;
+  --border-strong: #3a5283;
+  --text: #ebf0fa;
+  --muted: #a9b6d0;
+  --primary: #a3bdf0;
+  --primary-hover: #c3d4f6;
+  --on-primary: #0a1428;
+  --accent: #d8b874;
+  --gold: #d8b874;
+  --gold-line: #6e5a33;
   --danger: #ff9b92;
   --danger-bg: #3a1c1c;
   --success: #7fd3a4;
   --warning: #f2c46b;
+  --ornament: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='10' viewBox='0 0 88 10'%3E%3Cpath d='M0 5h36M52 5h36' stroke='%238f7646' stroke-width='1'/%3E%3Cpath d='m44 1 4 4-4 4-4-4z' fill='%23d8b874'/%3E%3C/svg%3E");
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.35);
   --shadow-fab: 0 2px 6px rgb(0 0 0 / 0.4), 0 12px 28px rgb(0 0 0 / 0.45);
   --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.45);
-  --chevron: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23a5b4cf' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+  --chevron: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23a9b6d0' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -76,9 +84,11 @@ html { scrollbar-color: var(--border-strong) transparent; }
 small { font-size: 0.875rem; }
 .nowrap { white-space: nowrap; }
 
-::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--text); }
+::selection { background: color-mix(in srgb, var(--gold) 28%, transparent); color: var(--text); }
 
 h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+/* Voz serif de la marca (Cormorant Garamond, como la landing): títulos y horas, con numerales alineados. */
+.serif { font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; }
 p { margin: 0; }
 
 a { color: var(--primary); text-underline-offset: 3px; }
@@ -178,13 +188,15 @@ select.input { appearance: none; padding-right: 40px; background-image: var(--ch
 .facts dd { margin: 0; }
 
 .chip {
-  display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px; white-space: nowrap;
-  font-size: 0.8125rem; font-weight: 600; background: var(--surface-alt); color: var(--muted);
+  --dot: var(--border-strong);
+  display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0; white-space: nowrap;
+  font-size: 0.875rem; font-weight: 550; color: var(--muted);
 }
-.chip[data-status='confirmada'] { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); }
-.chip[data-status='completada'] { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
-.chip[data-status='no_asistio'] { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); }
-.chip[data-status='anulada'] { background: var(--danger-bg); color: var(--danger); }
+.chip::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.chip[data-status='confirmada'] { --dot: var(--primary); color: var(--text); }
+.chip[data-status='completada'] { --dot: var(--success); color: var(--text); }
+.chip[data-status='no_asistio'] { --dot: var(--warning); }
+.chip[data-status='anulada'] { --dot: var(--danger); }
 @keyframes pulse { to { opacity: 0.55; } }
 
 a.btn, .btn { text-decoration: none; }
@@ -206,13 +218,37 @@ html, body { overflow-x: clip; }
 
 /* Bloque titulado de una página (Contabilidad y su sección Devoluciones). */
 .books-block { display: grid; gap: 12px; }
-.books-block__title { margin: 8px 0 0; font-size: 1.125rem; font-weight: 650; }
+.books-block__title { margin: 12px 0 0; }
 
 /* Compartido por fichas con decisión e historial (devoluciones, giftcards). */
 .pre { white-space: pre-wrap; margin: 0; }
-.decide { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-alt); }
+.decide { display: grid; gap: 12px; padding: 14px 16px; border: 1px solid var(--gold-line); border-radius: 12px; background: var(--surface); }
 .followup { display: grid; gap: 12px; }
-.followup__title { margin: 8px 0 0; font-size: 1.0625rem; font-weight: 650; }
+.followup__title { margin: 8px 0 0; font-family: var(--serif); font-size: 1.3125rem; font-weight: 600; letter-spacing: 0; }
 .followup__list { list-style: none; margin: 0; padding: 0; display: grid; }
 .followup__list > li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .followup__list > li:last-child { border-bottom: none; }
+
+/* ── Renglones del libro (U2): las listas son renglones sobre el papel, separados por un filete; no tarjetas. ── */
+:is(.appts, .clients, .svcs, .stock, .convs, .moves, .refunds, .gcs) { gap: 0 !important; border-top: 1px solid var(--border); }
+:is(.appts, .clients, .svcs, .stock, .convs, .moves, .refunds, .gcs) > li { min-width: 0; border-bottom: 1px solid var(--border); }
+/* El renglón: sin caja; al tocar o pasar el mouse se tiñe a todo el ancho. */
+:is(.appt, .client, .svc, .stock-row, .conv, .move, .refund, .gc):not([class*='--ghost']) {
+  width: calc(100% + 16px); margin-inline: -8px; padding-inline: 8px;
+  background: transparent; border: none; border-radius: 6px;
+}
+:is(.appt, .client, .svc, .stock-row, .conv, .move, .refund, .gc):not([class*='--ghost']):hover { background: var(--surface-alt); }
+:is(.appt, .client, .svc, .stock-row, .conv, .move, .refund, .gc):focus-visible { outline-offset: -2px; }
+:is(.appt, .client, .svc, .stock-row, .conv, .move, .refund, .gc)[class*='--ghost'] { margin: 8px 0; border: none; border-radius: 8px; }
+/* Escritorio: el mismo renglón, repartido en columnas; cada columna abre con su filete. */
+@media (min-width: 1024px) {
+  :is(.clients, .svcs, .stock, .convs, .refunds, .gcs) { border-top: none; column-gap: 48px; }
+  :is(.clients, .svcs, .stock, .convs, .refunds, .gcs) > li { border-top: 1px solid var(--border); margin-top: -1px; }
+}
+
+/* Título de sección con filete dorado hasta el borde (U5). */
+.books-block__title, .rule-title {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 600; letter-spacing: 0;
+}
+.books-block__title::after, .rule-title::after { content: ''; flex: 1; height: 1px; background: var(--gold-line); }
