@@ -23,9 +23,9 @@ describe('T14 service worker', () => {
     expect(fire('wss://sfjrukybjpzzocyalgeg.supabase.co/realtime/v1')).not.toHaveBeenCalled()
     expect(fire('https://agenda.esteticagirardi.com/api', 'cors', 'POST')).not.toHaveBeenCalled()
   })
-  it('sirve el shell estático: navegaciones y /assets', () => {
+  it('sirve el shell estático: navegaciones y /_next/static', () => {
     const fire = loadSw()
     expect(fire('https://agenda.esteticagirardi.com/clientes', 'navigate')).toHaveBeenCalled()
-    expect(fire('https://agenda.esteticagirardi.com/assets/index-abc.js')).toHaveBeenCalled()
+    expect(fire('https://agenda.esteticagirardi.com/_next/static/chunks/main-abc.js')).toHaveBeenCalled()
   })
 })
