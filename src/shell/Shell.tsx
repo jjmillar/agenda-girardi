@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthProvider'
 import type { CreateKey } from '../auth/permissions'
 import { CREATE_DIALOGS } from './dialogs'
 import { FloatingMenu } from './FloatingMenu'
+import { SideNav } from './SideNav'
 import { useUnread } from './useUnread'
 
 const SECTION_PATHS = ['/', '/clientes', '/contabilidad', '/devoluciones', '/servicios', '/inventario', '/inbox', '/ajustes']
@@ -22,6 +23,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       {children}
+      {role && <SideNav role={role} onCreate={setCreating} unread={unread} />}
       {role && <FloatingMenu role={role} onCreate={setCreating} unread={unread} />}
       {Dialog && <Dialog open onClose={() => setCreating(null)} />}
     </>

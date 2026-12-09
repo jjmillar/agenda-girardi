@@ -59,3 +59,8 @@
   background: var(--accent); color: var(--on-accent);
 }
 .fab__btn--plus[aria-expanded='true'] { box-shadow: var(--shadow-fab), inset 0 0 0 1.5px var(--gold-line), 0 0 0 3px var(--bg), 0 0 0 5px var(--gold); }
+
+/* U8: en escritorio el menú es la barra lateral; el botón flotante es solo para celular y tableta. */
+@media (min-width: 1024px) {
+  .fab, .fab-scrim { display: none; }
+}

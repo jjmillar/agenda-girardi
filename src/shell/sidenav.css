@@ -1,0 +1,51 @@
+/* U8 · Barra lateral de escritorio: papel blanco, filete dorado bajo la marca; en celular manda el botón flotante. */
+.sidenav { display: none; }
+
+@media (min-width: 1024px) {
+  :root { --sidenav-w: 264px; }
+  body:has(.sidenav) { padding-inline-start: var(--sidenav-w); }
+  /* La marca vive en la barra: la cabecera de cada página no la repite. */
+  body:has(.sidenav) .page__brand { display: none; }
+
+  .sidenav {
+    position: fixed; z-index: 30; inset-block: 0; inset-inline-start: 0; width: var(--sidenav-w);
+    display: flex; flex-direction: column; gap: 24px;
+    padding: 28px 20px max(24px, env(safe-area-inset-bottom));
+    background: var(--surface); border-inline-end: 1px solid var(--border);
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .sidenav__brand {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; row-gap: 14px;
+    padding-inline: 8px; text-decoration: none; color: var(--primary);
+    font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1; letter-spacing: 0.005em;
+  }
+  .sidenav__brand img { display: block; width: 24px; height: 29px; }
+  .sidenav__brand::after { content: ''; grid-column: 1 / -1; width: 88px; height: 10px; background: var(--ornament) no-repeat left center; }
+
+  .sidenav__create { position: relative; display: grid; }
+  .sidenav__create-btn { gap: 8px; box-shadow: inset 0 0 0 1.5px var(--gold-line); }
+  /* Flota sobre las secciones: abrir "Crear" no mueve el menú. */
+  .sidenav__menu {
+    position: absolute; z-index: 1; inset-inline: 0; top: calc(100% + 6px);
+    display: grid; gap: 2px; padding: 6px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    box-shadow: var(--shadow); animation: rise var(--dur) var(--ease) both;
+  }
+
+  .sidenav__nav { display: grid; gap: 2px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .sidenav__item {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    min-height: 44px; padding: 0 12px; border: none; border-radius: var(--radius-sm); background: none;
+    color: var(--text); font: inherit; font-size: 1rem; font-weight: 550; text-align: left; text-decoration: none;
+    cursor: pointer; transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .sidenav__item svg { flex: none; color: var(--muted); transition: color var(--dur) var(--ease); }
+  .sidenav__item:hover { background: var(--surface-alt); }
+  .sidenav__item[aria-current='page'] { background: var(--surface-alt); color: var(--primary); font-weight: 650; }
+  .sidenav__item[aria-current='page'] svg { color: var(--gold); }
+  .sidenav__badge {
+    margin-inline-start: auto; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
+    display: grid; place-items: center; font-size: 0.8125rem; font-weight: 650;
+    background: var(--accent); color: var(--on-accent);
+  }
+}

@@ -1,30 +1,10 @@
-import {
-  Gift,
-  ArrowLeftRight, CalendarDays, CalendarPlus, Boxes, HandCoins, MapPin, Menu, MessageCircle, Package, Plus, ReceiptText,
-  Settings, Sparkles, Stethoscope, Undo2, UserPlus, UserRoundCog, Users, X, type LucideIcon,
-} from 'lucide-react'
+import { Menu, Plus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { can, createOptions, type Action, type CreateKey, type Role } from '../auth/permissions'
+import { createOptions, type CreateKey, type Role } from '../auth/permissions'
+import { CREATE_ICON, isCurrent, visibleSections } from './nav'
 import './floating-menu.css'
-
-// hideIf: quien puede esa acción ya la tiene en otra sección (D1: Devoluciones dentro de Contabilidad).
-const SECTIONS: { to: string; label: string; icon: LucideIcon; action?: Action; hideIf?: Action }[] = [
-  { to: '/', label: 'Agenda', icon: CalendarDays },
-  { to: '/clientes', label: 'Clientes', icon: Users },
-  { to: '/devoluciones', label: 'Devoluciones', icon: HandCoins, action: 'refunds', hideIf: 'accounting' },
-  { to: '/contabilidad', label: 'Contabilidad', icon: ReceiptText, action: 'accounting' },
-  { to: '/servicios', label: 'Servicios', icon: Sparkles },
-  { to: '/inventario', label: 'Inventario', icon: Package },
-  { to: '/inbox', label: 'Inbox', icon: MessageCircle },
-  { to: '/ajustes', label: 'Ajustes', icon: Settings },
-]
-
-const CREATE_ICON: Record<CreateKey, LucideIcon> = {
-  cita: CalendarPlus, cliente: UserPlus, giftcard: Gift, devolucion: Undo2, movimiento: ArrowLeftRight, servicio: Sparkles, producto: Boxes,
-  profesional: Stethoscope, sede: MapPin, usuario: UserRoundCog,
-}
 
 interface Props {
   role: Role
@@ -47,7 +27,7 @@ export function FloatingMenu({ role, onCreate, unread = 0 }: Props) {
 
   const options = createOptions(role)
   const path = usePathname()
-  const current = (to: string) => (to === '/' ? path === '/' : path === to || path.startsWith(to + '/'))
+  const current = (to: string) => isCurrent(path, to)
 
   return (
     <>
@@ -56,7 +36,7 @@ export function FloatingMenu({ role, onCreate, unread = 0 }: Props) {
         {open && !creating && (
           <nav className="fab__panel" aria-label="Secciones">
             {/* prefetch: al abrir el menú se precargan las secciones, así el cambio es inmediato. */}
-            {SECTIONS.filter((s) => (!s.action || can(role, s.action)) && !(s.hideIf && can(role, s.hideIf))).map(({ to, label, icon: Icon }) => (
+            {visibleSections(role).map(({ to, label, icon: Icon }) => (
               <Link key={to} href={to} prefetch className="fab__item" aria-current={current(to) ? 'page' : undefined} onClick={close}>
                 <Icon size={22} strokeWidth={1.75} aria-hidden />
                 <span>{label}</span>
