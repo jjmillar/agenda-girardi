@@ -13,7 +13,7 @@
 .client__avatar {
   flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--gold-line); background: var(--surface); color: var(--primary);
-  font-family: var(--serif); font-weight: 650; font-size: 1.125rem; text-transform: uppercase;
+  font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.04em; text-transform: uppercase;
 }
 .client__main { display: grid; gap: 2px; min-width: 0; }
 .client__name { font-size: 1.0625rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

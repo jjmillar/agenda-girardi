@@ -8,7 +8,7 @@
 .ledger__rows > div:first-child dd { color: var(--success); }
 .ledger__total { margin-top: 4px; padding-top: 14px !important; border-top: 1px solid var(--gold-line); }
 .ledger__total dt { color: var(--text) !important; font-weight: 650; font-size: 1.0625rem !important; }
-.ledger__total dd { font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; font-size: 2.25rem !important; font-weight: 600 !important; letter-spacing: 0; }
+.ledger__total dd { font-variant-numeric: tabular-nums; font-size: 1.75rem !important; font-weight: 700 !important; letter-spacing: -0.01em; }
 .ledger__total[data-negative] dd { color: var(--danger); }
 .ledger__prev { margin: 0; line-height: 1.5; }
 

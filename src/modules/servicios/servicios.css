@@ -65,7 +65,7 @@
 }
 .gc-ticket[data-compact] { padding: 16px 18px; }
 .gc-ticket__brand { font-size: 0.875rem; font-weight: 600; color: rgb(255 255 255 / 0.86); }
-.gc-ticket__amount { font-family: var(--serif); font-variant-numeric: lining-nums; font-size: 2.75rem; line-height: 1.1; font-weight: 600; letter-spacing: 0; }
+.gc-ticket__amount { font-variant-numeric: tabular-nums; font-size: 2.25rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
 .gc-ticket[data-compact] .gc-ticket__amount { font-size: 2.125rem; }
 .gc-ticket__of { font-size: 0.875rem; color: rgb(255 255 255 / 0.86); }
 .gc-ticket__code { margin-top: 10px; font-size: 1.375rem; font-weight: 700; letter-spacing: 0.12em; }

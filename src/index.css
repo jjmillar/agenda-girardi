@@ -89,6 +89,8 @@ small { font-size: 0.875rem; }
 h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
 /* Voz serif de la marca (Cormorant Garamond, como la landing): títulos y horas, con numerales alineados. */
 .serif { font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+/* Cormorant trae cifras de estilo antiguo (el 7 y el 4 bajan de la línea): en títulos van alineadas (U7). */
+:where(h1, h2, h3, .serif) { font-variant-numeric: lining-nums; }
 p { margin: 0; }
 
 a { color: var(--primary); text-underline-offset: 3px; }

@@ -5,20 +5,17 @@
   padding: var(--page-top) var(--page-x) calc(112px + env(safe-area-inset-bottom));
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start;
 }
-/* Marca en la línea del título, a la derecha, fuera del flujo: no empuja nada hacia abajo. */
+/* Marca (U7): fila propia arriba, en el mismo borde izquierdo que el título; logo y palabra centrados entre sí. */
 .page__brand {
-  position: absolute; top: var(--page-top); right: var(--page-x); height: 3rem; /* = alto de línea del título */
-  display: flex; align-items: center; gap: 8px;
-  font-family: var(--serif); font-size: 1.1875rem; font-weight: 650; letter-spacing: 0; color: var(--primary);
+  display: flex; align-items: center; gap: 10px; min-height: 32px;
+  font-family: var(--serif); font-size: 1.375rem; font-weight: 600; line-height: 1; letter-spacing: 0.005em; color: var(--primary);
 }
-.page__brand img { display: block; flex: none; }
+.page__brand img { display: block; flex: none; width: 22px; height: 26px; }
 .page__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .page__titles { display: grid; gap: 2px; }
 /* Filete dorado con rombo bajo el título (U5): el adorno de la marca, nunca texto. */
 .page__titles::after { content: ''; order: 3; width: 88px; height: 10px; margin-top: 10px; background: var(--ornament) no-repeat left center; }
-/* La marca ocupa la derecha de la línea del título: las acciones van siempre bajo los títulos. */
-.page__head:has(.page__actions) .page__titles { flex: 1 1 100%; }
-.page__title { font-family: var(--serif); font-size: 2.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; padding-inline-end: 10.5rem; }
+.page__title { font-family: var(--serif); font-size: 2.375rem; font-weight: 600; line-height: 1.1; letter-spacing: 0; text-wrap: balance; }
 .page__sub { font-size: 1rem; }
 .page__actions { display: flex; gap: 8px; align-items: center; }
 /* Vacío (U6): rombo dorado, texto y acción con aire; sin caja punteada. */
@@ -27,17 +24,10 @@
 .empty > p { max-width: 32ch; }
 @media (min-width: 720px) { .page { --page-x: 24px; } }
 
-/* Escritorio (S1): página ancha; las acciones a la derecha, sin pisar la marca. */
+/* Escritorio (S1): página ancha; las acciones a la derecha del título. */
 @media (min-width: 1024px) {
   .page { max-width: 80rem; --page-x: 40px; }
-  .page__head:has(.page__actions) { padding-inline-end: 11.5rem; }
-  .page__head:has(.page__actions) .page__titles { flex: 1 1 auto; }
+  .page__head { flex-wrap: nowrap; align-items: flex-start; }
   .page__actions { margin-inline-start: auto; }
 }
 
-/* Celular angosto: la marca queda solo con el logo, así el título serif no choca con ella. */
-@media (max-width: 479px) {
-  .page__brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .page__title { padding-inline-end: 2.5rem; }
-  .page__brand img { width: 24px; height: 29px; }
-}

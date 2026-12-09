@@ -39,3 +39,13 @@ Mundo: **libro de citas de la clínica**. El fondo es papel blanco; el texto y l
 - 2026-12-08 L2 Usuario eligió «Deploy de rama»: allowed_branches main + ui-blanco-azul-dorado; https://ui-blanco-azul-dorado--agenda-girardi.netlify.app ready (6d1f03e): CSP con nonce, HSTS, Cormorant servida desde el propio origen; login y agenda claro/oscuro sin errores ni violaciones. Pendiente: OK del usuario para merge a main; después, allowed_branches vuelve a [main].
 
 - L3 (2026-12-09): OK del usuario ("publícala en producción"). Fast-forward de `main` a 4e5676a y push; deploy de producción `ready`. https://agenda.esteticagirardi.com responde 200 con CSP con nonce y HSTS, el manifest tiene theme_color `#ffffff` y el login muestra el diseño nuevo. Netlify `allowed_branches` volvió a `["main"]` y se borró la rama `ui-blanco-azul-dorado`.
+
+## U7 · Marca y letras alineadas (2026-12-09)
+
+Pedido: "arregla el logo y letras que estan feos, las letras deproporcionadas y todo eso desalineado".
+
+- [x] UI2: marca en fila propia arriba (logo 22×26 + "Agenda Girardi" serif 1.375rem), en el borde izquierdo del título. Ya no flota en la esquina ni lleva relleno para esquivarla.
+- [x] La serif queda solo en títulos. Horas, montos (Resultado, giftcard) e iniciales usan Inter. Las filas de la agenda se alinean por línea base (hora, nombre y estado).
+- [x] Cifras de caja alta en títulos serif: el 7 y el 4 de Cormorant ya no bajan de la línea.
+- [x] En escritorio, las acciones de la cabecera quedan a la altura del título.
+- Verificación: RED de los tests U7 observado; GREEN con 235/235 tests, tsc, lint y next build. Capturas a 390 y 1440 en claro y oscuro de agenda, clientes, contabilidad y giftcard.

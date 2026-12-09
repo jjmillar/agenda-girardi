@@ -62,3 +62,29 @@ describe('U6 vacíos', () => {
     expect(body).toMatch(/gap:/)
   })
 })
+
+describe('U7 marca y letras alineadas', () => {
+  const page = readFileSync('src/shell/page.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const agenda = readFileSync('src/modules/agenda/agenda.css', 'utf8')
+  it('la marca va en el flujo, alineada al borde del título (sin posición absoluta ni relleno para esquivarla)', () => {
+    expect(block(page, /\.page__brand/)).not.toMatch(/position:\s*absolute/)
+    expect(page).not.toMatch(/padding-inline-end:\s*1[01]\.5rem/)
+  })
+  it('la hora de la cita usa la misma letra que el nombre y la fila se alinea por línea base', () => {
+    expect(block(agenda, /\.appt__time/)).not.toMatch(/var\(--serif\)/)
+    expect(block(agenda, /\.appt/)).toMatch(/align-items:\s*(first\s+)?baseline/)
+  })
+})
+
+describe('U7 serif solo en títulos', () => {
+  it('cifras, horas e iniciales van en la letra del texto', () => {
+    const serifSel = rules.filter(([, b]) => /var\(--serif\)/.test(b)).map(([s]) => s).join(' | ')
+    expect(serifSel).not.toMatch(/appt__time|ledger__total|gc-ticket__amount|avatar/)
+  })
+})
+
+describe('U7 cifras alineadas en títulos', () => {
+  it('los títulos serif usan cifras de caja alta (lining-nums)', () => {
+    expect(index).toMatch(/:where\(h1, h2, h3[^)]*\)\s*\{[^}]*lining-nums/)
+  })
+})
