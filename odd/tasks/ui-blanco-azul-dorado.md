@@ -57,3 +57,5 @@ Pedido: "quiero que solo en la version desktop, el menu sea una barra lateral".
 - [x] UI3: desde 1024px, barra lateral fija de 264px sobre papel blanco: marca con filete dorado, botón "Crear" con anillo dorado y menú flotante en el lugar (no mueve las secciones), y secciones con la actual teñida en azul e ícono dorado. La marca de la cabecera no se repite en escritorio.
 - [x] En celular y tableta (bajo 1024px) todo sigue igual, con el botón flotante. Las secciones y las opciones de crear se comparten desde `src/shell/nav.ts`, con los mismos permisos por rol.
 - Verificación: RED observado (SideNav no existía); GREEN con 239/239 tests, tsc, lint y next build. Capturas a 1440 en claro y oscuro (agenda, contabilidad, menú Crear abierto), 1024 (clientes) y 390 (clientes con el botón flotante).
+
+- L4 (2026-12-09): OK del usuario ("sí, publícala en producción"). Fast-forward de `main` a f593683 (U7 + U8) y push; deploy de producción `ready`, responde 200 con CSP y HSTS. Captura de escritorio contra producción: barra lateral con Clientes marcado. Rama `ui-tipografia-alineada` borrada.
